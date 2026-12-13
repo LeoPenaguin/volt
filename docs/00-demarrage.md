@@ -91,7 +91,7 @@ Après que le web tourne, pas avant.
 
 ## 9. Ensuite seulement
 
-1. Prototype de performance : une scène chargée (animations au scroll, parallaxe), testée sur plusieurs téléphones.
+1. Prototype de performance : une scène chargée (animations au scroll, parallaxe), testée sur plusieurs téléphones. **Reporté** : la fluidité sera vérifiée sur les vraies scènes, sur Android milieu de gamme.
 2. Thème néo-brutaliste des composants shadcn-svelte (variables CSS : encre, papier, bordure, ombre dure, rayon), documenté dans `docs/03-direction-artistique.md` comme source de vérité des jetons.
 3. Moteur de présentations et premiers blocs, puis le storyboard de l'introduction.
 

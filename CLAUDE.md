@@ -56,6 +56,7 @@ Hooks (Husky) : **pre-commit** = lint + types ; **commit-msg** = commitlint ; **
 ## Nommage
 
 - Fichiers TypeScript `camelCase.ts`, composants `PascalCase.svelte`, tests à côté du code en `*.test.ts` (e2e : `e2e/*.spec.ts`).
+- Imports internes par `#lib/…` (SvelteKit 3 n'a plus `$lib`), avec l'extension : `#lib/content/notions.ts`, `#lib/blocks/Title.svelte`.
 - Types : `type`, jamais `interface` (règle de lint). Constantes réglables en `UPPER_SNAKE_CASE`, avec l'unité dans le nom ou en commentaire (`SCENE_FADE_MS`).
 - Props de callback en minuscules façon DOM : `onanswer`, `onnext`. Méthodes exposées par `bind:this` : des verbes (`open()`, `reset()`).
 - Mots complets, pas d'abréviations : `element` et non `el`, `event` et non `e`, `config` et non `cfg`. Exceptions : `x`, `y`, `i`, `dx`, `dy`, `ctx`.

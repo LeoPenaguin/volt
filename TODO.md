@@ -13,6 +13,9 @@ Les raccourcis assumés du code portent un commentaire `ponytail:` (`grep -rn "p
 
 ## À surveiller
 
+- **Présentations, encore absent** : sauvegarde de la progression, badges, barre d'état masquée pendant la lecture dans l'appli Capacitor.
+- **E2E sous WebKit** : le serveur de dev affiche « Importing a module script failed » quand un test change de page par un clic. Absent avec le build de production ; les tests passent.
+
 - **Android non vérifié** : pas de SDK Android sur la machine de développement. Installer Android Studio, puis `pnpm mobile:sync && pnpm exec cap run android`.
 
 - **Favicon** : celui de Svelte, posé par le générateur, à remplacer par celui de Volt.
