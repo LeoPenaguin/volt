@@ -22,6 +22,29 @@ Les textes de l'appli sont en français.
 >
 > Les notions sont indépendantes. Commencez par celle qui vous intrigue.
 
+## Un domaine qui n'appartient à personne
+
+L'électronique passe pour un milieu masculin, sans aucune raison. Volt ne doit rien en dégager : ni dans les mots, ni dans les images, ni dans les exemples. Le but n'est pas de viser un autre public, c'est de n'en exclure aucun.
+
+### Les mots
+
+- Pas de masculin générique pour désigner des personnes. Tournures épicènes : « les personnes qui réparent », « on », « quiconque », ou une formulation sans personne (« pour réparer un appareil »).
+- Pas de point médian (« réparateur·ices ») : il gêne la lecture et les lecteurs d'écran. Le doublet reste possible quand rien d'autre ne marche (« celles et ceux »).
+- Pas de vocabulaire de la bidouille virile ou de la culture geek : « bidouilleur », « maker », « geek », « mettre les mains dans le cambouis », « jouer avec des gros composants ».
+- Pas de métaphores de force, de combat ou de conquête (« dompter le courant », « dominer l'électronique »).
+
+### Les exemples
+
+- Des objets du quotidien de tout le monde, pas seulement l'atelier ou le garage : sèche-cheveux, lampe, chargeur, machine à coudre, bouilloire, enceinte, synthétiseur, vélo électrique, perceuse.
+- Quand un exemple met en scène quelqu'un, varier les prénoms et les situations, sans rôle attribué selon le genre.
+
+### Les images
+
+- Mains, silhouettes et photos traitées : des personnes variées, jamais une seule figure type.
+- Éviter les codes visuels « tech virile » : noir et bleu néon façon gaming, fibre de carbone, métal brossé, pochoirs militaires, signalétique de chantier comme décor.
+- Ne pas compenser par l'inverse : pas de rose « pour attirer les filles ». Les couleurs criardes du décor suffisent, sans code genré.
+- Le punk et le néo-brutalisme restent : c'est leur côté collage, fait main et joyeux qu'on garde, pas leur côté agressif.
+
 ## Le style visuel
 
 Collage, néo-brutalisme, presque pop art. Un style très contraint, rapide à produire et à décliner en blocs réutilisables, où un schéma un peu brut paraît voulu.
@@ -64,4 +87,4 @@ En pratique : les composants et les schémas restent sobres et lisibles, posés 
 
 ## Références à rassembler
 
-Moodboard à constituer : affiches punk, Roy Lichtenstein, Barbara Kruger, typographies de fanzines. Il servira de référence commune pour tous les blocs.
+Moodboard à constituer : affiches punk, Roy Lichtenstein, Barbara Kruger, Corita Kent, typographies de fanzines (dont les fanzines riot grrrl). Il servira de référence commune pour tous les blocs.

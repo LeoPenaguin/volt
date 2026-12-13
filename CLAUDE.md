@@ -51,7 +51,7 @@ Hooks (Husky) : **pre-commit** = lint + types ; **commit-msg** = commitlint ; **
 
 - **Anglais** pour le code : identifiants, commentaires, noms de tests, messages d'assertion, messages de commit, noms de branches.
 - **Français** pour la documentation (ce fichier, `README.md`, `docs/`) et pour ce que voit l'utilisateur : textes, `aria-label`, annonces aux lecteurs d'écran. Les tests vérifient ces textes français, c'est attendu.
-- Ton des textes de l'appli : vouvoiement, sobre et direct, peu d'adresse directe. Détails dans [docs/03-direction-artistique.md](docs/03-direction-artistique.md).
+- Ton des textes de l'appli : vouvoiement, sobre et direct, peu d'adresse directe, rien de genré (pas de masculin générique, pas de codes « tech virile »). Détails dans [docs/03-direction-artistique.md](docs/03-direction-artistique.md).
 
 ## Nommage
 
