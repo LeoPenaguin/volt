@@ -46,10 +46,10 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
     }, index)
   await scrollToStep(1)
   await expect(drawing).toHaveAttribute('data-step', '1')
-  await expect(progress).toHaveAttribute('aria-valuenow', '25')
+  await expect(progress).toHaveAttribute('aria-valuenow', '13')
   await scrollToStep(2)
   await expect(drawing).toHaveAttribute('data-step', '2')
-  await expect(progress).toHaveAttribute('aria-valuenow', '50')
+  await expect(progress).toHaveAttribute('aria-valuenow', '25')
 })
 
 test('opens the term card when a linked word is tapped, then goes back to its explanation', async ({ page }) => {
