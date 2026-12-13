@@ -1,6 +1,7 @@
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { expect, test } from 'vitest'
+import { sortedTerms } from '#lib/content/glossary.ts'
 import Page from './+page.svelte'
 
 test('lists the terms in alphabetical order, with their definition', async () => {
@@ -14,12 +15,16 @@ test('lists the terms in alphabetical order, with their definition', async () =>
   await expect.element(page.getByText('L’unité de la tension.', { exact: false })).toBeVisible()
 })
 
-test('links an explained term back to its scene, and leaves the others without a link', async () => {
+test('links each explained term back to its scene, and leaves the others without a link', async () => {
   await render(Page)
-  const volt = page.elementLocator(document.getElementById('volt')!)
-  await expect.element(volt.getByRole('link')).toHaveAttribute('href', '/notion/tension#push-is-voltage')
-  const courant = page.elementLocator(document.getElementById('courant')!)
-  await expect.element(courant.getByRole('link')).not.toBeInTheDocument()
+  for (const [id, { explained }] of sortedTerms()) {
+    const links = page.elementLocator(document.getElementById(id)!).getByRole('link')
+    if (explained) {
+      await expect.element(links).toHaveAttribute('href', `/notion/${explained.notion}#${explained.scene}`)
+    } else {
+      await expect.element(links).not.toBeInTheDocument()
+    }
+  }
   await expect.element(page.getByRole('link', { name: 'Accueil' })).toHaveAttribute('href', '/')
 })
 
