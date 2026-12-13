@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest'
 import { isKnownUnit, parseRichText, type Segment } from '#lib/richText.ts'
 import type { Scene } from '#lib/blocks/types.ts'
-import { TERMS } from './glossary'
+import { sortedTerms, TERMS } from './glossary'
 import { findNotion, NOTIONS } from './notions'
 
 function textsOf(scene: Scene): string[] {
@@ -59,4 +59,9 @@ test('gives every scene of a notion its own id', () => {
     const ids = notion.scenes.map(({ id }) => id)
     expect(new Set(ids).size).toBe(ids.length)
   }
+})
+
+test('sorts the lexicon in French alphabetical order, accents ignored', () => {
+  const labels = sortedTerms().map(([, { label }]) => label)
+  expect(labels).toEqual([...labels].sort((first, second) => first.localeCompare(second, 'fr')))
 })

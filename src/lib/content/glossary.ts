@@ -16,3 +16,8 @@ export const TERMS: Record<string, Term> = {
   watt: { label: 'Watt', definition: 'L’unité de la puissance : l’énergie utilisée à chaque seconde.' },
   hertz: { label: 'Hertz', definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.' },
 }
+
+// The lexicon order: alphabetical in French, accents ignored (« Ampère » before « Énergie » before « Fusible »).
+export function sortedTerms(): [string, Term][] {
+  return Object.entries(TERMS).sort(([, first], [, second]) => first.label.localeCompare(second.label, 'fr'))
+}

@@ -72,7 +72,8 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 
 - Un fichier central de termes (`src/lib/content/glossary.ts`) : identifiant, libellé, définition en une phrase, illustration de l'analogie, scène qui l'explique (notion + identifiant de scène).
 - Dans les textes, `[[tension]]` devient un mot cliquable qui ouvre la fiche du terme dans un panneau du bas, avec un lien « Revoir l'explication » vers la scène qui l'explique.
-- Le même fichier génère la page Lexique de l'onglet Référence.
+- Le même fichier génère la page Lexique (`/reference/lexique`), liée depuis l'accueil : les termes par ordre alphabétique, chacun avec son ancre (`/reference/lexique#volt`) et son lien vers la scène qui l'explique.
+- Le contenu des notions vit dans `src/lib/content/notions/`, un fichier par notion, rassemblés dans `notions.ts` dans l'ordre de la grille.
 
 ## Texte enrichi
 
