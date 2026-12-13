@@ -41,6 +41,7 @@ const UNITS: Record<string, [string, string]> = {
   mA: ['milliampère', 'milliampères'],
   W: ['watt', 'watts'],
   kW: ['kilowatt', 'kilowatts'],
+  h: ['heure', 'heures'],
   Wh: ['wattheure', 'wattheures'],
   kWh: ['kilowattheure', 'kilowattheures'],
   Hz: ['hertz', 'hertz'],
