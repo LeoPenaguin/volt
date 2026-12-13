@@ -10,7 +10,7 @@
   const flowing = $derived(step === 1)
 </script>
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="w-full max-w-xs" data-step={step}>
+<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
   <circle
     data-testid="glow"
     cx="120"

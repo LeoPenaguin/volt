@@ -9,7 +9,7 @@
   const FLOOR_HEIGHT = 52 // px in the viewBox, gap included
 </script>
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="w-full max-w-xs" data-step={step}>
+<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
   {#each FLOORS as floor, index (floor)}
     <g
       data-testid="floor"

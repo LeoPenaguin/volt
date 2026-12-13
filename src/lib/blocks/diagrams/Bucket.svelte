@@ -8,7 +8,7 @@
   const FILL = [0, 1 / 3, 1] // share of the bucket filled at each step
 </script>
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="w-full max-w-xs" data-step={step}>
+<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
   <!-- Tap -->
   <path d="M30 30 H130 V60" fill="none" stroke-width="18" class="stroke-foreground" />
   <rect x="112" y="58" width="36" height="14" class="fill-foreground" />

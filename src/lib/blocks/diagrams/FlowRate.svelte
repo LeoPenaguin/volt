@@ -10,7 +10,7 @@
   const FALL_SECONDS = 3 // time for a drop to go down the pipe
 </script>
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="w-full max-w-xs" data-step={step}>
+<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
   <rect x="80" y="10" width="80" height="260" stroke-width="6" class="fill-sky-100 stroke-foreground" />
   <clipPath id="flow-rate-pipe"><rect x="83" y="13" width="74" height="254" /></clipPath>
   <g clip-path="url(#flow-rate-pipe)" style:animation-play-state={playing ? 'running' : 'paused'} data-testid="drops">

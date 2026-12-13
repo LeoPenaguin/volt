@@ -30,9 +30,7 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 ## Le bloc schéma
 
 - Récit au scroll : le dessin reste fixé en haut de l'écran, un écran de scroll par étape, avec un arrêt à chacune. L'étape courante est celle dont l'écran traverse le milieu de l'écran.
-- Le geste est toujours un scroll vertical ; c'est le contenu du bloc qui peut bouger autrement. Les légendes ont deux modes, choisis scène par scène (`captions`) :
-  - `rise` (par défaut) : la légende monte avec la page, par-dessus le dessin ;
-  - `slide` : la légende glisse de droite à gauche au rythme du doigt, comme un scroll horizontal. Fait en CSS natif (`animation-timeline: view()`, Chrome et Safari) ; en mouvement réduit elle apparaît en fondu, et sans prise en charge (Firefox) seule la légende de l'étape courante s'affiche.
+- Le dessin reste fixe : rien ne passe par-dessus. Le geste est un scroll vertical, et les légendes glissent de droite à gauche au rythme du doigt, sous le dessin, comme un scroll horizontal. La dernière légende ne repart pas sur le côté : une fois les étapes finies, elle reste en place et remonte avec le dessin. Fait en CSS natif (`animation-timeline: view()`, Chrome et Safari) ; en mouvement réduit la légende apparaît en fondu, et sans prise en charge (Firefox) seule la légende de l'étape courante s'affiche.
 - D'autres blocs peuvent suivre le même principe : un geste vertical qui anime le contenu dans une autre direction.
 - Les lecteurs d'écran lisent les légendes dans l'ordre ; le dessin porte une description (`label`).
 - Chaque dessin est un composant SVG de `src/lib/blocks/diagrams/`, qui reçoit `step` et `playing` (faux hors écran : les animations en boucle se mettent en pause). Il est enregistré sous un nom dans `diagrams/index.ts`, que les scènes citent (`diagram: 'water-pipe'`).
