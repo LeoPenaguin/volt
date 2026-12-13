@@ -24,4 +24,12 @@
       </li>
     {/each}
   </ul>
+  <h2 class="mt-12 mb-4 text-3xl font-extrabold">Référence</h2>
+  <a
+    href={resolve('/reference/lexique')}
+    class="frame block bg-card p-4 shadow-hard transition-transform hover:bg-highlight active:translate-1 active:shadow-none motion-reduce:transition-none sm:w-1/2"
+  >
+    <span class="block text-xl font-bold">Lexique</span>
+    <span class="mt-2 block">Tous les mots expliqués, de A à Z.</span>
+  </a>
 </main>
