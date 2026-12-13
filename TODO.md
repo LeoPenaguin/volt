@@ -20,4 +20,3 @@ Les raccourcis assumés du code portent un commentaire `ponytail:` (`grep -rn "p
 - **Android non vérifié** : pas de SDK Android sur la machine de développement. Installer Android Studio, puis `pnpm mobile:sync && pnpm exec cap run android`.
 
 - **Favicon** : celui de Svelte, posé par le générateur, à remplacer par celui de Volt.
-- **Police** : Inter, posée par l'init de shadcn-svelte, à revoir avec le thème néo-brutaliste.

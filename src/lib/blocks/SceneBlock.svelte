@@ -10,5 +10,5 @@
 {#if scene.type === 'title'}
   <Title text={scene.text} note={scene.note} />
 {:else}
-  <Diagram diagram={scene.diagram} label={scene.label} steps={scene.steps} />
+  <Diagram diagram={scene.diagram} label={scene.label} steps={scene.steps} captions={scene.captions} />
 {/if}

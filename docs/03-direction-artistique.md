@@ -75,6 +75,35 @@ En pratique : les composants et les schémas restent sobres et lisibles, posés 
 - **Schémas** : composés à la verticale pour le mobile, lecture de haut en bas. Exception possible pour les ondes (hertz) : temps qui défile vers le bas, ou passage en paysage.
 - **Hiérarchie de l'accueil** : les notions d'abord ; chaque section basse peut avoir son propre traitement (couleur, texture de collage).
 
+## Jetons de l'interface
+
+Source de vérité des jetons de la couche interface. Ils sont définis dans `src/routes/layout.css` ; toute modification se fait aux deux endroits.
+
+| Jeton             | Valeur    | Usage                                                                                   |
+| ----------------- | --------- | --------------------------------------------------------------------------------------- |
+| `--ink`           | `#0a0a0a` | Encre : texte, traits, bordures, ombres                                                 |
+| `--paper`         | `#fffcf2` | Papier : fond, blanc légèrement chaud comme un imprimé                                  |
+| `--highlight`     | `#ffe600` | Jaune surligneur : mise en évidence, toujours texte encre dessus, jamais de texte jaune |
+| `--info`          | `#1d4ed8` | Statut info                                                                             |
+| `--warning`       | `#b45309` | Statut avertissement                                                                    |
+| `--error`         | `#b91c1c` | Statut erreur                                                                           |
+| `--border-width`  | `3px`     | Épaisseur des cadres                                                                    |
+| `--shadow-offset` | `4px`     | Décalage de l'ombre dure                                                                |
+| `--radius`        | `0`       | Coins droits partout                                                                    |
+
+- Les couleurs de statut passent le contraste AA en texte sur le papier. Elles s'utilisent en bordure, icône ou texte, toujours avec une icône.
+- Classes Tailwind : `frame` (cadre d'encre), `shadow-hard` (ombre dure), `bg-highlight`, `text-info`, `border-warning`, `text-error`. Un mot surligné s'écrit `<mark>`.
+- Élément cliquable : cadre et ombre dure ; au survol il passe au jaune, à l'appui il s'enfonce (l'ombre disparaît, l'élément glisse de 4 px).
+- Focus clavier : contour d'encre de 3 px, décalé de 2 px.
+- Les variables de shadcn-svelte (`--background`, `--primary`, `--border`…) pointent vers ces jetons. Un composant ajouté par sa CLI hérite donc des couleurs et des coins droits ; ses bordures fines et ses ombres douces sont à remplacer par `frame` et `shadow-hard` en l'ajoutant.
+- Pas de mode sombre pour l'instant.
+
+### Typographies
+
+- **Titres et textes de scène** : Bricolage Grotesque (classe `font-display`), grotesque expressive et un peu bancale, esprit fanzine.
+- **Texte courant** : Atkinson Hyperlegible Next (police par défaut), dessinée pour la lisibilité, y compris pour les personnes malvoyantes.
+- Les deux sont embarquées (`@fontsource-variable`), pour fonctionner hors ligne dans l'appli.
+
 ## Le mouvement
 
 - Dans les présentations, des éléments arrivent et repartent en continu : rythme dynamique, presque hypnotique. Le plaisir de suivre fait partie de l'objectif.

@@ -7,13 +7,13 @@ test('opens a notion from its card and reads it to the end', async ({ page }) =>
   await expect(page.getByText("L'électricité est partout. On la voit rarement.")).toBeVisible()
 
   await page.getByText('Les notions sont indépendantes.').scrollIntoViewIfNeeded()
-  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '4')
+  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
 })
 
 test('opens a presentation at the scene named in the link', async ({ page }) => {
   await page.goto('/notion/introduction#two-operations')
   await expect(page.getByText('Deux opérations suffisent')).toBeInViewport()
-  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '3')
+  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '67')
 })
 
 test('leaves the presentation for the home page', async ({ page }) => {
@@ -31,6 +31,17 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
   await page.goto('/notion/tension')
   const drawing = page.getByRole('img', { name: /Un tuyau en boucle fermée/ })
   await expect(drawing).toHaveAttribute('data-step', '0')
-  await page.getByText("Une pompe pousse l'eau").scrollIntoViewIfNeeded()
+  const progress = page.getByRole('progressbar', { name: 'Progression' })
+  await expect(progress).toHaveAttribute('aria-valuenow', '0')
+  // One screen per step, as a snapped swipe would land (WebKit does not snap after a scripted scroll).
+  const scrollToStep = (index: number) =>
+    page.locator('main').evaluate((main, step) => {
+      main.scrollTo(0, step * main.clientHeight)
+    }, index)
+  await scrollToStep(1)
+  await expect(drawing).toHaveAttribute('data-step', '1')
+  await expect(progress).toHaveAttribute('aria-valuenow', '33')
+  await scrollToStep(2)
   await expect(drawing).toHaveAttribute('data-step', '2')
+  await expect(progress).toHaveAttribute('aria-valuenow', '67')
 })
