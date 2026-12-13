@@ -67,8 +67,10 @@ Une présentation d'introduction et neuf notions.
 
 1. « L'électricité est partout. On la voit rarement. »
 2. « Volt, ampère, watt, hertz. Quatre mots sur chaque étiquette, rarement expliqués. »
-3. « Deux opérations suffisent pour tout comprendre ici : multiplier et diviser. » Avec la calculette à essayer.
+3. « Deux opérations suffisent pour tout comprendre ici : multiplier et diviser. » Suivi d'exemples du quotidien, sans vocabulaire technique : « 10 % de batterie par heure × 5 heures = 50 %. On multiplie. 100 % ÷ 10 % par heure = 10 heures. On divise. », chaque calcul sur sa ligne
 4. « Les notions sont indépendantes. Commencez par celle qui vous intrigue. » Retour à la grille.
+
+Pas de calculette dans l'introduction (le bloc existe, il attend sa notion) : c'est trop tôt. Tension, courant, puissance, 230 V, 10 A et un calcul, avant même la première notion, font peur au lieu de rassurer. L'introduction doit rester légère ; les grandeurs et les calculs viennent pas à pas, dans les notions.
 
 ### Les neuf notions
 

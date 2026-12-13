@@ -11,6 +11,8 @@ Les raccourcis assumés du code portent un commentaire `ponytail:` (`grep -rn "p
 - [ ] **`FUNDING.yml`** quand le lien de dons existera.
 - [ ] **Identifiant de l'app** (`appId` dans `capacitor.config.ts`, provisoirement `org.volt.app`) : à fixer avant la première publication sur les stores, il ne change plus ensuite.
 
+- [ ] **Place de la calculette** : retirée de l'introduction, jugée prématurée (voir `docs/01-cadrage.md`). À placer dans une notion, une fois les grandeurs expliquées (par exemple la puissance).
+
 ## À surveiller
 
 - **Notion « La tension »** : début en brouillon (schéma du circuit d'eau et une scène) pour faire tourner le bloc schéma. Textes à relire, notion à écrire.
