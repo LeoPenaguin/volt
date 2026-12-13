@@ -83,7 +83,22 @@ export const TERMS: Record<string, Term> = {
     definition: 'Mille wattheures, notés kWh. L’unité de la facture d’électricité.',
     explained: { notion: 'energie', scene: 'kilowatt-hour' },
   },
-  hertz: { label: 'Hertz', definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.' },
+  continu: {
+    label: 'Continu',
+    definition: 'Un courant qui circule toujours dans le même sens, comme celui d’une pile ou d’une batterie.',
+    explained: { notion: 'continu-alternatif', scene: 'direction' },
+  },
+  alternatif: {
+    label: 'Alternatif',
+    definition:
+      'Un courant qui change de sens sans arrêt, comme celui des prises : cinquante allers-retours par seconde en Europe.',
+    explained: { notion: 'continu-alternatif', scene: 'direction' },
+  },
+  hertz: {
+    label: 'Hertz',
+    definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.',
+    explained: { notion: 'continu-alternatif', scene: 'hertz' },
+  },
 }
 
 // The lexicon order: alphabetical in French, accents ignored (« Ampère » before « Énergie » before « Fusible »).
