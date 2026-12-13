@@ -7,7 +7,7 @@
 </script>
 
 <div
-  class="mx-auto flex h-full max-w-xl flex-col justify-center gap-8 pr-[max(env(safe-area-inset-right),1.5rem)] pb-[env(safe-area-inset-bottom)] pl-[max(env(safe-area-inset-left),1.5rem)]"
+  class="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-8 pr-[max(env(safe-area-inset-right),1.5rem)] pb-[env(safe-area-inset-bottom)] pl-[max(env(safe-area-inset-left),1.5rem)]"
 >
   <p class="text-3xl font-bold text-balance">{text}</p>
   {#if note}

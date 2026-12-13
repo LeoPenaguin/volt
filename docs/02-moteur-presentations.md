@@ -4,7 +4,7 @@ Une présentation n'est pas codée à la main : elle est décrite en données, c
 
 ## Description des scènes
 
-Chaque notion est décrite dans `src/lib/content/notions.ts` (titre, résumé, scènes). Les types de scène sont dans `src/lib/blocks/types.ts` ; seul `title` existe pour l'instant (texte et note en marge facultative). L'exemple ci-dessous montre la direction pour les blocs à venir :
+Chaque notion est décrite dans `src/lib/content/notions.ts` (titre, résumé, scènes). Les types de scène sont dans `src/lib/blocks/types.ts` ; deux existent : `title` (texte et note en marge facultative) et `diagram` (schéma par étapes). L'exemple ci-dessous montre la direction pour les blocs à venir :
 
 ```ts
 scenes: [
@@ -21,10 +21,17 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 ## Ce que fait le moteur aujourd'hui
 
 - `src/lib/engine/Presentation.svelte` affiche les scènes l'une sous l'autre, chacune de la hauteur de l'écran, avec un défilement qui s'arrête à chaque scène (`scroll-snap`).
-- La scène courante est celle qui occupe plus de 60 % de l'écran (`IntersectionObserver`) : elle fait avancer la barre de progression et l'annonce « Scène X sur N » aux lecteurs d'écran.
+- Une scène peut être plus haute que l'écran (un schéma à trois étapes en fait trois). La scène courante est celle qui traverse le milieu de l'écran (`IntersectionObserver`, `src/lib/observeMiddle.ts`) : elle fait avancer la barre de progression et l'annonce « Scène X sur N » aux lecteurs d'écran.
 - Chaque scène porte son identifiant comme ancre : `/notion/introduction#two-operations` ouvre directement ce passage.
 - Le moteur ne connaît pas les blocs : la page lui passe un snippet qui rend chaque scène.
-- Pas encore : sauvegarde de la progression, badges, scènes qui s'arrêtent pour une interaction, animations (GSAP arrivera avec le premier bloc animé).
+- Pas encore : sauvegarde de la progression, badges, scènes qui s'arrêtent pour une interaction.
+
+## Le bloc schéma
+
+- Récit au scroll : le dessin reste fixé en haut de l'écran pendant qu'une légende par étape défile par-dessus, avec un arrêt à chaque légende. L'étape courante est celle dont la légende traverse le milieu de l'écran.
+- Les lecteurs d'écran lisent les légendes dans l'ordre ; le dessin porte une description (`label`).
+- Chaque dessin est un composant SVG de `src/lib/blocks/diagrams/`, qui reçoit `step` et `playing` (faux hors écran : les animations en boucle se mettent en pause). Il est enregistré sous un nom dans `diagrams/index.ts`, que les scènes citent (`diagram: 'water-pipe'`).
+- Passages entre étapes en transitions CSS sur `opacity` et `transform`. GSAP n'est pas encore installé : il viendra pour une animation liée en continu à la position du scroll.
 
 ## Trois étages
 

@@ -10,7 +10,7 @@ import { defineConfig } from 'eslint/config'
 import ts from 'typescript-eslint'
 
 export default defineConfig(
-  { ignores: ['build', '.svelte-kit', 'coverage', 'playwright-report', 'test-results', 'ios', 'android'] },
+  { ignores: ['build', '.svelte-kit', '.vitest', 'coverage', 'playwright-report', 'test-results', 'ios', 'android'] },
   js.configs.recommended,
   ts.configs.strictTypeChecked,
   ts.configs.stylisticTypeChecked,

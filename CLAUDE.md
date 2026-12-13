@@ -74,7 +74,7 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 ## Tests
 
 - **Couverture à 100 %** (instructions, branches, fonctions, lignes) ; les seuils font échouer le run sinon.
-- Tests unitaires dans un vrai Chromium headless (Vitest browser mode, `vitest-browser-svelte`) : vrai SVG, vrai canvas, focus réel.
+- Tests unitaires dans un vrai Chromium headless (Vitest browser mode, `vitest-browser-svelte`) : vrai SVG, vrai canvas, focus réel, vrais styles de l'appli (`src/test/setup.ts`). Attention : `toBeVisible` y tient un élément à opacité nulle pour visible, tester `toHaveStyle({ opacity: '0' })`.
 - Svelte compile `{a} texte {b}` en branches que v8 voit non couvertes : écrire une seule expression, ``{`${a} texte ${b}`}``.
 - E2E Playwright avec mouvement réduit (`reducedMotion: 'reduce'`) pour être déterministes, sur deux projets : `desktop` et `mobile` (Pixel 7 et un iPhone). Un test d'accessibilité axe-core (WCAG 2.2 AA) sur l'accueil et une présentation.
 - Un test par comportement, nommé d'après le comportement, en anglais (`'opens the term card when a linked word is tapped'`).

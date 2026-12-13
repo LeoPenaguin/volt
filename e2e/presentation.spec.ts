@@ -26,3 +26,11 @@ test('has no WCAG 2.2 AA violation in a presentation', async ({ page }) => {
   await page.goto('/notion/introduction')
   await expectNoWcagViolation(page)
 })
+
+test('advances a diagram step by step while scrolling', async ({ page }) => {
+  await page.goto('/notion/tension')
+  const drawing = page.getByRole('img', { name: /Un tuyau en boucle fermée/ })
+  await expect(drawing).toHaveAttribute('data-step', '0')
+  await page.getByText("Une pompe pousse l'eau").scrollIntoViewIfNeeded()
+  await expect(drawing).toHaveAttribute('data-step', '2')
+})

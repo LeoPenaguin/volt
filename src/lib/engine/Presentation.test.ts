@@ -6,7 +6,9 @@ import Presentation from './Presentation.svelte'
 
 const SCENES = [{ id: 'first' }, { id: 'second' }, { id: 'third' }]
 
-const scene = createRawSnippet((item: () => { id: string }) => ({ render: () => `<p>${item().id} scene</p>` }))
+const scene = createRawSnippet((item: () => { id: string }) => ({
+  render: () => `<p style="height: 100dvh">${item().id} scene</p>`,
+}))
 
 async function renderPresentation() {
   return render(Presentation, { props: { title: 'Test notion', scenes: SCENES, scene } })

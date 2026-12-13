@@ -18,6 +18,7 @@ export default defineConfig({
   ],
   test: {
     include: ['src/**/*.test.ts'],
+    setupFiles: ['src/test/setup.ts'],
     // Real browser: real SVG, canvas, focus and pointer events.
     browser: {
       enabled: true,
