@@ -63,7 +63,7 @@ Modèle : `../pixelnul/web/.husky/` et `../pixelnul/web/commitlint.config.js`.
 Modèle : `../pixelnul/.github/`.
 
 - **CI** (`ci.yml`) : mêmes vérifications que les hooks (install figé, lint, check, test, e2e), pour qu'un hook contourné ne passe pas. Les PR qui ne touchent que du Markdown sautent les vérifications de code (filtre de chemins), Markdown toujours linté.
-- **release-please** (`release-please.yml`) : PR de release tenue à jour depuis les Conventional Commits, `CHANGELOG.md` et `version.txt`. Jeton dédié `RELEASE_PLEASE_TOKEN` (pas `GITHUB_TOKEN`).
+- **release-please** (`release-please.yml`) : PR de release tenue à jour depuis les Conventional Commits, `CHANGELOG.md` et `version.txt`. Réglages dans `release-please-config.json` (avant 1.0, `feat` donne une mineure) et version courante dans `.release-please-manifest.json`. Jeton dédié `RELEASE_PLEASE_TOKEN` (pas `GITHUB_TOKEN`). Dépôt réglé en fusion squash seule, titre de PR comme message, branches supprimées après fusion.
 - **Dependabot** hebdomadaire, groupé : npm (minor + patch) et GitHub Actions, préfixe `chore` avec scope.
 - **Modèle de PR** : Pourquoi / Ce qui change / Hors de cette PR / Vérifications.
 - **Modèles d'issues** en français et au vouvoiement (les utilisateurs les lisent) : Bug, Idée ; issues vides désactivées ; lien vers le signalement de faille privé.
