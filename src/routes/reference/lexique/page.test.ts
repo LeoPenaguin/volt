@@ -16,9 +16,10 @@ test('lists the terms in alphabetical order, with their definition', async () =>
 
 test('links an explained term back to its scene, and leaves the others without a link', async () => {
   await render(Page)
-  await expect
-    .element(page.getByRole('definition').filter({ hasText: 'Revoir' }).getByRole('link').first())
-    .toHaveAttribute('href', '/notion/tension#push-is-voltage')
+  const volt = page.elementLocator(document.getElementById('volt')!)
+  await expect.element(volt.getByRole('link')).toHaveAttribute('href', '/notion/tension#push-is-voltage')
+  const courant = page.elementLocator(document.getElementById('courant')!)
+  await expect.element(courant.getByRole('link')).not.toBeInTheDocument()
   await expect.element(page.getByRole('link', { name: 'Accueil' })).toHaveAttribute('href', '/')
 })
 
