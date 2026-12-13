@@ -1,0 +1,8 @@
+set -e
+branch=$(git rev-parse --abbrev-ref HEAD)
+if [ "$branch" != main ] && ! echo "$branch" | grep -Eq '^(feat|fix|refactor|perf|test|docs|chore|ci|build)/[a-z0-9]+(-[a-z0-9]+)*$'; then
+  echo "Bad branch name \"$branch\": expected <type>/<kebab-case>, e.g. feat/scene-engine" >&2
+  exit 1
+fi
+pnpm test
+pnpm test:e2e

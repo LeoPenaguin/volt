@@ -1,0 +1,55 @@
+# Same checks as the Git hooks (.husky/), so that a bypassed or missing hook cannot reach main unnoticed.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # Pull requests touching only Markdown skip the code checks (Markdown is still linted): skipped required checks
+  # count as passed. Anything but a clear « false » (push, this job failing) runs everything.
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          predicate-quantifier: every
+          filters: |
+            code:
+              - '**'
+              - '!**/*.md'
+
+  web:
+    needs: changes
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      CODE: ${{ needs.changes.outputs.code != 'false' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.21.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium webkit
+        if: env.CODE == 'true'
+      - run: pnpm lint
+        if: env.CODE == 'true'
+      - name: Markdown only
+        if: env.CODE != 'true'
+        run: pnpm exec markdownlint-cli2
+      - run: pnpm check
+        if: env.CODE == 'true'
+      - run: pnpm test
+        if: env.CODE == 'true'
+      - run: pnpm test:e2e
+        if: env.CODE == 'true'

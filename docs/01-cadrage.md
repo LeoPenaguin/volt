@@ -1,0 +1,121 @@
+# Volt : cadrage du MVP
+
+Version du 13 décembre 2026.
+
+## Vision et message
+
+Une application pour comprendre l'électricité et l'électronique à partir de zéro : ce qu'est un volt, un watt, un hertz, et comment fonctionnent les objets qui nous entourent.
+
+- **Message** : ouvrir les boîtes noires. Comprendre nos appareils pour les garder plus longtemps, les réparer, en fabriquer, et moins racheter. Démarche écologique et anti-surconsommation, sans discours centré sur les économies d'argent.
+- **Public** : toute personne sans bagage technique, y compris fâchée avec les maths. Aussi bien quelqu'un qui veut réparer un appareil que quelqu'un qui veut monter un Arduino.
+- **Esprit** : pas l'école. On explore librement, sans ordre imposé, et on approfondit si on veut.
+- **Vision long terme** : guides de réparation et de montage interactifs (étapes, points d'attention, niveau de danger), du grille-pain au synthétiseur. Atelier virtuel complet.
+
+## Principe fondateur : les maths
+
+Multiplier et diviser suffisent. C'est dit dès la présentation d'introduction.
+
+- L'intuition d'abord, la formule ensuite, comme résumé de ce qui a été compris.
+- Les formules sont en option, dans des notes repliables.
+- Une calculette intégrée : deux valeurs entrées, la troisième calculée.
+
+## Structure de l'appli
+
+### Accueil
+
+Une page riche :
+
+1. En haut, une grille de cartes soignées, une par notion, visibles dès l'arrivée. Pas de carte des concepts en constellation.
+2. Plus bas, d'autres sections ou grilles : informations pratiques sur l'application, liens utiles, appel aux dons, et plus tard les parties pratiques (réparer, fabriquer, outils).
+
+L'accueil est plus calme visuellement que les présentations, mais en porte déjà les signes (couleurs, formes).
+
+### Notions
+
+Chaque carte ouvre une présentation animée au scroll, en plein écran. Aucun ordre imposé, de simples indications (« ça aide d'avoir vu le volt avant »).
+
+### Présentations en plein écran
+
+- Chaque scène fait la hauteur exacte de l'écran (`100dvh`).
+- Pas de barre d'onglets ni de menu pendant la lecture : une fine barre de progression et un bouton discret pour sortir.
+- Marges `safe-area` pour l'encoche et la barre d'accueil.
+- Dans l'appli Capacitor, barre d'état masquée pendant la lecture.
+
+### Liens dans les présentations
+
+- **Mot cliquable** : chaque terme technique ouvre une petite fiche (définition en une phrase, image de l'analogie, lien « revoir l'explication »).
+- **Lien vers un passage précis** : renvoie à la bonne scène de la bonne présentation.
+- **Note en marge** : encart repliable pour les à-côtés (formule, anecdote, point de sécurité).
+
+### Référence
+
+Un onglet accessible en un geste :
+
+- le lexique (généré depuis le glossaire central)
+- un mémo des formules, avec la calculette
+- les ordres de grandeur (ce que consomme une LED, un four)
+- les symboles des schémas électriques
+- les règles de sécurité
+
+D'autres ressources s'y ajouteront.
+
+## Contenu du MVP
+
+Une présentation d'introduction et neuf notions.
+
+### Introduction
+
+1. « L'électricité est partout. On la voit rarement. »
+2. « Volt, ampère, watt, hertz. Quatre mots sur chaque étiquette, rarement expliqués. »
+3. « Deux opérations suffisent pour tout comprendre ici : multiplier et diviser. » Avec la calculette à essayer.
+4. « Les notions sont indépendantes. Commencez par celle qui vous intrigue. » Retour à la grille.
+
+### Les neuf notions
+
+1. **Les étages de l'électronique** : électrique, électromécanique, électronique, numérique, logiciel. Chaque étage est fait de l'étage du dessous. Sert de carte pour situer le reste.
+2. Le circuit
+3. Le courant (ampère)
+4. La tension (volt)
+5. La résistance (ohm)
+6. La puissance (watt)
+7. L'énergie (wattheure)
+8. Continu et alternatif (hertz)
+9. Court-circuit et sécurité
+
+L'application le dit clairement : elle explique en détail les étages électrique, électromécanique et électronique. Le numérique et le logiciel sont présentés pour situer, pas approfondis.
+
+Fil conducteur : l'analogie de l'eau (tension = pression, courant = débit, résistance = tuyau plus ou moins étroit). Les objets du quotidien servent d'exemples ponctuels, sans que l'appli soit centrée sur la maison.
+
+### Mini-ateliers
+
+Les notions intègrent des mini-ateliers : un petit plateau où l'on manipule un circuit simple (par exemple ajouter une résistance pour éviter de griller une LED). Sur téléphone, des circuits préparés où l'on change une valeur ou coupe un fil.
+
+## Engagement
+
+- Rendez-vous quotidien, inspiré de Duolingo : revenir chaque jour découvrir ou revoir quelque chose.
+- Badges : « première notion explorée », « 3 notions explorées », etc.
+- Version douce : on fête ce qui a été fait, sans punir ce qui a été manqué. Pas de série perdue ni de message culpabilisant.
+
+## Modèle : association et dons
+
+L'application se présente comme une association et vit des dons, sur le modèle de Medito.
+
+- Sur le site : un outil de dons (type HelloAsso).
+- Dans l'appli iOS : Apple n'autorise la collecte de dons dans l'appli qu'aux associations approuvées, avec Apple Pay. Tant que ce n'est pas le cas, le bouton de don ouvre la page du site dans le navigateur.
+
+## Hors MVP
+
+- Comptes utilisateurs
+- Guides de réparation et de démontage
+- Projets à fabriquer (Arduino, LED qui clignote)
+- Atelier virtuel complet : plateau libre où placer et relier des composants, avec simulation du circuit. Pensé d'abord pour tablette et ordinateur. Version libre du bloc mini-atelier.
+- Communauté et contributions
+
+## Questions ouvertes
+
+- [x] Nombre de notions : neuf, validé
+- [ ] Contenu des grilles pratiques (réparer, fabriquer, outils) dans les sections basses de l'accueil
+- [ ] Nom définitif (« Volt » est provisoire)
+- [ ] Statut juridique de l'association
+- [ ] Prototype de performance : une scène chargée, testée sur plusieurs téléphones Android et iOS
+- [ ] Premier storyboard : l'introduction

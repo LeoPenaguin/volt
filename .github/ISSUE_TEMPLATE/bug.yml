@@ -1,0 +1,41 @@
+name: Bug
+description: Quelque chose ne marche pas comme prévu.
+title: 'Bug : '
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Que se passe-t-il ?
+      description: Ce que vous avez vu, et ce que vous attendiez à la place.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Comment le reproduire ?
+      placeholder: |
+        1. Ouvrir la notion « Tension »
+        2. Faire défiler jusqu'à …
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Appareil
+      options: [Ordinateur, Téléphone, Tablette]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navigateur ou application
+      placeholder: Chrome, Firefox, Safari, appli iOS, appli Android…
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Autre chose ?
+      description: Capture d'écran, modèle du téléphone… Tout ce qui peut aider.
