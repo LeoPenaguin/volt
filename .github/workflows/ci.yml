@@ -12,6 +12,8 @@ jobs:
   changes:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read # the filter lists the pull request's files through the API
     outputs:
       code: ${{ steps.filter.outputs.code }}
     steps:
