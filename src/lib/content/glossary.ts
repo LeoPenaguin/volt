@@ -57,7 +57,16 @@ export const TERMS: Record<string, Term> = {
     definition:
       'Une petite lampe électronique qui éclaire beaucoup en consommant peu. Elle ne supporte qu’un faible courant.',
   },
-  watt: { label: 'Watt', definition: 'L’unité de la puissance : l’énergie utilisée à chaque seconde.' },
+  puissance: {
+    label: 'Puissance',
+    definition: 'L’énergie qu’un appareil utilise à chaque seconde. C’est la tension multipliée par le courant.',
+    explained: { notion: 'puissance', scene: 'each-second' },
+  },
+  watt: {
+    label: 'Watt',
+    definition: 'L’unité de la puissance : l’énergie utilisée à chaque seconde.',
+    explained: { notion: 'puissance', scene: 'each-second' },
+  },
   hertz: { label: 'Hertz', definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.' },
 }
 

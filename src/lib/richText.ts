@@ -11,7 +11,8 @@ export type Segment =
   | { type: 'value'; amount: string; unit: string }
   | { type: 'link'; label: string; notion: string; scene: string }
 
-const MARKUP = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|==([^=]+)==|\{([\d,.]+) ([^}]+)\}|\[([^\]]+)\]\(([^)#]+)#([^)]+)\)/g
+const MARKUP =
+  /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|==([^=]+)==|\{([\d,.\u202f]+) ([^}]+)\}|\[([^\]]+)\]\(([^)#]+)#([^)]+)\)/g
 
 export function parseRichText(text: string): Segment[] {
   const segments: Segment[] = []
@@ -39,6 +40,7 @@ const UNITS: Record<string, [string, string]> = {
   A: ['ampère', 'ampères'],
   mA: ['milliampère', 'milliampères'],
   W: ['watt', 'watts'],
+  kW: ['kilowatt', 'kilowatts'],
   Wh: ['wattheure', 'wattheures'],
   kWh: ['kilowattheure', 'kilowattheures'],
   Hz: ['hertz', 'hertz'],

@@ -24,9 +24,9 @@ test('links the card to the scene that explains the term, and closes it on the w
 })
 
 test('offers no way back for a term no scene explains yet', async () => {
-  await render(TermLink, { props: { term: 'watt', label: 'watt' } })
-  await page.getByRole('button', { name: 'watt' }).click()
-  await expect.element(page.getByRole('dialog', { name: 'Watt' })).toBeVisible()
+  await render(TermLink, { props: { term: 'led', label: 'LED' } })
+  await page.getByRole('button', { name: 'LED' }).click()
+  await expect.element(page.getByRole('dialog', { name: 'LED' })).toBeVisible()
   await expect.element(page.getByRole('link', { name: 'Revoir l’explication' })).not.toBeInTheDocument()
 })
 

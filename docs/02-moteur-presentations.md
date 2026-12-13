@@ -79,12 +79,12 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 
 Les textes des scènes (titres, notes, légendes de schéma) acceptent quatre balises, lues par `src/lib/richText.ts` :
 
-| Écriture                           | Rendu                                                       |
-| ---------------------------------- | ----------------------------------------------------------- |
-| `[[tension]]`, `[[volt\|volts]]`   | mot du glossaire, avec un libellé facultatif après la barre |
-| `==multiplier et diviser==`        | mot surligné                                                |
-| `{1,5 V}`                          | valeur avec unité, lue en toutes lettres (« 1,5 volt »)     |
-| `[la tension](tension#water-loop)` | lien vers une scène d'une notion                            |
+| Écriture                           | Rendu                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `[[tension]]`, `[[volt\|volts]]`   | mot du glossaire, avec un libellé facultatif après la barre                                                         |
+| `==multiplier et diviser==`        | mot surligné                                                                                                        |
+| `{1,5 V}`                          | valeur avec unité, lue en toutes lettres (« 1,5 volt ») ; milliers séparés par une espace fine insécable (`\u202f`) |
+| `[la tension](tension#water-loop)` | lien vers une scène d'une notion                                                                                    |
 
 Un retour à la ligne (`\n`) dans le texte d'une scène titre passe à la ligne à l'écran ; une espace insécable (`\u00a0`) garde un calcul d'un seul tenant.
 
