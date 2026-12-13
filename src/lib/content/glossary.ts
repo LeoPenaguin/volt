@@ -67,6 +67,22 @@ export const TERMS: Record<string, Term> = {
     definition: 'L’unité de la puissance : l’énergie utilisée à chaque seconde.',
     explained: { notion: 'puissance', scene: 'each-second' },
   },
+  energie: {
+    label: 'Énergie',
+    definition:
+      'Ce qu’un appareil a utilisé au total : sa puissance multipliée par le temps. Elle se compte en wattheures.',
+    explained: { notion: 'energie', scene: 'total' },
+  },
+  wattheure: {
+    label: 'Wattheure',
+    definition: 'L’unité d’énergie : un watt pendant une heure. Notée Wh.',
+    explained: { notion: 'energie', scene: 'watt-hour' },
+  },
+  kilowattheure: {
+    label: 'Kilowattheure',
+    definition: 'Mille wattheures, notés kWh. L’unité de la facture d’électricité.',
+    explained: { notion: 'energie', scene: 'kilowatt-hour' },
+  },
   hertz: { label: 'Hertz', definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.' },
 }
 

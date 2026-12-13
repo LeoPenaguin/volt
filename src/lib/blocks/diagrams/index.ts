@@ -1,3 +1,4 @@
+import Bucket from './Bucket.svelte'
 import Circuit from './Circuit.svelte'
 import FlowRate from './FlowRate.svelte'
 import Layers from './Layers.svelte'
@@ -7,6 +8,7 @@ import WaterTower from './WaterTower.svelte'
 
 // Diagrams by the name scenes give them.
 export const DIAGRAMS = {
+  bucket: Bucket,
   circuit: Circuit,
   'flow-rate': FlowRate,
   layers: Layers,
