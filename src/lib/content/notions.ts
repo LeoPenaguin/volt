@@ -12,12 +12,12 @@ export const NOTIONS: Notion[] = [
       {
         id: 'four-words',
         type: 'title',
-        text: 'Volt, ampère, watt, hertz. Quatre mots sur chaque étiquette, rarement expliqués.',
+        text: '[[volt|Volt]], [[ampere|ampère]], [[watt]], [[hertz]]. Quatre mots sur chaque étiquette, rarement expliqués.',
       },
       {
         id: 'two-operations',
         type: 'title',
-        text: 'Deux opérations suffisent pour tout comprendre ici : multiplier et diviser.',
+        text: 'Deux opérations suffisent pour tout comprendre ici : ==multiplier et diviser==.',
         note: {
           label: 'Et les formules ?',
           text: 'Elles résument ce qui a été compris, après coup. Elles restent dans des notes comme celle-ci.',
@@ -27,6 +27,10 @@ export const NOTIONS: Notion[] = [
         id: 'start-anywhere',
         type: 'title',
         text: 'Les notions sont indépendantes. Commencez par celle qui vous intrigue.',
+        note: {
+          label: 'Par où commencer ?',
+          text: "Par exemple par [la tension](tension#water-loop), avec un circuit d'eau.",
+        },
       },
     ],
   },
@@ -50,7 +54,12 @@ export const NOTIONS: Notion[] = [
       {
         id: 'push-is-voltage',
         type: 'title',
-        text: "Cette poussée s'appelle la tension. Elle se mesure en volts.",
+        text: "Cette poussée s'appelle la [[tension]]. Elle se mesure en [[volt|volts]].",
+      },
+      {
+        id: 'everyday-voltages',
+        type: 'title',
+        text: 'Une pile pousse avec {1,5 V}. Une prise de courant, avec {230 V}.',
       },
     ],
   },

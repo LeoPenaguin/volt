@@ -1,0 +1,18 @@
+// The central glossary: scene texts link to it with [[id]]. `explained` names the scene that explains the term.
+export type Term = { label: string; definition: string; explained?: { notion: string; scene: string } }
+
+export const TERMS: Record<string, Term> = {
+  tension: {
+    label: 'Tension',
+    definition: 'La poussée qui fait circuler le courant dans un circuit. Elle se mesure en volts.',
+    explained: { notion: 'tension', scene: 'push-is-voltage' },
+  },
+  volt: {
+    label: 'Volt',
+    definition: 'L’unité de la tension. Une pile en donne 1,5, une prise 230.',
+    explained: { notion: 'tension', scene: 'push-is-voltage' },
+  },
+  ampere: { label: 'Ampère', definition: 'L’unité du courant : la quantité d’électricité qui passe à chaque seconde.' },
+  watt: { label: 'Watt', definition: 'L’unité de la puissance : l’énergie utilisée à chaque seconde.' },
+  hertz: { label: 'Hertz', definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.' },
+}

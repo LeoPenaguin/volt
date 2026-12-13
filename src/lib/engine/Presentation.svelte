@@ -10,7 +10,7 @@
 
   let { title, scenes, scene }: Props = $props()
   let current = $state(0)
-  const sections: HTMLElement[] = $state([])
+  const sections: (HTMLElement | null)[] = $state([])
   let container: HTMLElement
   let track: HTMLElement
   let bar: HTMLElement

@@ -40,8 +40,21 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
     }, index)
   await scrollToStep(1)
   await expect(drawing).toHaveAttribute('data-step', '1')
-  await expect(progress).toHaveAttribute('aria-valuenow', '33')
+  await expect(progress).toHaveAttribute('aria-valuenow', '25')
   await scrollToStep(2)
   await expect(drawing).toHaveAttribute('data-step', '2')
-  await expect(progress).toHaveAttribute('aria-valuenow', '67')
+  await expect(progress).toHaveAttribute('aria-valuenow', '50')
+})
+
+test('opens the term card when a linked word is tapped, then goes back to its explanation', async ({ page }) => {
+  await page.goto('/notion/introduction#four-words')
+  // The prerendered button is there before the page hydrates: press again until the card opens.
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Volt' }).click()
+    await expect(page.getByRole('dialog', { name: 'Volt' })).toBeVisible({ timeout: 500 })
+  }).toPass()
+  await expectNoWcagViolation(page)
+  await page.getByRole('link', { name: 'Revoir l’explication' }).click()
+  await expect(page).toHaveURL('/notion/tension#push-is-voltage')
+  await expect(page.getByText("Cette poussée s'appelle la")).toBeInViewport()
 })
