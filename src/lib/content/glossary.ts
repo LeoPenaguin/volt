@@ -25,8 +25,17 @@ export const TERMS: Record<string, Term> = {
   courant: {
     label: 'Courant',
     definition: 'L’électricité qui circule dans un circuit. Il se mesure en ampères.',
+    explained: { notion: 'courant', scene: 'what-flows' },
   },
-  ampere: { label: 'Ampère', definition: 'L’unité du courant : la quantité d’électricité qui passe à chaque seconde.' },
+  ampere: {
+    label: 'Ampère',
+    definition: 'L’unité du courant : la quantité d’électricité qui passe à chaque seconde.',
+    explained: { notion: 'courant', scene: 'ampere' },
+  },
+  resistance: {
+    label: 'Résistance',
+    definition: 'Ce qui freine le courant, comme un tuyau plus ou moins étroit freine l’eau. Elle se mesure en ohms.',
+  },
   watt: { label: 'Watt', definition: 'L’unité de la puissance : l’énergie utilisée à chaque seconde.' },
   hertz: { label: 'Hertz', definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.' },
 }
