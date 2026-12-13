@@ -7,6 +7,7 @@ import { introduction } from './notions/introduction.ts'
 import { layers } from './notions/layers.ts'
 import { power } from './notions/power.ts'
 import { resistance } from './notions/resistance.ts'
+import { safety } from './notions/safety.ts'
 import { tension } from './notions/tension.ts'
 
 export type Notion = { slug: string; title: string; summary: string; scenes: Scene[] }
@@ -22,6 +23,7 @@ export const NOTIONS: Notion[] = [
   power,
   energy,
   alternating,
+  safety,
 ]
 
 export function findNotion(slug: string): Notion | undefined {

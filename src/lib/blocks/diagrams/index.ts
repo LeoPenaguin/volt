@@ -4,6 +4,7 @@ import Direction from './Direction.svelte'
 import FlowRate from './FlowRate.svelte'
 import Layers from './Layers.svelte'
 import Narrowing from './Narrowing.svelte'
+import ShortCircuit from './ShortCircuit.svelte'
 import WaterPipe from './WaterPipe.svelte'
 import WaterTower from './WaterTower.svelte'
 
@@ -15,6 +16,7 @@ export const DIAGRAMS = {
   'flow-rate': FlowRate,
   layers: Layers,
   narrowing: Narrowing,
+  'short-circuit': ShortCircuit,
   'water-pipe': WaterPipe,
   'water-tower': WaterTower,
 }

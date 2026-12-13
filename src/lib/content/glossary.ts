@@ -94,6 +94,27 @@ export const TERMS: Record<string, Term> = {
       'Un courant qui change de sens sans arrêt, comme celui des prises : cinquante allers-retours par seconde en Europe.',
     explained: { notion: 'continu-alternatif', scene: 'direction' },
   },
+  'court-circuit': {
+    label: 'Court-circuit',
+    definition: 'Un raccourci sans frein pour le courant. Il devient énorme et fait chauffer les fils.',
+    explained: { notion: 'securite', scene: 'short' },
+  },
+  fusible: {
+    label: 'Fusible',
+    definition: 'Un fil fin qui fond quand le courant devient trop fort, et ouvre ainsi le circuit.',
+    explained: { notion: 'securite', scene: 'short' },
+  },
+  disjoncteur: {
+    label: 'Disjoncteur',
+    definition: 'Un interrupteur automatique qui coupe le courant quand il devient trop fort. Il se réarme d’un geste.',
+    explained: { notion: 'securite', scene: 'protections' },
+  },
+  differentiel: {
+    label: 'Différentiel',
+    definition:
+      'Un dispositif qui coupe le courant dès qu’une partie s’échappe du circuit, par exemple à travers un corps.',
+    explained: { notion: 'securite', scene: 'protections' },
+  },
   hertz: {
     label: 'Hertz',
     definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.',
