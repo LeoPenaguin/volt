@@ -85,7 +85,7 @@ Après que le web tourne, pas avant.
 
 - Capacitor initialisé sur le dossier de build statique, projets `ios/` et `android/` versionnés.
 - Scripts pour synchroniser et ouvrir les projets natifs.
-- Barre d'état et zones sûres gérées ; vérification sur un appareil Android milieu de gamme et un iPhone.
+- Barre d'état et zones sûres gérées par `SystemBars`, intégré à Capacitor (pas de plugin `@capacitor/status-bar`), et `viewport-fit=cover` ; vérification sur un appareil Android milieu de gamme et un iPhone.
 
 **Vérification :** l'app s'ouvre sur un simulateur iOS et un émulateur Android.
 
