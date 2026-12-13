@@ -2,7 +2,9 @@
 
 Une présentation n'est pas codée à la main : elle est décrite en données, comme une suite de scènes. Le moteur gère le scroll, les transitions, la progression et les badges.
 
-## Exemple de description (indicatif, le format exact reste à concevoir)
+## Description des scènes
+
+Chaque notion est décrite dans `src/lib/content/notions.ts` (titre, résumé, scènes). Les types de scène sont dans `src/lib/blocks/types.ts` ; seul `title` existe pour l'instant (texte et note en marge facultative). L'exemple ci-dessous montre la direction pour les blocs à venir :
 
 ```ts
 scenes: [
@@ -15,6 +17,14 @@ scenes: [
 ```
 
 Les identifiants et les clés sont en anglais (c'est du code), les textes affichés en français.
+
+## Ce que fait le moteur aujourd'hui
+
+- `src/lib/engine/Presentation.svelte` affiche les scènes l'une sous l'autre, chacune de la hauteur de l'écran, avec un défilement qui s'arrête à chaque scène (`scroll-snap`).
+- La scène courante est celle qui occupe plus de 60 % de l'écran (`IntersectionObserver`) : elle fait avancer la barre de progression et l'annonce « Scène X sur N » aux lecteurs d'écran.
+- Chaque scène porte son identifiant comme ancre : `/notion/introduction#two-operations` ouvre directement ce passage.
+- Le moteur ne connaît pas les blocs : la page lui passe un snippet qui rend chaque scène.
+- Pas encore : sauvegarde de la progression, badges, scènes qui s'arrêtent pour une interaction, animations (GSAP arrivera avec le premier bloc animé).
 
 ## Trois étages
 

@@ -7,3 +7,8 @@ test('shows the app name as the main heading', async () => {
   await render(Page)
   await expect.element(page.getByRole('heading', { level: 1, name: 'Volt' })).toBeVisible()
 })
+
+test('links each notion card to its presentation', async () => {
+  await render(Page)
+  await expect.element(page.getByRole('link', { name: /Introduction/ })).toHaveAttribute('href', '/notion/introduction')
+})

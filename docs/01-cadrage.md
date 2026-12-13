@@ -117,5 +117,5 @@ L'application se présente comme une association et vit des dons, sur le modèle
 - [ ] Contenu des grilles pratiques (réparer, fabriquer, outils) dans les sections basses de l'accueil
 - [ ] Nom définitif (« Volt » est provisoire)
 - [ ] Statut juridique de l'association
-- [ ] Prototype de performance : une scène chargée, testée sur plusieurs téléphones Android et iOS
+- [ ] Fluidité vérifiée sur plusieurs téléphones Android et iOS, sur les vraies scènes (le prototype dédié est abandonné)
 - [ ] Premier storyboard : l'introduction
