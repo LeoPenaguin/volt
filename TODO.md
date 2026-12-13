@@ -15,7 +15,7 @@ Les raccourcis assumés du code portent un commentaire `ponytail:` (`grep -rn "p
 
 ## À surveiller
 
-- **Notion « La tension »** : début en brouillon (schéma du circuit d'eau et une scène) pour faire tourner le bloc schéma. Textes à relire, notion à écrire.
+- **Textes des notions** : premiers jets, à relire (justesse, ton, longueur). Pas encore d'illustrations de décor (collages pop art) : seulement les schémas.
 - **Glossaire** : définitions en brouillon, à relire. Encore absente : l'illustration de l'analogie dans les fiches.
 - **Présentations, encore absent** : sauvegarde de la progression, badges, barre d'état masquée pendant la lecture dans l'appli Capacitor.
 - **E2E sous WebKit** : le serveur de dev affiche « Importing a module script failed » quand un test change de page par un clic. Absent avec le build de production ; les tests passent.
