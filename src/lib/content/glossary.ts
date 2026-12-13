@@ -12,6 +12,10 @@ export const TERMS: Record<string, Term> = {
     definition: 'L’unité de la tension. Une pile en donne 1,5, une prise 230.',
     explained: { notion: 'tension', scene: 'push-is-voltage' },
   },
+  courant: {
+    label: 'Courant',
+    definition: 'L’électricité qui circule dans un circuit. Il se mesure en ampères.',
+  },
   ampere: { label: 'Ampère', definition: 'L’unité du courant : la quantité d’électricité qui passe à chaque seconde.' },
   watt: { label: 'Watt', definition: 'L’unité de la puissance : l’énergie utilisée à chaque seconde.' },
   hertz: { label: 'Hertz', definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.' },
