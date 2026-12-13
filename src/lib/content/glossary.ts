@@ -12,6 +12,16 @@ export const TERMS: Record<string, Term> = {
     definition: 'L’unité de la tension. Une pile en donne 1,5, une prise 230.',
     explained: { notion: 'tension', scene: 'push-is-voltage' },
   },
+  circuit: {
+    label: 'Circuit',
+    definition: 'Une boucle fermée que le courant parcourt : il sort de la source, traverse l’appareil et y revient.',
+    explained: { notion: 'circuit', scene: 'closing-the-loop' },
+  },
+  interrupteur: {
+    label: 'Interrupteur',
+    definition: 'Ce qui ouvre ou ferme la boucle d’un circuit. Ouvert, plus rien ne circule.',
+    explained: { notion: 'circuit', scene: 'switch' },
+  },
   courant: {
     label: 'Courant',
     definition: 'L’électricité qui circule dans un circuit. Il se mesure en ampères.',
