@@ -17,3 +17,22 @@ test('renders a diagram scene as a drawing with captions', async () => {
   await expect.element(page.getByRole('img', { name: 'Un tuyau' })).toBeInTheDocument()
   await expect.element(page.getByText('Vide.')).toBeInTheDocument()
 })
+
+test('renders a calculator scene as text with a calculator under it', async () => {
+  await render(SceneBlock, {
+    props: {
+      scene: {
+        id: 'try',
+        type: 'calculator',
+        text: 'Essayez.',
+        quantities: [
+          { label: 'Tension', unit: 'V', value: 2 },
+          { label: 'Courant', unit: 'A', value: 3 },
+          { label: 'Puissance', unit: 'W', value: 6 },
+        ],
+      },
+    },
+  })
+  await expect.element(page.getByText('Essayez.')).toBeVisible()
+  await expect.element(page.getByRole('status').getByText('6 watts égale 2 volts fois 3 ampères')).toBeInTheDocument()
+})

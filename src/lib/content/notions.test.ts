@@ -42,6 +42,18 @@ test('sends each glossary term back to an existing scene', () => {
   expect(explained.filter(({ notion, scene }) => !sceneExists(notion, scene))).toEqual([])
 })
 
+test('calculates with three quantities in known units, consistent with each other', () => {
+  const calculators = NOTIONS.flatMap(({ scenes }) =>
+    scenes.flatMap((scene) => (scene.type === 'calculator' ? [scene] : [])),
+  )
+  for (const { quantities } of calculators) {
+    expect(quantities.filter(({ unit }) => !isKnownUnit(unit))).toEqual([])
+    const [first, second, product] = quantities.map(({ value }) => value)
+    expect(quantities).toHaveLength(3)
+    expect(first * second).toBe(product)
+  }
+})
+
 test('gives every scene of a notion its own id', () => {
   for (const notion of NOTIONS) {
     const ids = notion.scenes.map(({ id }) => id)

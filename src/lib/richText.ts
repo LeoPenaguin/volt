@@ -49,8 +49,8 @@ export function isKnownUnit(unit: string): boolean {
   return unit in UNITS
 }
 
-// French plural from 2 on: « 1,5 volt », « 12 volts ».
+// French plural from 2 on: « 1,5 volt », « 12 volts », « 2 300 watts ».
 export function spokenValue(amount: string, unit: string): string {
   const [one, many] = UNITS[unit] ?? [unit, unit]
-  return `${amount} ${Number(amount.replace(',', '.')) >= 2 ? many : one}`
+  return `${amount} ${Number(amount.replace(/\s/g, '').replace(',', '.')) >= 2 ? many : one}`
 }

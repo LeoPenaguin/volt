@@ -13,12 +13,18 @@ test('opens a notion from its card and reads it to the end', async ({ page }) =>
 test('opens a presentation at the scene named in the link', async ({ page }) => {
   await page.goto('/notion/introduction#two-operations')
   await expect(page.getByText('Deux opérations suffisent')).toBeInViewport()
-  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '67')
+  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '50')
 })
 
 test('leaves the presentation for the home page', async ({ page }) => {
   await page.goto('/notion/introduction')
   await page.getByRole('link', { name: 'Quitter la présentation' }).click()
+  await expect(page).toHaveURL('/')
+})
+
+test('goes back to the notion grid from the last scene of the introduction', async ({ page }) => {
+  await page.goto('/notion/introduction#start-anywhere')
+  await page.getByRole('link', { name: 'Voir les notions' }).click()
   await expect(page).toHaveURL('/')
 })
 

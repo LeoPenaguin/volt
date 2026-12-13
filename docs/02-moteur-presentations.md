@@ -38,6 +38,14 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 - Chaque dessin est un composant SVG de `src/lib/blocks/diagrams/`, qui reçoit `step` et `playing` (faux hors écran : les animations en boucle se mettent en pause). Il est enregistré sous un nom dans `diagrams/index.ts`, que les scènes citent (`diagram: 'water-pipe'`).
 - Passages entre étapes en transitions CSS sur `opacity` et `transform`. GSAP n'est pas encore installé : il viendra pour une animation liée en continu à la position du scroll.
 
+## La calculette
+
+- Une scène `calculator` : le texte de la scène, puis trois grandeurs liées par une multiplication (première × deuxième = troisième), avec leurs valeurs de départ.
+- Le lecteur choisit la grandeur à calculer et tape les deux autres : selon son choix, la calculette multiplie ou divise. L'opération s'écrit en entier sous les champs (« 10 A = 2 300 W ÷ 230 V »), lue en toutes lettres par les lecteurs d'écran.
+- Les champs acceptent la virgule et les espaces entre milliers. Sans résultat possible (champ vide, division par zéro), un message le dit.
+- Le test d'intégrité vérifie les unités et que les valeurs de départ tombent juste.
+- La scène tient dans un écran de téléphone : les deux champs sont côte à côte.
+
 ## Trois étages
 
 1. **Le moteur** : scroll, enchaînement des scènes, sauvegarde de la progression (locale pour le MVP), déclenchement des badges. Écrit une fois.
@@ -76,6 +84,8 @@ Les textes des scènes (titres, notes, légendes de schéma) acceptent quatre ba
 | `==multiplier et diviser==`        | mot surligné                                                |
 | `{1,5 V}`                          | valeur avec unité, lue en toutes lettres (« 1,5 volt »)     |
 | `[la tension](tension#water-loop)` | lien vers une scène d'une notion                            |
+
+Un retour à la ligne (`\n`) dans le texte d'une scène titre passe à la ligne à l'écran ; une espace insécable (`\u00a0`) garde un calcul d'un seul tenant.
 
 Un test d'intégrité (`src/lib/content/notions.test.ts`) vérifie que chaque terme, unité et lien cité existe.
 

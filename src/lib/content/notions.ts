@@ -24,9 +24,15 @@ export const NOTIONS: Notion[] = [
         },
       },
       {
+        id: 'everyday-math',
+        type: 'title',
+        text: '10\u00a0% de batterie par heure\u00a0×\u00a05\u00a0heures =\u00a050\u00a0%\n==On multiplie.==\n\n100\u00a0%\u00a0÷\u00a010\u00a0% par heure =\u00a010\u00a0heures\n==On divise.==',
+      },
+      {
         id: 'start-anywhere',
         type: 'title',
         text: 'Les notions sont indépendantes. Commencez par celle qui vous intrigue.',
+        home: 'Voir les notions',
         note: {
           label: 'Par où commencer ?',
           text: "Par exemple par [la tension](tension#water-loop), avec un circuit d'eau.",
