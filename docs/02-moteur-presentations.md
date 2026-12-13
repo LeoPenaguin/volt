@@ -62,9 +62,22 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 
 ## Glossaire
 
-- Un fichier central de termes : identifiant, libellé, définition en une phrase, illustration de l'analogie, scène qui l'explique (notion + identifiant de scène).
-- Dans les textes, `[[tension]]` devient automatiquement un mot cliquable qui ouvre la fiche du terme.
+- Un fichier central de termes (`src/lib/content/glossary.ts`) : identifiant, libellé, définition en une phrase, illustration de l'analogie, scène qui l'explique (notion + identifiant de scène).
+- Dans les textes, `[[tension]]` devient un mot cliquable qui ouvre la fiche du terme dans un panneau du bas, avec un lien « Revoir l'explication » vers la scène qui l'explique.
 - Le même fichier génère la page Lexique de l'onglet Référence.
+
+## Texte enrichi
+
+Les textes des scènes (titres, notes, légendes de schéma) acceptent quatre balises, lues par `src/lib/richText.ts` :
+
+| Écriture                           | Rendu                                                       |
+| ---------------------------------- | ----------------------------------------------------------- |
+| `[[tension]]`, `[[volt\|volts]]`   | mot du glossaire, avec un libellé facultatif après la barre |
+| `==multiplier et diviser==`        | mot surligné                                                |
+| `{1,5 V}`                          | valeur avec unité, lue en toutes lettres (« 1,5 volt »)     |
+| `[la tension](tension#water-loop)` | lien vers une scène d'une notion                            |
+
+Un test d'intégrité (`src/lib/content/notions.test.ts`) vérifie que chaque terme, unité et lien cité existe.
 
 ## Mouvement et capteurs
 

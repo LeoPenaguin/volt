@@ -4,6 +4,7 @@
 <script lang="ts">
   import { observeMiddle } from '#lib/observeMiddle.ts'
   import { DIAGRAMS, type DiagramName } from './diagrams/index.ts'
+  import RichText from './inline/RichText.svelte'
   import type { CaptionMotion } from './types.ts'
 
   type Props = { diagram: DiagramName; label: string; steps: string[]; captions?: CaptionMotion }
@@ -12,7 +13,7 @@
   let step = $state(0)
   let onScreen = $state(false)
   let root: HTMLElement
-  const stepScreens: HTMLElement[] = $state([])
+  const stepScreens: (HTMLElement | null)[] = $state([])
   const Drawing = $derived(DIAGRAMS[diagram])
   // Each step screen names a scroll timeline that drives its sliding caption.
   const timelines = $derived(steps.map((_, index) => `--step-${String(index)}`))
@@ -47,7 +48,7 @@
             data-active={index === step}
             style:animation-timeline={timelines[index]}
           >
-            <p class="frame bg-card p-4 text-xl font-semibold shadow-hard">{caption}</p>
+            <p class="frame bg-card p-4 text-xl font-semibold shadow-hard"><RichText text={caption} /></p>
           </li>
         {/each}
       </ol>
@@ -61,7 +62,9 @@
         style:view-timeline-name={timelines[index]}
       >
         {#if captions === 'rise'}
-          <p class="frame mx-auto max-w-xl bg-card p-4 text-xl font-semibold shadow-hard">{caption}</p>
+          <p class="frame mx-auto max-w-xl bg-card p-4 text-xl font-semibold shadow-hard">
+            <RichText text={caption} />
+          </p>
         {/if}
       </li>
     {/each}
