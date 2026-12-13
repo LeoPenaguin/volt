@@ -92,6 +92,7 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 - Mobile d'abord. Les présentations occupent toute la hauteur (`100dvh`, jamais `100vh`) et respectent `safe-area-inset-*`. Pendant une présentation : pas de barre d'onglets ni de menu, seulement une fine barre de progression et un bouton de sortie.
 - Schémas composés à la verticale (lecture de haut en bas).
 - Deux couches visuelles qui restent séparées dans le code : les composants d'interface (design system néo-brutaliste, surtout noir et blanc, couleur réservée à la mise en évidence et aux statuts info, warning, error) et le décor des présentations (pop art, aplats criards, collage). Voir [docs/03-direction-artistique.md](docs/03-direction-artistique.md).
+- Interface : jetons plutôt que valeurs en dur (`frame`, `shadow-hard`, `bg-highlight`, `text-error`, `fill-foreground`…), jamais `white` ou `black`. Jetons listés dans la direction artistique.
 - Les statuts ne reposent jamais sur la seule couleur : icône, motif ou bordure en plus.
 - Termes techniques écrits `[[terme]]` dans les textes, reliés au glossaire central.
 - Aucune formule obligatoire : multiplier et diviser suffisent, les formules vont dans des notes repliables.

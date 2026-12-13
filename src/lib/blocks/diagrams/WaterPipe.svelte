@@ -9,8 +9,8 @@
 </script>
 
 <svg viewBox="0 0 240 240" role="img" aria-label={label} class="w-full max-w-xs" data-step={step}>
-  <rect x="40" y="40" width="160" height="160" rx="12" fill="none" stroke="black" stroke-width="32" />
-  <rect x="40" y="40" width="160" height="160" rx="12" fill="none" stroke="white" stroke-width="20" />
+  <rect x="40" y="40" width="160" height="160" rx="12" fill="none" stroke-width="32" class="stroke-foreground" />
+  <rect x="40" y="40" width="160" height="160" rx="12" fill="none" stroke-width="20" class="stroke-background" />
   <rect
     data-testid="water"
     x="40"
@@ -32,14 +32,14 @@
     {#each Array.from({ length: PARTICLE_COUNT }, (_, index) => index) as index (index)}
       <circle
         r="4"
-        fill="white"
+        class="fill-background"
         style:animation-duration={`${String(LOOP_SECONDS)}s`}
         style:animation-delay={`${String((-index * LOOP_SECONDS) / PARTICLE_COUNT)}s`}
       />
     {/each}
   </g>
-  <circle cx="40" cy="120" r="26" fill="white" stroke="black" stroke-width="6" />
-  <path d="M40 104 L52 128 L28 128 Z" fill="black" />
+  <circle cx="40" cy="120" r="26" stroke-width="6" class="fill-background stroke-foreground" />
+  <path d="M40 104 L52 128 L28 128 Z" class="fill-foreground" />
 </svg>
 
 <style>

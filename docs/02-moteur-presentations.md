@@ -21,14 +21,19 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 ## Ce que fait le moteur aujourd'hui
 
 - `src/lib/engine/Presentation.svelte` affiche les scènes l'une sous l'autre, chacune de la hauteur de l'écran, avec un défilement qui s'arrête à chaque scène (`scroll-snap`).
-- Une scène peut être plus haute que l'écran (un schéma à trois étapes en fait trois). La scène courante est celle qui traverse le milieu de l'écran (`IntersectionObserver`, `src/lib/observeMiddle.ts`) : elle fait avancer la barre de progression et l'annonce « Scène X sur N » aux lecteurs d'écran.
+- Une scène peut être plus haute que l'écran (un schéma à trois étapes en fait trois). La scène courante est celle qui traverse le milieu de l'écran (`IntersectionObserver`, `src/lib/observeMiddle.ts`) : elle donne l'annonce « Scène X sur N » aux lecteurs d'écran.
+- La barre de progression suit la position du scroll : vide en haut, pleine à la dernière scène, et elle avance aussi pendant les étapes d'un schéma. Elle est écrite directement sur l'élément à chaque événement de scroll, sans passer par l'état réactif.
 - Chaque scène porte son identifiant comme ancre : `/notion/introduction#two-operations` ouvre directement ce passage.
 - Le moteur ne connaît pas les blocs : la page lui passe un snippet qui rend chaque scène.
 - Pas encore : sauvegarde de la progression, badges, scènes qui s'arrêtent pour une interaction.
 
 ## Le bloc schéma
 
-- Récit au scroll : le dessin reste fixé en haut de l'écran pendant qu'une légende par étape défile par-dessus, avec un arrêt à chaque légende. L'étape courante est celle dont la légende traverse le milieu de l'écran.
+- Récit au scroll : le dessin reste fixé en haut de l'écran, un écran de scroll par étape, avec un arrêt à chacune. L'étape courante est celle dont l'écran traverse le milieu de l'écran.
+- Le geste est toujours un scroll vertical ; c'est le contenu du bloc qui peut bouger autrement. Les légendes ont deux modes, choisis scène par scène (`captions`) :
+  - `rise` (par défaut) : la légende monte avec la page, par-dessus le dessin ;
+  - `slide` : la légende glisse de droite à gauche au rythme du doigt, comme un scroll horizontal. Fait en CSS natif (`animation-timeline: view()`, Chrome et Safari) ; en mouvement réduit elle apparaît en fondu, et sans prise en charge (Firefox) seule la légende de l'étape courante s'affiche.
+- D'autres blocs peuvent suivre le même principe : un geste vertical qui anime le contenu dans une autre direction.
 - Les lecteurs d'écran lisent les légendes dans l'ordre ; le dessin porte une description (`label`).
 - Chaque dessin est un composant SVG de `src/lib/blocks/diagrams/`, qui reçoit `step` et `playing` (faux hors écran : les animations en boucle se mettent en pause). Il est enregistré sous un nom dans `diagrams/index.ts`, que les scènes citent (`diagram: 'water-pipe'`).
 - Passages entre étapes en transitions CSS sur `opacity` et `transform`. GSAP n'est pas encore installé : il viendra pour une animation liée en continu à la position du scroll.
