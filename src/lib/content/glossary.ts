@@ -35,6 +35,27 @@ export const TERMS: Record<string, Term> = {
   resistance: {
     label: 'Résistance',
     definition: 'Ce qui freine le courant, comme un tuyau plus ou moins étroit freine l’eau. Elle se mesure en ohms.',
+    explained: { notion: 'resistance', scene: 'brake' },
+  },
+  ohm: {
+    label: 'Ohm',
+    definition: 'L’unité de la résistance, notée Ω. Plus il y a d’ohms, plus le courant est freiné.',
+    explained: { notion: 'resistance', scene: 'ohm' },
+  },
+  conducteur: {
+    label: 'Conducteur',
+    definition: 'Une matière qui laisse bien passer le courant, comme le cuivre ou l’eau salée.',
+    explained: { notion: 'resistance', scene: 'conductors' },
+  },
+  isolant: {
+    label: 'Isolant',
+    definition: 'Une matière qui bloque presque tout le courant, comme le plastique, le verre ou l’air sec.',
+    explained: { notion: 'resistance', scene: 'conductors' },
+  },
+  led: {
+    label: 'LED',
+    definition:
+      'Une petite lampe électronique qui éclaire beaucoup en consommant peu. Elle ne supporte qu’un faible courant.',
   },
   watt: { label: 'Watt', definition: 'L’unité de la puissance : l’énergie utilisée à chaque seconde.' },
   hertz: { label: 'Hertz', definition: 'Le nombre d’allers-retours par seconde d’un courant alternatif.' },
