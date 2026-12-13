@@ -24,6 +24,7 @@ describe('parseRichText', () => {
 
   test('reads a value and its unit', () => {
     expect(parseRichText('{1,5 V}')).toEqual([{ type: 'value', amount: '1,5', unit: 'V' }])
+    expect(parseRichText('{2\u202f300 W}')).toEqual([{ type: 'value', amount: '2\u202f300', unit: 'W' }])
   })
 
   test('reads a link to a scene of a notion', () => {

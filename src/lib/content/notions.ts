@@ -3,13 +3,14 @@ import { circuit } from './notions/circuit.ts'
 import { current } from './notions/current.ts'
 import { introduction } from './notions/introduction.ts'
 import { layers } from './notions/layers.ts'
+import { power } from './notions/power.ts'
 import { resistance } from './notions/resistance.ts'
 import { tension } from './notions/tension.ts'
 
 export type Notion = { slug: string; title: string; summary: string; scenes: Scene[] }
 
 // One file per notion in notions/, listed in the order of the home grid.
-export const NOTIONS: Notion[] = [introduction, layers, circuit, current, tension, resistance]
+export const NOTIONS: Notion[] = [introduction, layers, circuit, current, tension, resistance, power]
 
 export function findNotion(slug: string): Notion | undefined {
   return NOTIONS.find((notion) => notion.slug === slug)
