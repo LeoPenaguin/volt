@@ -9,7 +9,7 @@ Les versions des outils ne sont pas figées ici : prendre les dernières version
 - `git init`, branche `main`.
 - `.gitignore` (node_modules, build, `.svelte-kit`, coverage, playwright-report, test-results, `.env`, `*.local`, `.DS_Store`). Modèle : `../pixelnul/.gitignore`.
 - `.editorconfig` : espaces, indentation 2, LF, UTF-8, ligne finale, pas d'espaces de fin sauf en Markdown. Modèle : `../pixelnul/.editorconfig`.
-- `README.md` court (quoi, comment lancer, lien vers `docs/`), `LICENSE` (à choisir avec le propriétaire), `SECURITY.md` (signalement privé via GitHub), `TODO.md` (points à surveiller, limites connues), `version.txt` (`0.0.0`).
+- `README.md` court (quoi, comment lancer, lien vers `docs/`), `LICENSE` (code sous MIT, contenu pédagogique sous CC BY-NC-SA 4.0, précisé dans le README), `SECURITY.md` (signalement privé via GitHub), `TODO.md` (points à surveiller, limites connues), `version.txt` (`0.0.0`).
 - Garder `docs/README.md` comme sommaire numéroté des docs, comme `../pixelnul/docs/README.md`.
 
 **Vérification :** `git status` propre après le premier commit (avec accord).
@@ -68,7 +68,7 @@ Modèle : `../pixelnul/.github/`.
 - **Modèle de PR** : Pourquoi / Ce qui change / Hors de cette PR / Vérifications.
 - **Modèles d'issues** en français et au vouvoiement (les utilisateurs les lisent) : Bug, Idée ; issues vides désactivées ; lien vers le signalement de faille privé.
 - **`FUNDING.yml`** quand le lien de dons existera.
-- Protection de `main` (PR obligatoires, CI verte) : réglage GitHub à faire par le propriétaire, à lui rappeler.
+- Protection de `main` par un ruleset GitHub (dépôt public) : ni suppression ni force-push, PR fusionnées en squash obligatoires, job CI `web` vert. Signalement privé de faille activé.
 
 **Vérification :** la CI passe sur une première PR.
 
@@ -99,4 +99,3 @@ Après que le web tourne, pas avant.
 
 - Budget de performance automatisé (Lighthouse CI ou équivalent).
 - Hébergement du site statique et déploiement automatique depuis les releases.
-- Licence du code et du contenu (le contenu pédagogique peut avoir une licence différente du code, par exemple Creative Commons).

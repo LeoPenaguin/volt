@@ -17,3 +17,8 @@ Les autres commandes (lint, types, tests, build) sont dans [CLAUDE.md](CLAUDE.md
 ## Documentation
 
 Le produit, le moteur de présentations et la direction artistique sont décrits dans [docs/](docs/README.md).
+
+## Licence
+
+- **Code** : [MIT](LICENSE). Libre de le réutiliser, en gardant la mention d'auteur.
+- **Contenu pédagogique** (textes, schémas et illustrations des notions, dans `src/lib/content/` et `static/`) : [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Partage et adaptation libres avec attribution et sous la même licence, sans usage commercial.
