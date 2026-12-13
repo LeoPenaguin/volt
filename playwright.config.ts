@@ -17,7 +17,8 @@ export default defineConfig({
     { name: 'mobile-ios', use: devices['iPhone 17'] },
   ],
   webServer: {
-    command: `pnpm exec vite dev --port ${String(PORT)} --strictPort`,
+    // --bypass-lock: runs next to the developer's own `pnpm dev` (Vite 8 allows one dev server per project).
+    command: `pnpm exec vite dev --port ${String(PORT)} --strictPort --bypass-lock`,
     url: `http://localhost:${String(PORT)}`,
     reuseExistingServer: !process.env.CI,
   },

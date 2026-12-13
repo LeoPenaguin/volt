@@ -1,33 +1,22 @@
-<!-- Full-screen presentation: one scene per screen height, snapped scroll, thin progress bar and an exit link.
+<!-- Full-screen presentation: scenes one under the other, snapped scroll, thin progress bar and an exit link.
      Knows nothing about blocks: the caller renders each scene through the `scene` snippet. -->
 <script lang="ts" generics="TScene extends { id: string }">
   import XIcon from '@lucide/svelte/icons/x'
   import type { Snippet } from 'svelte'
   import { resolve } from '$app/paths'
+  import { observeMiddle } from '#lib/observeMiddle.ts'
 
   type Props = { title: string; scenes: TScene[]; scene: Snippet<[TScene]> }
 
-  const VISIBLE_RATIO = 0.6 // share of a scene on screen for it to become the current one
-
   let { title, scenes, scene }: Props = $props()
   let current = $state(0)
-  let container: HTMLElement
   const sections: HTMLElement[] = $state([])
 
-  $effect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries.filter(({ isIntersecting }) => isIntersecting)) {
-          current = sections.indexOf(entry.target as HTMLElement)
-        }
-      },
-      { root: container, threshold: VISIBLE_RATIO },
-    )
-    for (const section of sections) observer.observe(section)
-    return () => {
-      observer.disconnect()
-    }
-  })
+  $effect(() =>
+    observeMiddle(sections, (index) => {
+      current = index
+    }),
+  )
 </script>
 
 <div class="fixed inset-0">
@@ -55,9 +44,9 @@
     </a>
   </header>
 
-  <main bind:this={container} class="h-dvh snap-y snap-mandatory overflow-y-auto">
+  <main class="h-dvh snap-y snap-mandatory overflow-y-auto">
     {#each scenes as item, index (item.id)}
-      <section id={item.id} bind:this={sections[index]} class="h-dvh snap-start">
+      <section id={item.id} bind:this={sections[index]} class="snap-start">
         {@render scene(item)}
       </section>
     {/each}
