@@ -14,7 +14,7 @@
 >
   <a
     href={resolve('/')}
-    class="frame mb-8 inline-flex items-center gap-2 bg-card px-3 py-2 font-bold shadow-hard hover:bg-highlight active:translate-1 active:shadow-none"
+    class="frame mb-8 inline-flex items-center gap-2 bg-card px-3 py-2 font-bold shadow-hard hover:bg-highlight hover:text-accent-foreground active:translate-1 active:shadow-none"
   >
     <ArrowLeftIcon aria-hidden="true" />
     Accueil
@@ -29,7 +29,7 @@
           <dd class="mt-3">
             <a
               href={resolve(`/notion/[slug]#${term.explained.scene}`, { slug: term.explained.notion })}
-              class="font-bold underline decoration-highlight decoration-4 underline-offset-4 hover:bg-highlight"
+              class="font-bold underline decoration-highlight decoration-4 underline-offset-4 hover:bg-highlight hover:text-accent-foreground"
             >
               Revoir l’explication
             </a>

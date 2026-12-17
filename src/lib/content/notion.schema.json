@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "L’adresse de la notion (/notion/slug), en français, et le nom de son fichier. Minuscules sans accents et tirets."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Une phrase, sous le titre sur la carte de l’accueil."
+    },
+    "scenes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Identifiant de la scène, en anglais, unique sur toutes les notions. Minuscules sans accents et tirets."
+              },
+              "type": {
+                "type": "string",
+                "const": "title"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Le texte de la scène. \\n passe à la ligne. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
+              },
+              "note": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
+                  }
+                },
+                "required": ["label", "text"],
+                "additionalProperties": false,
+                "description": "Une note repliable en marge, par exemple pour une formule."
+              },
+              "home": {
+                "description": "Libellé d’un lien vers la grille des notions (dernière scène).",
+                "type": "string",
+                "minLength": 1
+              },
+              "backdrop": {
+                "type": "object",
+                "properties": {
+                  "subjects": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": ["voltage", "current", "resistance", "power", "energy", "frequency", "danger", "neutral"]
+                    },
+                    "description": "Les sujets de la scène : chacun apporte sa couleur à la trame."
+                  },
+                  "effects": {
+                    "description": "Chaque effet et son intensité (1 par défaut). breathe : rien de particulier ; flow : un courant passe ; swing : il change de sens ; slope : une tension pousse ; bulge : quelque chose s’accumule.",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "enum": ["breathe", "flow", "swing", "slope", "bulge"]
+                    },
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1.5
+                    }
+                  },
+                  "angle": {
+                    "description": "Sens des couleurs et des effets, en degrés (90 = vers le bas).",
+                    "type": "number"
+                  },
+                  "size": {
+                    "description": "Taille des points, pour une quantité : plus il y en a, plus ils sont gros. 1 par défaut.",
+                    "type": "number",
+                    "minimum": 0.6,
+                    "maximum": 1.2
+                  },
+                  "burst": {
+                    "description": "Joué une fois à l’arrivée : ripple, une onde ; surge, un sursaut (danger).",
+                    "type": "string",
+                    "enum": ["ripple", "surge"]
+                  },
+                  "restart": {
+                    "description": "L’animation repart de zéro au lieu de continuer celle d’avant.",
+                    "type": "boolean"
+                  }
+                },
+                "required": ["subjects"],
+                "additionalProperties": false,
+                "description": "La trame de points derrière la scène. Voir docs/03-direction-artistique.md."
+              }
+            },
+            "required": ["id", "type", "text"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Identifiant de la scène, en anglais, unique sur toutes les notions. Minuscules sans accents et tirets."
+              },
+              "type": {
+                "type": "string",
+                "const": "calculator"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Le texte au-dessus de la calculette. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
+              },
+              "note": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
+                  }
+                },
+                "required": ["label", "text"],
+                "additionalProperties": false,
+                "description": "Une note repliable en marge, par exemple pour une formule."
+              },
+              "quantities": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                      },
+                      "value": {
+                        "type": "number",
+                        "description": "Valeur de départ."
+                      }
+                    },
+                    "required": ["label", "unit", "value"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                      },
+                      "value": {
+                        "type": "number",
+                        "description": "Valeur de départ."
+                      }
+                    },
+                    "required": ["label", "unit", "value"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                      },
+                      "value": {
+                        "type": "number",
+                        "description": "Valeur de départ."
+                      }
+                    },
+                    "required": ["label", "unit", "value"],
+                    "additionalProperties": false
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Trois grandeurs : la première × la deuxième = la troisième."
+              },
+              "backdrop": {
+                "type": "object",
+                "properties": {
+                  "subjects": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": ["voltage", "current", "resistance", "power", "energy", "frequency", "danger", "neutral"]
+                    },
+                    "description": "Les sujets de la scène : chacun apporte sa couleur à la trame."
+                  },
+                  "effects": {
+                    "description": "Chaque effet et son intensité (1 par défaut). breathe : rien de particulier ; flow : un courant passe ; swing : il change de sens ; slope : une tension pousse ; bulge : quelque chose s’accumule.",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "enum": ["breathe", "flow", "swing", "slope", "bulge"]
+                    },
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1.5
+                    }
+                  },
+                  "angle": {
+                    "description": "Sens des couleurs et des effets, en degrés (90 = vers le bas).",
+                    "type": "number"
+                  },
+                  "size": {
+                    "description": "Taille des points, pour une quantité : plus il y en a, plus ils sont gros. 1 par défaut.",
+                    "type": "number",
+                    "minimum": 0.6,
+                    "maximum": 1.2
+                  },
+                  "burst": {
+                    "description": "Joué une fois à l’arrivée : ripple, une onde ; surge, un sursaut (danger).",
+                    "type": "string",
+                    "enum": ["ripple", "surge"]
+                  },
+                  "restart": {
+                    "description": "L’animation repart de zéro au lieu de continuer celle d’avant.",
+                    "type": "boolean"
+                  }
+                },
+                "required": ["subjects"],
+                "additionalProperties": false,
+                "description": "La trame de points derrière la scène. Voir docs/03-direction-artistique.md."
+              }
+            },
+            "required": ["id", "type", "text", "quantities"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Identifiant de la scène, en anglais, unique sur toutes les notions. Minuscules sans accents et tirets."
+              },
+              "type": {
+                "type": "string",
+                "const": "diagram"
+              },
+              "diagram": {
+                "type": "string",
+                "enum": [
+                  "bucket",
+                  "circuit",
+                  "direction",
+                  "flow-rate",
+                  "layers",
+                  "narrowing",
+                  "short-circuit",
+                  "water-pipe",
+                  "water-tower"
+                ],
+                "description": "Le schéma animé, un composant de src/lib/blocks/diagrams/."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Ce que montre le dessin, pour les lecteurs d’écran."
+              },
+              "steps": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "La légende d’une étape. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
+                },
+                "description": "Une légende par étape du schéma."
+              }
+            },
+            "required": ["id", "type", "diagram", "label", "steps"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "description": "Dans l’ordre de lecture. La première et la dernière sont des scènes title ; la dernière a home."
+    }
+  },
+  "required": ["slug", "title", "summary", "scenes"],
+  "additionalProperties": false,
+  "description": "Une notion : une carte de l’accueil et la présentation qu’elle ouvre."
+}

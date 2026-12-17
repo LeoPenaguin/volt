@@ -1,15 +1,20 @@
 <!-- Full-screen reader: every notion one after the other in a single snapped scroll, so moving to the next or the
      previous notion is just one more scroll, like between scenes. Thin progress bar for the notion on screen, exit link.
-     Knows nothing about blocks: the caller renders each scene through the `scene` snippet. -->
+     Knows nothing about blocks: the caller renders each scene through the `scene` snippet. Behind the scenes, the grid
+     of dots takes the backdrop of the scene on screen, and ripples where the reader taps. -->
 <script
   lang="ts"
-  generics="TScene extends { id: string }, TNotion extends { slug: string; title: string; scenes: TScene[] }"
+  generics="TScene extends { id: string; backdrop?: Backdrop }, TNotion extends { slug: string; title: string; scenes: TScene[] }"
 >
   import ArrowUpIcon from '@lucide/svelte/icons/arrow-up'
   import XIcon from '@lucide/svelte/icons/x'
   import { tick, untrack, type Snippet } from 'svelte'
+  import { prefersReducedMotion } from 'svelte/motion'
   import { resolve } from '$app/paths'
+  import type { Backdrop, Burst } from '#lib/dotField.ts'
+  import { feel } from '#lib/haptics.ts'
   import { observeMiddle } from '#lib/observeMiddle.ts'
+  import DotField from './DotField.svelte'
 
   // start: the notion the address names; onnotion: another notion now fills the screen.
   type Props = { notions: TNotion[]; start: string; scene: Snippet<[TScene]>; onnotion: (notion: TNotion) => void }
@@ -26,6 +31,8 @@
   let current = $state.raw(untrack(() => ({ notion: shown[0], index: 0 })))
   const sections: (HTMLElement | null)[] = $state([])
   let container: HTMLElement
+  // Typed by hand: ESLint sees a Svelte component's exports as `any`.
+  let field: { trigger: (burst: Burst, x: number, y: number) => void }
   let track: HTMLElement
   let bar: HTMLElement
   // Captured once mounted: bound elements turn null while the page is torn down, and a last scroll event may follow.
@@ -74,25 +81,38 @@
     if (!settled) return
     return observeMiddle(sections, (index) => {
       const step = steps[index]
-      if (step.notion !== current.notion) onnotion(step.notion)
+      if (step.notion !== current.notion) {
+        onnotion(step.notion)
+        feel('boundary')
+      } else if (step.index !== current.index) feel('tick')
       current = step
     })
   })
 
   $effect(() => {
     const view = { scroller: container, track, bar }
+    // Felt once when the notion is read to its end, again only after leaving its end.
+    let finished = false
     const show = () => {
-      showProgress(view)
+      const full = showProgress(view) === 1
+      if (full && !finished) feel('done')
+      finished = full
+    }
+    // Decor only, on top of what the tap does: not a control, so no keyboard path is owed.
+    const ripple = (event: MouseEvent) => {
+      field.trigger('ripple', event.clientX, event.clientY)
     }
     container.addEventListener('scroll', show, { passive: true })
+    container.addEventListener('click', ripple)
     return () => {
       view.scroller.removeEventListener('scroll', show)
+      view.scroller.removeEventListener('click', ripple)
     }
   })
 
   // Progress of the notion crossing the middle of the screen, steps of a tall scene included. Written straight to the
   // elements: scroll events fire every frame and must not go through reactive state.
-  function showProgress(view: View) {
+  function showProgress(view: View): number {
     const { scroller } = view
     const middle = scroller.scrollTop + scroller.clientHeight / 2
     const block = blocksOf(scroller).reduce((found, candidate) => (candidate.offsetTop <= middle ? candidate : found))
@@ -102,10 +122,16 @@
     const ratio = Math.min(Math.max((scroller.scrollTop - block.offsetTop) / span, 0), 1)
     view.bar.style.transform = `scaleX(${String(ratio)})`
     view.track.setAttribute('aria-valuenow', String(Math.round(ratio * 100)))
+    return ratio
   }
 </script>
 
 <div class="fixed inset-0">
+  <DotField
+    bind:this={field}
+    backdrop={current.notion.scenes[current.index].backdrop}
+    still={prefersReducedMotion.current}
+  />
   <h1 class="sr-only">{current.notion.title}</h1>
   <p class="sr-only" aria-live="polite">
     {`Scène ${String(current.index + 1)} sur ${String(current.notion.scenes.length)}`}
@@ -159,7 +185,7 @@
               <a
                 data-next
                 href={resolve('/notion/[slug]', { slug: next.slug })}
-                class="flex items-center justify-center gap-2 px-6 pt-4 pb-[max(env(safe-area-inset-bottom),1.5rem)] font-display text-lg font-bold"
+                class="flex items-center justify-center gap-2 bg-background px-6 pt-4 pb-[max(env(safe-area-inset-bottom),1.5rem)] font-display text-lg font-bold"
               >
                 <ArrowUpIcon aria-hidden="true" />
                 {`Cours suivant : ${next.title}`}

@@ -1,6 +1,12 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { NOTIONS } from '../src/lib/content/notions.ts'
+import type { Notion } from '../src/lib/content/schema.ts'
 import { expectNoWcagViolation } from './a11y'
+
+// Read from the files: notions.ts lists them with Vite, which Playwright does not run.
+const read = (path: string): unknown => JSON.parse(readFileSync(`src/lib/content/${path}`, 'utf8'))
+const ORDER = read('notions.json') as string[]
+const NOTIONS = ORDER.map((slug) => read(`notions/${slug}.json`) as Notion)
 
 for (const { slug, title } of NOTIONS) {
   test(`reads the notion « ${title} » to its end without a WCAG 2.2 AA violation`, async ({ page }) => {

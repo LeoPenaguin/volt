@@ -2,7 +2,7 @@
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
   import SceneBlock from '#lib/blocks/SceneBlock.svelte'
-  import type { Scene } from '#lib/blocks/types.ts'
+  import type { Scene } from '#lib/content/schema.ts'
   import { NOTIONS, type Notion } from '#lib/content/notions.ts'
   import Presentation from '#lib/engine/Presentation.svelte'
   import type { PageProps } from './$types'

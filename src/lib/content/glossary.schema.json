@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "terms": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "description": "Identifiant du terme, en français, cité dans les textes par [[identifiant]]. Minuscules sans accents et tirets."
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Une phrase."
+          },
+          "explained": {
+            "description": "La scène qui explique le terme.",
+            "type": "object",
+            "properties": {
+              "notion": {
+                "type": "string"
+              },
+              "scene": {
+                "type": "string"
+              }
+            },
+            "required": ["notion", "scene"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["label", "definition"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["terms"],
+  "additionalProperties": false,
+  "description": "Le glossaire central."
+}

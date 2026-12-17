@@ -4,17 +4,42 @@ Une présentation n'est pas codée à la main : elle est décrite en données, c
 
 ## Description des scènes
 
-Chaque notion est décrite dans `src/lib/content/notions.ts` (titre, résumé, scènes). Les types de scène sont dans `src/lib/blocks/types.ts` ; deux existent : `title` (texte et note en marge facultative) et `diagram` (schéma par étapes). L'exemple ci-dessous montre la direction pour les blocs à venir :
+Le contenu est écrit en JSON, sans toucher au code, dans `src/lib/content/` :
 
-```ts
-scenes: [
-  { id: 'intro', type: 'title', text: "Qu'est-ce qu'un volt ?" },
-  { id: 'pipe', type: 'diagram', steps: ['empty', 'water', 'pressure'] },
-  { id: 'try', type: 'slider', variable: 'voltage', min: 0, max: 12 },
-  { id: 'quiz', type: 'question', choices: [/* ... */] },
-  { id: 'wave', type: 'custom', component: 'AlternatingWave' },
-]
+- `notions/<slug>.json` : une notion par fichier, nommé d'après son slug (titre, résumé, scènes) ;
+- `notions.json` : l'ordre des cartes de l'accueil, une liste de slugs ;
+- `glossary.json` : les termes du glossaire.
+
+Trois types de scène existent : `title` (texte, note en marge facultative, fond de points), `calculator` (calculette) et `diagram` (schéma animé par étapes, cité par son nom : `"diagram": "water-pipe"`). Les schémas restent des composants Svelte ; le JSON ne fait que les nommer.
+
+```json
+{
+  "$schema": "../notion.schema.json",
+  "slug": "tension",
+  "title": "La tension (volt)",
+  "summary": "Ce qui pousse le courant, vu à travers un circuit d'eau.",
+  "scenes": [
+    { "id": "what-pushes", "type": "title", "text": "…", "backdrop": { "subjects": ["voltage"] } },
+    { "id": "water-loop", "type": "diagram", "diagram": "water-pipe", "label": "…", "steps": ["…", "…"] }
+  ]
+}
 ```
+
+### Le schéma
+
+- La forme des fichiers est décrite une seule fois, avec Zod, dans `src/lib/content/schema.ts` : les types du code en découlent.
+- `pnpm content:schema` en écrit les schémas JSON (`notion.schema.json`, `glossary.schema.json`), que chaque fichier cite par `$schema`. L'éditeur complète alors les clés et les valeurs permises, affiche leur description et souligne les erreurs ; un agent peut valider ses fichiers avec.
+- Les tests de contenu (`src/lib/content/notions.test.ts`) valident chaque fichier contre le schéma, et échouent si les schémas JSON ne suivent plus `schema.ts` : relancer alors `pnpm content:schema`.
+- Zod ne sert qu'aux tests et à l'éditeur : l'appli charge les fichiers sans les revalider, donc sans l'embarquer.
+
+### Ajouter une notion
+
+1. Créer `src/lib/content/notions/<slug>.json`, sur le modèle d'une notion existante.
+2. Ajouter son slug dans `notions.json`, à sa place dans la grille.
+3. Ajouter les termes nouveaux dans `glossary.json`.
+4. Lancer `pnpm vitest run src/lib/content` : schéma, termes, unités, liens, calculs et identifiants uniques y sont vérifiés.
+
+Un nouveau type de scène ou un nouveau schéma animé demande du code : un bloc ou un composant de `src/lib/blocks/`, puis sa forme dans `schema.ts` (et son nom dans `blocks/diagrams/names.ts` pour un schéma).
 
 Les identifiants et les clés sont en anglais (c'est du code), les textes affichés en français.
 
@@ -29,7 +54,17 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 - Fin d'une notion : sous la dernière scène, une ligne « Cours suivant : … » nomme la notion qui suit (c'est aussi un lien). Cette scène s'arrête par le bas pour garder la ligne à l'écran. Rien après la dernière notion.
 - Les identifiants de scène sont uniques sur l'ensemble des notions, puisqu'elles partagent une page (vérifié par le test d'intégrité).
 - Une scène qui pose ses propres arrêts (les étapes d'un schéma) n'en est pas un elle-même : WebKit laisse s'arrêter n'importe où dans une zone d'arrêt plus haute que l'écran, donc entre deux étapes.
+- Derrière les scènes, une trame de points (`src/lib/engine/DotField.svelte`) prend le fond de la scène courante : `backdrop` dans la description d'une scène titre ou calculette. Sans `backdrop`, le papier de la page.
 - Pas encore : sauvegarde de la progression, badges, scènes qui s'arrêtent pour une interaction.
+
+## La trame de fond
+
+- Une scène titre ou calculette peut porter un fond : `backdrop: { subjects: ['voltage', 'current'], effects: { slope: 1, flow: 2 }, angle: 90, size: 1, burst: 'surge', restart: true }` (chaque effet avec son intensité). Seul `subjects` est obligatoire. Le sens des couleurs, des effets et des intensités est décrit dans [la direction artistique](03-direction-artistique.md#la-trame-de-fond-des-présentations).
+- Le texte de la scène passe alors sur un cadre papier (`framed` du bloc titre), lisible sur le fond sombre ; la ligne « Cours suivant » a aussi un fond papier.
+- Logique pure dans `src/lib/dotField.ts` (taille et position de chaque point à un instant donné, fondu d'un fond à l'autre), dessin dans `DotField.svelte` : un canvas 2D natif, une image par frame hors de l'état réactif, un tracé par bande de couleur plutôt qu'un par point.
+- La boucle s'arrête dès que rien ne bouge (pas de trame à l'écran, ou mouvement réduit) et repart au changement de scène ; le navigateur la suspend déjà dans un onglet caché.
+- Le moteur ne fait que passer le `backdrop` de la scène courante et les touchers : il ignore toujours les blocs.
+- Pas encore : un changement de trame à chaque étape d'un schéma, pour faire écho à son animation.
 
 ## Le bloc schéma
 
@@ -66,16 +101,17 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 ## Règles de conception
 
 - Une scène = une idée = un écran (`100dvh`). Deux ou trois phrases au maximum, c'est l'image qui explique.
+- Chaque notion s'ouvre sur une phrase (une scène titre), jamais directement sur un schéma, et se termine par une phrase avec le lien « Voir les notions » (`home`). Vérifié par le test d'intégrité.
 - Le scroll fait avancer la scène. Certaines scènes s'arrêtent pour une interaction, puis le scroll reprend.
 - Chaque scène a un identifiant stable, pour permettre les liens directs vers un passage précis.
 - Les blocs sont paramétrables et thémables, pour varier le rendu d'une notion à l'autre tout en partageant le code.
 
 ## Glossaire
 
-- Un fichier central de termes (`src/lib/content/glossary.ts`) : identifiant, libellé, définition en une phrase, illustration de l'analogie, scène qui l'explique (notion + identifiant de scène).
+- Un fichier central de termes (`src/lib/content/glossary.json`) : identifiant, libellé, définition en une phrase, illustration de l'analogie, scène qui l'explique (notion + identifiant de scène).
 - Dans les textes, `[[tension]]` devient un mot cliquable qui ouvre la fiche du terme dans un panneau du bas, avec un lien « Revoir l'explication » vers la scène qui l'explique.
 - Le même fichier génère la page Lexique (`/reference/lexique`), liée depuis l'accueil : les termes par ordre alphabétique, chacun avec son ancre (`/reference/lexique#volt`) et son lien vers la scène qui l'explique.
-- Le contenu des notions vit dans `src/lib/content/notions/`, un fichier par notion, rassemblés dans `notions.ts` dans l'ordre de la grille.
+- Le contenu des notions vit dans `src/lib/content/notions/`, un fichier JSON par notion, dans l'ordre de la grille donné par `notions.json`.
 
 ## Texte enrichi
 

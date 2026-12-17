@@ -63,15 +63,15 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
   // One screen per step, as a snapped swipe would land (WebKit does not snap after a scripted scroll).
   const scrollToStep = (index: number) =>
     page.locator('main').evaluate((main, step) => {
-      const notion = main.querySelector<HTMLElement>('[data-notion="tension"]')!
-      main.scrollTo(0, notion.offsetTop + step * main.clientHeight)
+      const diagram = main.querySelector<HTMLElement>('#water-loop')!
+      main.scrollTo(0, diagram.offsetTop + step * main.clientHeight)
     }, index)
   await scrollToStep(1)
   await expect(drawing).toHaveAttribute('data-step', '1')
-  await expect(progress).toHaveAttribute('aria-valuenow', '13')
+  await expect(progress).toHaveAttribute('aria-valuenow', '22')
   await scrollToStep(2)
   await expect(drawing).toHaveAttribute('data-step', '2')
-  await expect(progress).toHaveAttribute('aria-valuenow', '25')
+  await expect(progress).toHaveAttribute('aria-valuenow', '33')
 })
 
 test('opens the term card when a linked word is tapped, then goes back to its explanation', async ({ page }) => {

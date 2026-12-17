@@ -36,3 +36,10 @@ test('renders a calculator scene as text with a calculator under it', async () =
   await expect.element(page.getByText('Essayez.')).toBeVisible()
   await expect.element(page.getByRole('status').getByText('6 watts égale 2 volts fois 3 ampères')).toBeInTheDocument()
 })
+
+test('sets the text of a scene with a backdrop on paper', async () => {
+  await render(SceneBlock, {
+    props: { scene: { id: 'idea', type: 'title', text: 'Une idée.', backdrop: { subjects: ['current'] } } },
+  })
+  await expect.element(page.getByText('Une idée.')).toHaveClass('frame')
+})

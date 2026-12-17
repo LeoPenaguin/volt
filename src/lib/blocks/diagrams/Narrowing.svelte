@@ -12,7 +12,7 @@
 </script>
 
 <svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
-  <rect x="70" y="10" width="100" height="260" stroke-width="6" class="fill-sky-100 stroke-foreground" />
+  <rect x="70" y="10" width="100" height="260" stroke-width="6" class="fill-sky-950 stroke-foreground" />
   <clipPath id="narrowing-pipe"><rect x="73" y="13" width="94" height="254" /></clipPath>
   <g clip-path="url(#narrowing-pipe)" data-testid="drops" style:animation-play-state={playing ? 'running' : 'paused'}>
     {#each Array.from({ length: DROP_COUNT }, (_, index) => index) as index (index)}

@@ -4,14 +4,16 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 
-/* Volt tokens: the interface layer (neo-brutalist). Source of truth, documented in docs/03-direction-artistique.md. */
+/* Volt tokens: the interface layer (neo-brutalist). Source of truth, documented in docs/03-direction-artistique.md.
+   Dark everywhere: paper is the dark surface everything sits on, ink the light text, frames and lines drawn on it. */
 :root {
-  --ink: #0a0a0a;
-  --paper: #fffcf2; /* white with a touch of warmth, like printed paper */
-  --highlight: #ffe600; /* highlighter yellow: ink text on it, never yellow text */
-  --info: #1d4ed8; /* status colours: borders, icons and text on paper, always with an icon */
-  --warning: #b45309;
-  --error: #b91c1c;
+  color-scheme: dark;
+  --ink: #f2efe8; /* off-white, a touch warm */
+  --paper: #121110; /* near black, a touch warm */
+  --highlight: #ffe600; /* highlighter yellow: paper-coloured text on it (accent-foreground), never yellow text */
+  --info: #7aa2ff; /* status colours: borders, icons and text on paper, always with an icon */
+  --warning: #f0a73c;
+  --error: #ff6b6b;
   --border-width: 3px;
   --shadow-offset: 4px;
   --radius: 0;
@@ -30,7 +32,7 @@
   --muted: color-mix(in oklab, var(--ink) 8%, var(--paper));
   --muted-foreground: color-mix(in oklab, var(--ink) 70%, var(--paper));
   --accent: var(--highlight);
-  --accent-foreground: var(--ink);
+  --accent-foreground: var(--paper);
   --destructive: var(--error);
   --border: var(--ink);
   --input: var(--ink);
@@ -94,7 +96,7 @@
   }
   /* Highlighting a word, as with a marker. */
   mark {
-    @apply bg-highlight text-foreground;
+    @apply bg-highlight text-accent-foreground;
   }
   :focus-visible {
     @apply outline-3 outline-offset-2;

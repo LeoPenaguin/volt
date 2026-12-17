@@ -1,7 +1,15 @@
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
+import { feel } from '#lib/haptics.ts'
 import Diagram from './Diagram.svelte'
+
+// The real feels, watched: on the web they do nothing.
+vi.mock('#lib/haptics.ts', { spy: true })
+
+afterEach(() => {
+  vi.mocked(feel).mockClear()
+})
 
 const STEPS = ['Un tuyau vide.', "Le tuyau est plein d'eau.", "L'eau circule."]
 
@@ -70,4 +78,20 @@ test('keeps the last caption in place once the steps are over, while the drawing
   await expect.poll(() => isOnScreen(captions.nth(1).element())).toBe(false)
   expect(isOnScreen(captions.nth(2).element())).toBe(true)
   after.remove()
+})
+
+test('feels each step as the drawing shows it going down, and a notch going back up', async () => {
+  const screen = await renderDiagram()
+  const stepScreens = screen.container.querySelectorAll('ol[aria-hidden="true"] > li')
+  stepScreens[1].scrollIntoView({ block: 'center' })
+  await expect.poll(() => vi.mocked(feel).mock.calls).toEqual([['appear']])
+  stepScreens[0].scrollIntoView({ block: 'center' })
+  await expect.poll(() => vi.mocked(feel).mock.calls).toEqual([['appear'], ['tick']])
+})
+
+test('feels a plain notch for a step the drawing gives no feel to', async () => {
+  window.scrollTo(0, 0)
+  const screen = await render(Diagram, { props: { diagram: 'water-tower', label: 'Un réservoir', steps: STEPS } })
+  screen.container.querySelectorAll('ol[aria-hidden="true"] > li')[2].scrollIntoView({ block: 'center' })
+  await expect.poll(() => vi.mocked(feel).mock.lastCall).toEqual(['tick'])
 })
