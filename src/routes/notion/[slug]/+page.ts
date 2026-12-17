@@ -8,5 +8,5 @@ export const entries: EntryGenerator = () => NOTIONS.map(({ slug }) => ({ slug }
 export const load: PageLoad = ({ params }) => {
   const notion = findNotion(params.slug)
   if (!notion) error(404, 'Notion introuvable')
-  return { notion, next: NOTIONS.at(NOTIONS.indexOf(notion) + 1) }
+  return { notion }
 }

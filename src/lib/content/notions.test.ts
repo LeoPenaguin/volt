@@ -54,11 +54,9 @@ test('calculates with three quantities in known units, consistent with each othe
   }
 })
 
-test('gives every scene of a notion its own id', () => {
-  for (const notion of NOTIONS) {
-    const ids = notion.scenes.map(({ id }) => id)
-    expect(new Set(ids).size).toBe(ids.length)
-  }
+test('gives every scene its own id, across notions: they all share one page', () => {
+  const ids = NOTIONS.flatMap(({ scenes }) => scenes.map(({ id }) => id))
+  expect(new Set(ids).size).toBe(ids.length)
 })
 
 test('sorts the lexicon in French alphabetical order, accents ignored', () => {

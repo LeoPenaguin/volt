@@ -2,57 +2,68 @@ import { createRawSnippet } from 'svelte'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { expect, test, vi } from 'vitest'
-import { goto } from '$app/navigation'
 import Presentation from './Presentation.svelte'
 
-vi.mock('$app/navigation', () => ({ goto: vi.fn() }))
+type TestNotion = { slug: string; title: string; scenes: { id: string }[] }
 
-const SCENES = [{ id: 'first' }, { id: 'second' }, { id: 'third' }]
+const NOTIONS: TestNotion[] = [
+  { slug: 'one', title: 'Notion one', scenes: [{ id: 'first' }, { id: 'second' }, { id: 'third' }] },
+  { slug: 'two', title: 'Notion two', scenes: [{ id: 'fourth' }, { id: 'fifth' }] },
+]
 
 const scene = createRawSnippet((item: () => { id: string }) => ({
   render: () => `<p style="height: 100dvh">${item().id} scene</p>`,
 }))
 
-async function renderPresentation(next?: { title: string; slug: string }) {
-  return render(Presentation, { props: { title: 'Test notion', scenes: SCENES, scene, next } })
+async function renderPresentation(start = 'one', onnotion = vi.fn()) {
+  const screen = await render(Presentation, { props: { notions: NOTIONS, start, scene, onnotion } })
+  await expect.element(page.getByText('fourth scene')).toBeInTheDocument()
+  return { screen, main: screen.container.querySelector('main')!, onnotion }
 }
 
-const NEXT = { title: 'Next notion', slug: 'next' }
+function sectionOf(container: HTMLElement, id: string): HTMLElement {
+  return container.querySelector<HTMLElement>(`section#${id}`)!
+}
 
-test('renders every scene with its id as anchor', async () => {
-  const screen = await renderPresentation()
+const progress = () => page.getByRole('progressbar', { name: 'Progression' })
+
+test('renders every scene of every notion with its id as anchor', async () => {
+  const { screen } = await renderPresentation()
   await expect.element(page.getByText('second scene')).toBeInTheDocument()
-  expect(screen.container.querySelector('section#third')).not.toBeNull()
+  expect(screen.container.querySelector('[data-notion="two"] > section#fifth')).not.toBeNull()
 })
 
-test('names the presentation with a heading', async () => {
+test('names the notion on screen with a heading', async () => {
   await renderPresentation()
-  await expect.element(page.getByRole('heading', { level: 1, name: 'Test notion' })).toBeInTheDocument()
+  await expect.element(page.getByRole('heading', { level: 1, name: 'Notion one' })).toBeInTheDocument()
 })
 
 test('starts on the first scene with an empty progress bar', async () => {
   await renderPresentation()
-  await expect.element(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '0')
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '0')
   await expect.element(page.getByText('Scène 1 sur 3')).toBeInTheDocument()
 })
 
-test('fills the progress bar with the scroll, up to the last scene', async () => {
-  const screen = await renderPresentation()
-  screen.container.querySelector('section#second')!.scrollIntoView()
-  await expect.element(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '50')
-  screen.container.querySelector('section#third')!.scrollIntoView()
-  await expect.element(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
+test('fills the progress bar with the scroll, up to the last scene of the notion', async () => {
+  const { screen } = await renderPresentation()
+  sectionOf(screen.container, 'second').scrollIntoView()
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '50')
+  sectionOf(screen.container, 'third').scrollIntoView()
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '100')
   await expect.element(page.getByText('Scène 3 sur 3')).toBeInTheDocument()
 })
 
 test('draws the bar as wide as the progress', async () => {
-  const screen = await renderPresentation()
-  const track = page.getByRole('progressbar', { name: 'Progression' }).element()
+  const { screen } = await renderPresentation()
+  const track = progress().element()
   const bar = track.firstElementChild!
   expect(bar.getBoundingClientRect().width).toBe(0)
-  screen.container.querySelector('section#second')!.scrollIntoView()
+  sectionOf(screen.container, 'second').scrollIntoView()
   await expect.element(track).toHaveAttribute('aria-valuenow', '50')
-  expect(bar.getBoundingClientRect().width).toBeCloseTo(track.clientWidth / 2, 0)
+  // The bar glides to its width.
+  await vi.waitFor(() => {
+    expect(bar.getBoundingClientRect().width).toBeCloseTo(track.clientWidth / 2, 0)
+  })
 })
 
 test('offers a way out to the home page', async () => {
@@ -60,14 +71,15 @@ test('offers a way out to the home page', async () => {
   await expect.element(page.getByRole('link', { name: 'Quitter la présentation' })).toHaveAttribute('href', '/')
 })
 
-test('names the next notion at the bottom of the last scene', async () => {
-  const screen = await renderPresentation(NEXT)
-  const link = page.getByRole('link', { name: 'Cours suivant : Next notion' })
-  await expect.element(link).toHaveAttribute('href', '/notion/next')
-  const last = screen.container.querySelector('section#third')!
+test('names the next notion at the bottom of the last scene, and none after the last notion', async () => {
+  const { screen } = await renderPresentation()
+  const link = page.getByRole('link', { name: 'Cours suivant : Notion two' })
+  await expect.element(link).toHaveAttribute('href', '/notion/two')
+  const last = sectionOf(screen.container, 'third')
   expect(last.contains(link.element())).toBe(true)
   // Snapped by its bottom, so the line naming the next notion stays on screen.
   expect(getComputedStyle(last).scrollSnapAlign).toBe('end')
+  expect(sectionOf(screen.container, 'fifth').textContent).not.toContain('Cours suivant')
 })
 
 test('leaves snapping to the steps of a scene that has its own snap points', async () => {
@@ -75,19 +87,56 @@ test('leaves snapping to the steps of a scene that has its own snap points', asy
     render: () =>
       `<div><p class="h-dvh snap-start">${item().id} step</p><p class="h-dvh snap-start">next step</p></div>`,
   }))
-  const screen = await render(Presentation, { props: { title: 'Test notion', scenes: SCENES, scene: steps } })
-  const section = screen.container.querySelector('section#first')!
-  expect(getComputedStyle(section).scrollSnapAlign).toBe('none')
+  const screen = await render(Presentation, {
+    props: { notions: NOTIONS, start: 'one', scene: steps, onnotion: vi.fn() },
+  })
+  expect(getComputedStyle(sectionOf(screen.container, 'first')).scrollSnapAlign).toBe('none')
 })
 
-test('opens the next notion when scrolling past the last scene', async () => {
-  const screen = await renderPresentation(NEXT)
-  screen.container.querySelector('section#third')!.scrollIntoView({ block: 'end' })
-  await expect.element(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
-  expect(goto).not.toHaveBeenCalled()
-  screen.container.querySelector('main')!.lastElementChild!.scrollIntoView()
+test('opens on the notion it starts from, below the ones before it', async () => {
+  const { screen, main } = await renderPresentation('two')
   await vi.waitFor(() => {
-    expect(goto).toHaveBeenCalledWith('/notion/next')
+    expect(main.scrollTop).toBe(sectionOf(screen.container, 'fourth').offsetTop)
   })
-  await expect.element(page.getByText('Scène 3 sur 3')).toBeInTheDocument()
+  await expect.element(page.getByRole('heading', { level: 1, name: 'Notion two' })).toBeInTheDocument()
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '0')
+})
+
+test('moves into the next notion with one more scroll', async () => {
+  const { screen, onnotion } = await renderPresentation()
+  sectionOf(screen.container, 'fourth').scrollIntoView()
+  await vi.waitFor(() => {
+    expect(onnotion).toHaveBeenCalledWith(NOTIONS[1])
+  })
+  await expect.element(page.getByRole('heading', { level: 1, name: 'Notion two' })).toBeInTheDocument()
+  await expect.element(page.getByText('Scène 1 sur 2')).toBeInTheDocument()
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '0')
+})
+
+test('goes back into the previous notion by scrolling up', async () => {
+  const { screen, onnotion } = await renderPresentation('two')
+  await expect.element(page.getByRole('heading', { level: 1, name: 'Notion two' })).toBeInTheDocument()
+  sectionOf(screen.container, 'third').scrollIntoView()
+  await vi.waitFor(() => {
+    expect(onnotion).toHaveBeenCalledWith(NOTIONS[0])
+  })
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '100')
+})
+
+test('brings up the first scene of another notion when the address names it', async () => {
+  const { screen, main } = await renderPresentation()
+  await screen.rerender({ start: 'two' })
+  await vi.waitFor(() => {
+    expect(main.scrollTop).toBe(sectionOf(screen.container, 'fourth').offsetTop)
+  })
+})
+
+test('opens on the scene the address names, in any notion', async () => {
+  history.replaceState(null, '', '#fifth')
+  const { screen, main } = await renderPresentation('two')
+  await vi.waitFor(() => {
+    expect(main.scrollTop).toBe(sectionOf(screen.container, 'fifth').offsetTop)
+  })
+  await expect.element(page.getByText('Scène 2 sur 2')).toBeInTheDocument()
+  history.replaceState(null, '', location.pathname)
 })

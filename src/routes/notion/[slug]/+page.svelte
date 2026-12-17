@@ -1,21 +1,31 @@
 <script lang="ts">
+  import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
   import SceneBlock from '#lib/blocks/SceneBlock.svelte'
   import type { Scene } from '#lib/blocks/types.ts'
+  import { NOTIONS, type Notion } from '#lib/content/notions.ts'
   import Presentation from '#lib/engine/Presentation.svelte'
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()
+  // The notion on screen: the one the address names, until the reader scrolls into another.
+  let shown = $derived(data.notion)
+
+  // The address follows, without a navigation: a reload or a shared link opens the notion being read. Left alone when
+  // a link already named it, so the scene it points to stays in the address.
+  function show(notion: Notion) {
+    shown = notion
+    const address = resolve('/notion/[slug]', { slug: notion.slug })
+    if (location.pathname !== address) void goto(address, { state: {}, shallow: true, replace: true })
+  }
 </script>
 
 <svelte:head>
-  <title>{`${data.notion.title} · Volt`}</title>
+  <title>{`${shown.title} · Volt`}</title>
 </svelte:head>
 
-<!-- Keyed: moving to the next notion starts a fresh presentation, scrolled to the top. -->
-{#key data.notion.slug}
-  <Presentation title={data.notion.title} scenes={data.notion.scenes} next={data.next}>
-    {#snippet scene(item: Scene)}
-      <SceneBlock scene={item} />
-    {/snippet}
-  </Presentation>
-{/key}
+<Presentation notions={NOTIONS} start={data.notion.slug} onnotion={show}>
+  {#snippet scene(item: Scene)}
+    <SceneBlock scene={item} />
+  {/snippet}
+</Presentation>
