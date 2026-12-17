@@ -21,18 +21,20 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 ## Ce que fait le moteur aujourd'hui
 
 - `src/lib/engine/Presentation.svelte` affiche les scènes l'une sous l'autre, chacune de la hauteur de l'écran, avec un défilement qui s'arrête à chaque scène (`scroll-snap`).
+- Toutes les notions se suivent dans ce même défilement, dans l'ordre de la grille : passer à la notion suivante ou revenir à la précédente, c'est un scroll de plus, comme entre deux scènes. `/notion/tension` ouvre la bande sur la notion tension ; la page prérendue ne contient qu'elle, les autres s'ajoutent autour une fois la page chargée, sans déplacer ce qui est à l'écran. L'adresse, le titre de l'onglet et le titre lu par les lecteurs d'écran suivent la notion à l'écran (sans navigation : un rechargement rouvre la notion en cours).
 - Une scène peut être plus haute que l'écran (un schéma à trois étapes en fait trois). La scène courante est celle qui traverse le milieu de l'écran (`IntersectionObserver`, `src/lib/observeMiddle.ts`) : elle donne l'annonce « Scène X sur N » aux lecteurs d'écran.
-- La barre de progression suit la position du scroll : vide en haut, pleine à la dernière scène, et elle avance aussi pendant les étapes d'un schéma. Elle est écrite directement sur l'élément à chaque événement de scroll, sans passer par l'état réactif.
+- La barre de progression suit la notion à l'écran : vide à sa première scène, pleine à sa dernière, et elle avance aussi pendant les étapes d'un schéma. Elle glisse vers sa valeur (transition courte, coupée en mouvement réduit), y compris quand on change de notion. Elle est écrite directement sur l'élément à chaque événement de scroll, sans passer par l'état réactif.
 - Chaque scène porte son identifiant comme ancre : `/notion/introduction#two-operations` ouvre directement ce passage.
 - Le moteur ne connaît pas les blocs : la page lui passe un snippet qui rend chaque scène.
+- Fin d'une notion : sous la dernière scène, une ligne « Cours suivant : … » nomme la notion qui suit (c'est aussi un lien). Cette scène s'arrête par le bas pour garder la ligne à l'écran. Rien après la dernière notion.
+- Les identifiants de scène sont uniques sur l'ensemble des notions, puisqu'elles partagent une page (vérifié par le test d'intégrité).
+- Une scène qui pose ses propres arrêts (les étapes d'un schéma) n'en est pas un elle-même : WebKit laisse s'arrêter n'importe où dans une zone d'arrêt plus haute que l'écran, donc entre deux étapes.
 - Pas encore : sauvegarde de la progression, badges, scènes qui s'arrêtent pour une interaction.
 
 ## Le bloc schéma
 
 - Récit au scroll : le dessin reste fixé en haut de l'écran, un écran de scroll par étape, avec un arrêt à chacune. L'étape courante est celle dont l'écran traverse le milieu de l'écran.
-- Le geste est toujours un scroll vertical ; c'est le contenu du bloc qui peut bouger autrement. Les légendes ont deux modes, choisis scène par scène (`captions`) :
-  - `rise` (par défaut) : la légende monte avec la page, par-dessus le dessin ;
-  - `slide` : la légende glisse de droite à gauche au rythme du doigt, comme un scroll horizontal. Fait en CSS natif (`animation-timeline: view()`, Chrome et Safari) ; en mouvement réduit elle apparaît en fondu, et sans prise en charge (Firefox) seule la légende de l'étape courante s'affiche.
+- Le dessin reste fixe : rien ne passe par-dessus. Le geste est un scroll vertical, et les légendes glissent de droite à gauche au rythme du doigt, sous le dessin, comme un scroll horizontal. La dernière légende ne repart pas sur le côté : une fois les étapes finies, elle reste en place et remonte avec le dessin. Fait en CSS natif (`animation-timeline: view()`, Chrome et Safari) ; en mouvement réduit la légende apparaît en fondu, et sans prise en charge (Firefox) seule la légende de l'étape courante s'affiche.
 - D'autres blocs peuvent suivre le même principe : un geste vertical qui anime le contenu dans une autre direction.
 - Les lecteurs d'écran lisent les légendes dans l'ordre ; le dessin porte une description (`label`).
 - Chaque dessin est un composant SVG de `src/lib/blocks/diagrams/`, qui reçoit `step` et `playing` (faux hors écran : les animations en boucle se mettent en pause). Il est enregistré sous un nom dans `diagrams/index.ts`, que les scènes citent (`diagram: 'water-pipe'`).

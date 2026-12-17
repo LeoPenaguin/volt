@@ -9,7 +9,6 @@ export const tension: Notion = {
       id: 'water-loop',
       type: 'diagram',
       diagram: 'water-pipe',
-      captions: 'slide',
       label: 'Un tuyau en boucle fermée, avec une pompe sur le côté gauche.',
       steps: [
         "Un circuit, c'est d'abord une boucle fermée. Ici, un tuyau.",

@@ -36,7 +36,7 @@ export const energy: Notion = {
       text: 'Pour les gros chiffres, on compte par milliers : 1 000 wattheures font un [[kilowattheure]], noté kWh. C’est l’unité de la facture d’électricité.',
     },
     {
-      id: 'try',
+      id: 'try-appliance',
       type: 'calculator',
       text: 'Essayez avec un appareil : sa puissance est écrite sur son étiquette.',
       quantities: [

@@ -15,5 +15,5 @@
     <Calculator quantities={scene.quantities} />
   </Title>
 {:else}
-  <Diagram diagram={scene.diagram} label={scene.label} steps={scene.steps} captions={scene.captions} />
+  <Diagram diagram={scene.diagram} label={scene.label} steps={scene.steps} />
 {/if}

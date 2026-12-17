@@ -10,7 +10,7 @@
   const alternating = $derived(step >= 1)
 </script>
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="w-full max-w-xs" data-step={step}>
+<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
   <rect x="100" y="0" width="40" height="280" stroke-width="6" class="fill-card stroke-foreground" />
   <clipPath id="direction-wire"><rect x="103" y="3" width="34" height="274" /></clipPath>
   <g clip-path="url(#direction-wire)">

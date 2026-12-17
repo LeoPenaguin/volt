@@ -1,15 +1,14 @@
-<!-- Scrollytelling: the diagram stays pinned at the top while the reader scrolls down, one screen per step. The step is
-     the one whose screen crosses the middle of the screen. The scroll is always vertical; the captions either rise with
-     it ('rise') or slide sideways in step with it ('slide'). -->
+<!-- Scrollytelling: the diagram stays pinned and still while the reader scrolls down, one screen per step. The step is
+     the one whose screen crosses the middle of the screen. Nothing passes over the drawing: the scroll is vertical, the
+     captions slide sideways in step with it, under the drawing. -->
 <script lang="ts">
   import { observeMiddle } from '#lib/observeMiddle.ts'
   import { DIAGRAMS, type DiagramName } from './diagrams/index.ts'
   import RichText from './inline/RichText.svelte'
-  import type { CaptionMotion } from './types.ts'
 
-  type Props = { diagram: DiagramName; label: string; steps: string[]; captions?: CaptionMotion }
+  type Props = { diagram: DiagramName; label: string; steps: string[] }
 
-  let { diagram, label, steps, captions = 'rise' }: Props = $props()
+  let { diagram, label, steps }: Props = $props()
   let step = $state(0)
   let onScreen = $state(false)
   let root: HTMLElement
@@ -39,34 +38,27 @@
   <div
     class="sticky top-0 flex h-dvh flex-col items-center overflow-x-clip px-6 pt-[max(env(safe-area-inset-top),4rem)] pb-[max(env(safe-area-inset-bottom),3rem)]"
   >
-    <Drawing {step} playing={onScreen} {label} />
-    {#if captions === 'slide'}
-      <ol class="mt-auto grid w-full max-w-xl">
-        {#each steps as caption, index (index)}
-          <li
-            class="slide-caption col-start-1 row-start-1 self-end"
-            data-active={index === step}
-            style:animation-timeline={timelines[index]}
-          >
-            <p class="frame bg-card p-4 text-xl font-semibold shadow-hard"><RichText text={caption} /></p>
-          </li>
-        {/each}
-      </ol>
-    {/if}
+    <!-- The drawing takes the room left above the captions, and shrinks rather than slip under them. -->
+    <div class="flex min-h-0 w-full max-w-xs flex-1 justify-center pb-4">
+      <Drawing {step} playing={onScreen} {label} />
+    </div>
+    <ol class="grid w-full max-w-xl">
+      {#each steps as caption, index (index)}
+        <li
+          class="slide-caption col-start-1 row-start-1 self-end"
+          data-active={index === step}
+          data-last={index === steps.length - 1}
+          style:animation-timeline={timelines[index]}
+        >
+          <p class="frame bg-card p-4 text-xl font-semibold shadow-hard"><RichText text={caption} /></p>
+        </li>
+      {/each}
+    </ol>
   </div>
-  <ol class="mt-[-100dvh]" aria-hidden={captions === 'slide'}>
-    {#each steps as caption, index (index)}
-      <li
-        bind:this={stepScreens[index]}
-        class="flex h-dvh snap-start items-end px-6 pb-[max(env(safe-area-inset-bottom),3rem)]"
-        style:view-timeline-name={timelines[index]}
-      >
-        {#if captions === 'rise'}
-          <p class="frame mx-auto max-w-xl bg-card p-4 text-xl font-semibold shadow-hard">
-            <RichText text={caption} />
-          </p>
-        {/if}
-      </li>
+  <!-- One empty screen per step, to scroll through; screen readers get the captions above. -->
+  <ol class="mt-[-100dvh]" aria-hidden="true">
+    {#each timelines as timeline, index (timeline)}
+      <li bind:this={stepScreens[index]} class="h-dvh snap-start" style:view-timeline-name={timeline}></li>
     {/each}
   </ol>
 </div>
@@ -76,6 +68,21 @@
      (leaving at the top): the caption comes in from the right, stops, then leaves to the left. Transform only. */
   .slide-caption {
     animation: caption-slide linear both;
+  }
+
+  /* The last caption stays where it stopped: once the steps are over, it leaves upwards with the drawing, not sideways. */
+  .slide-caption[data-last='true'] {
+    animation-name: caption-slide-in;
+  }
+
+  @keyframes caption-slide-in {
+    from {
+      transform: translateX(100vw);
+    }
+    50%,
+    to {
+      transform: none;
+    }
   }
 
   @keyframes caption-slide {
@@ -93,6 +100,21 @@
   @media (prefers-reduced-motion: reduce) {
     .slide-caption {
       animation-name: caption-fade;
+    }
+
+    .slide-caption[data-last='true'] {
+      animation-name: caption-fade-in;
+    }
+  }
+
+  @keyframes caption-fade-in {
+    0%,
+    40% {
+      opacity: 0;
+    }
+    50%,
+    100% {
+      opacity: 1;
     }
   }
 

@@ -9,7 +9,7 @@
   const high = $derived(step >= 1)
 </script>
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="w-full max-w-xs" data-step={step}>
+<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
   <!-- Pipe down from the tank: scaled from its bottom so it always meets the tank. -->
   <rect
     data-testid="pipe"

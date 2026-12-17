@@ -6,9 +6,8 @@ for (const { slug, title } of NOTIONS) {
   test(`reads the notion « ${title} » to its end without a WCAG 2.2 AA violation`, async ({ page }) => {
     await page.goto(`/notion/${slug}`)
     await expectNoWcagViolation(page)
-    await page.locator('main').evaluate((main) => {
-      main.scrollTo(0, main.scrollHeight)
-    })
+    // Its last scene: the next notion follows in the same scroll.
+    await page.locator(`[data-notion="${slug}"] > section`).last().scrollIntoViewIfNeeded()
     await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
     await expectNoWcagViolation(page)
   })

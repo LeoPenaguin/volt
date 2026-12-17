@@ -28,6 +28,27 @@ test('goes back to the notion grid from the last scene of the introduction', asy
   await expect(page).toHaveURL('/')
 })
 
+test('names the next notion at the end, then scrolls into it', async ({ page }) => {
+  await page.goto('/notion/introduction#start-anywhere')
+  // Where a swipe lands: the last scene is snapped by its bottom.
+  await page.locator('section#start-anywhere').evaluate((section) => {
+    section.scrollIntoView({ block: 'end' })
+  })
+  await expect(page.getByRole('link', { name: 'Cours suivant : Les étages de l’électronique' })).toBeInViewport()
+  await page.locator('[data-notion="etages"] > section').first().scrollIntoViewIfNeeded()
+  await expect(page).toHaveURL('/notion/etages')
+  await expect(page).toHaveTitle('Les étages de l’électronique · Volt')
+  await expect(page.getByRole('heading', { level: 1, name: 'Les étages de l’électronique' })).toBeAttached()
+})
+
+test('scrolls back up into the previous notion', async ({ page }) => {
+  await page.goto('/notion/etages')
+  await expect(page.locator('[data-notion="etages"] > section').first()).toBeInViewport({ ratio: 0.9 })
+  await page.locator('section#start-anywhere').scrollIntoViewIfNeeded()
+  await expect(page).toHaveURL('/notion/introduction')
+  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
+})
+
 test('has no WCAG 2.2 AA violation in a presentation', async ({ page }) => {
   await page.goto('/notion/introduction')
   await expectNoWcagViolation(page)
@@ -42,7 +63,8 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
   // One screen per step, as a snapped swipe would land (WebKit does not snap after a scripted scroll).
   const scrollToStep = (index: number) =>
     page.locator('main').evaluate((main, step) => {
-      main.scrollTo(0, step * main.clientHeight)
+      const notion = main.querySelector<HTMLElement>('[data-notion="tension"]')!
+      main.scrollTo(0, notion.offsetTop + step * main.clientHeight)
     }, index)
   await scrollToStep(1)
   await expect(drawing).toHaveAttribute('data-step', '1')
@@ -56,7 +78,7 @@ test('opens the term card when a linked word is tapped, then goes back to its ex
   await page.goto('/notion/introduction#four-words')
   // The prerendered button is there before the page hydrates: press again until the card opens.
   await expect(async () => {
-    await page.getByRole('button', { name: 'Volt' }).click()
+    await page.locator('section#four-words').getByRole('button', { name: 'Volt' }).click()
     await expect(page.getByRole('dialog', { name: 'Volt' })).toBeVisible({ timeout: 500 })
   }).toPass()
   await expectNoWcagViolation(page)

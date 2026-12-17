@@ -8,7 +8,7 @@
   const LOOP_SECONDS = 6 // time for a drop to go once round the loop
 </script>
 
-<svg viewBox="0 0 240 240" role="img" aria-label={label} class="w-full max-w-xs" data-step={step}>
+<svg viewBox="0 0 240 240" role="img" aria-label={label} class="size-full" data-step={step}>
   <rect x="40" y="40" width="160" height="160" rx="12" fill="none" stroke-width="32" class="stroke-foreground" />
   <rect x="40" y="40" width="160" height="160" rx="12" fill="none" stroke-width="20" class="stroke-background" />
   <rect
