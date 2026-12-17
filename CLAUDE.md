@@ -35,15 +35,15 @@ Garder la séparation : logique pure dans `lib/`, moteur indépendant des blocs,
 
 ## Commandes (créées au démarrage)
 
-| Tâche                                                               | Commande                                                     |
-| ------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Serveur de dev                                                      | `pnpm dev`                                                   |
-| Lint / correction auto                                              | `pnpm lint` / `pnpm format`                                  |
-| Vérification des types                                              | `pnpm check`                                                 |
-| Tests unitaires + couverture                                        | `pnpm test` (watch : `pnpm test:watch`)                      |
-| Tests de bout en bout                                               | `pnpm test:e2e`                                              |
-| Build statique                                                      | `pnpm build`                                                 |
-| Apps mobiles : build + synchro, ouvrir Xcode, ouvrir Android Studio | `pnpm mobile:sync`, `pnpm mobile:ios`, `pnpm mobile:android` |
+| Tâche                                                                          | Commande                                                     |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Serveur de dev                                                                 | `pnpm dev`                                                   |
+| Lint / correction auto                                                         | `pnpm lint` / `pnpm format`                                  |
+| Vérification des types                                                         | `pnpm check`                                                 |
+| Tests unitaires + couverture                                                   | `pnpm test` (watch : `pnpm test:watch`)                      |
+| Tests de bout en bout                                                          | `pnpm test:e2e`                                              |
+| Build statique                                                                 | `pnpm build`                                                 |
+| Apps mobiles : build + synchro, build + synchro + Xcode, ouvrir Android Studio | `pnpm mobile:sync`, `pnpm mobile:ios`, `pnpm mobile:android` |
 
 Hooks (Husky) : **pre-commit** = lint + types ; **commit-msg** = commitlint ; **pre-push** = nom de branche + tests unitaires (100 %) + e2e. Ne jamais les contourner (`--no-verify`) : corriger la cause.
 
