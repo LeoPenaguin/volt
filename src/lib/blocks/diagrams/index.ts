@@ -1,3 +1,5 @@
+import type { Feel } from '#lib/haptics.ts'
+import type { DiagramName } from './names.ts'
 import Bucket from './Bucket.svelte'
 import Circuit from './Circuit.svelte'
 import Direction from './Direction.svelte'
@@ -19,6 +21,18 @@ export const DIAGRAMS = {
   'short-circuit': ShortCircuit,
   'water-pipe': WaterPipe,
   'water-tower': WaterTower,
-}
+} satisfies Record<DiagramName, unknown>
 
-export type DiagramName = keyof typeof DIAGRAMS
+// What each step shows, felt as the reader scrolls down to it, from the second step on: the first one arrives with
+// the scene, felt as a new scene.
+export const STEP_FEELS: Record<DiagramName, Feel[]> = {
+  bucket: ['appear', 'appear'], // water builds up in the bucket
+  circuit: ['appear', 'disappear'], // the lamp lights, then goes out
+  direction: ['tick'], // the same current, now back and forth
+  'flow-rate': ['appear', 'appear'], // drops, then many more drops
+  layers: ['appear', 'appear', 'appear', 'appear'], // a floor on top of the others
+  narrowing: ['disappear'], // much less water gets through
+  'short-circuit': ['danger', 'disappear'], // the current gets out of hand, then the fuse cuts everything
+  'water-pipe': ['appear', 'appear'], // water fills the pipe, then flows
+  'water-tower': ['appear'], // the water spurts further
+}

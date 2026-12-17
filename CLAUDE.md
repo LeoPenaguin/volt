@@ -12,8 +12,8 @@ Ce fichier dit comment travailler sur le code. Le produit est décrit dans [docs
 - **Svelte 5 uniquement, syntaxe runes** (`$state`, `$derived`, `$effect`, `$props`, snippets). Jamais d'ancienne syntaxe Svelte 4 (`export let`, `$:`, `<slot />`, stores pour l'état local).
 - Tailwind CSS v4.
 - Composants d'interface : shadcn-svelte (sur Bits UI), ajoutés par sa CLI dans `src/lib/components/ui/`, puis possédés et restylés en néo-brutaliste sans casser l'accessibilité de Bits UI.
-- Capacitor pour les builds iOS et Android. Le même build statique sert le site web.
-- GSAP + ScrollTrigger pour les animations au scroll. SVG pour les schémas ; canvas (PixiJS ou Konva) seulement quand beaucoup d'éléments bougent en même temps.
+- Capacitor pour les builds iOS et Android. Le même build statique sert le site web. Vibrations par `@capacitor/haptics`, toujours à travers `#lib/haptics.ts`.
+- GSAP + ScrollTrigger pour les animations au scroll. SVG pour les schémas ; canvas seulement quand beaucoup d'éléments bougent en même temps : 2D natif d'abord (la trame de fond), PixiJS ou Konva si ça ne suffit plus.
 
 ## Organisation du code (cible)
 
@@ -25,13 +25,13 @@ src/
     blocks/                   blocs de scène réutilisables (Title, Diagram, Slider, Question, Calculator, SideNote, MiniWorkshop…)
     components/               composants d'interface (PascalCase.svelte), sans logique métier
     components/ui/            composants shadcn-svelte (copiés par la CLI, puis restylés)
-    content/                  données : notions et leurs scènes, glossaire
+    content/                  données en JSON : notions et leurs scènes, glossaire ; leur schéma Zod (schema.ts)
     *.ts                      logique pure sans DOM quand c'est possible (testable seule)
   test/                       doublures de test partagées
 e2e/                          tests Playwright
 ```
 
-Garder la séparation : logique pure dans `lib/`, moteur indépendant des blocs, composants « bêtes » (props en entrée, callbacks en sortie), contenu en données dans `content/`, jamais codé page par page.
+Garder la séparation : logique pure dans `lib/`, moteur indépendant des blocs, composants « bêtes » (props en entrée, callbacks en sortie), contenu en données JSON dans `content/`, jamais codé page par page (marche à suivre dans [docs/02-moteur-presentations.md](docs/02-moteur-presentations.md)).
 
 ## Commandes (créées au démarrage)
 
@@ -43,6 +43,7 @@ Garder la séparation : logique pure dans `lib/`, moteur indépendant des blocs,
 | Tests unitaires + couverture                                                   | `pnpm test` (watch : `pnpm test:watch`)                      |
 | Tests de bout en bout                                                          | `pnpm test:e2e`                                              |
 | Build statique                                                                 | `pnpm build`                                                 |
+| Schémas JSON du contenu, après un changement de `content/schema.ts`            | `pnpm content:schema`                                        |
 | Apps mobiles : build + synchro, build + synchro + Xcode, ouvrir Android Studio | `pnpm mobile:sync`, `pnpm mobile:ios`, `pnpm mobile:android` |
 
 Hooks (Husky) : **pre-commit** = lint + types ; **commit-msg** = commitlint ; **pre-push** = nom de branche + tests unitaires (100 %) + e2e. Ne jamais les contourner (`--no-verify`) : corriger la cause.

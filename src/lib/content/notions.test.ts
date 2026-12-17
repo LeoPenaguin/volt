@@ -1,9 +1,16 @@
 // Content integrity: a typo in a scene text fails here instead of showing a broken word or link.
 import { expect, test } from 'vitest'
+import { z } from 'zod'
 import { isKnownUnit, parseRichText, type Segment } from '#lib/richText.ts'
-import type { Scene } from '#lib/blocks/types.ts'
-import { sortedTerms, TERMS } from './glossary'
-import { findNotion, NOTIONS } from './notions'
+import { sortedTerms, TERMS } from './glossary.ts'
+import GLOSSARY from './glossary.json'
+import GLOSSARY_JSON_SCHEMA from './glossary.schema.json'
+import NOTION_JSON_SCHEMA from './notion.schema.json'
+import { findNotion, NOTIONS } from './notions.ts'
+import ORDER from './notions.json'
+import { glossarySchema, notionSchema, type Scene } from './schema.ts'
+
+const FILES = import.meta.glob('./notions/*.json', { eager: true, import: 'default' })
 
 function textsOf(scene: Scene): string[] {
   if (scene.type === 'diagram') return scene.steps
@@ -15,6 +22,36 @@ const SEGMENTS: Segment[] = NOTIONS.flatMap((notion) => notion.scenes.flatMap(te
 function sceneExists(notion: string, scene: string): boolean {
   return findNotion(notion)?.scenes.some(({ id }) => id === scene) ?? false
 }
+
+test('writes every notion file in the shape of the schema', () => {
+  const issues = Object.entries(FILES).flatMap(([path, file]) =>
+    (notionSchema.safeParse(file).error?.issues ?? []).map(
+      (issue) => `${path}: ${issue.path.join('.')} ${issue.message}`,
+    ),
+  )
+  expect(issues).toEqual([])
+})
+
+test('names every notion file after its slug', () => {
+  const misnamed = Object.entries(FILES).filter(
+    ([path, file]) => path !== `./notions/${notionSchema.parse(file).slug}.json`,
+  )
+  expect(misnamed.map(([path]) => path)).toEqual([])
+})
+
+test('places every notion file once in the order of the home grid', () => {
+  const listed = ORDER.map((slug) => `./notions/${slug}.json`)
+  expect(listed.toSorted()).toEqual(Object.keys(FILES).toSorted())
+})
+
+test('writes the glossary in the shape of the schema', () => {
+  expect(glossarySchema.safeParse(GLOSSARY).error?.issues ?? []).toEqual([])
+})
+
+test('keeps the JSON Schemas in step with schema.ts: pnpm content:schema rewrites them', () => {
+  expect(z.toJSONSchema(notionSchema)).toEqual(NOTION_JSON_SCHEMA)
+  expect(z.toJSONSchema(glossarySchema)).toEqual(GLOSSARY_JSON_SCHEMA)
+})
 
 test('finds a scene from its notion and id', () => {
   expect(sceneExists('tension', 'water-loop')).toBe(true)
@@ -52,6 +89,16 @@ test('calculates with three quantities in known units, consistent with each othe
     expect(quantities).toHaveLength(3)
     expect(first * second).toBe(product)
   }
+})
+
+test('opens every notion with a sentence and ends it with a sentence that leads back to the notions', () => {
+  const openings = NOTIONS.filter(({ scenes }) => scenes[0].type !== 'title').map(({ slug }) => slug)
+  const endings = NOTIONS.filter(({ scenes }) => {
+    const last = scenes.at(-1)
+    return last?.type !== 'title' || last.home === undefined
+  }).map(({ slug }) => slug)
+  expect(openings).toEqual([])
+  expect(endings).toEqual([])
 })
 
 test('gives every scene its own id, across notions: they all share one page', () => {

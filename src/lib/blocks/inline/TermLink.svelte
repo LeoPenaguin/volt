@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths'
   import * as Drawer from '#lib/components/ui/drawer/index.ts'
   import { TERMS } from '#lib/content/glossary.ts'
+  import { feel } from '#lib/haptics.ts'
 
   let { term, label }: { term: string; label: string } = $props()
   let open = $state(false)
@@ -11,7 +12,10 @@
 
 <Drawer.Root bind:open>
   <Drawer.Trigger
-    class="cursor-pointer font-[inherit] underline decoration-highlight decoration-4 underline-offset-4 hover:bg-highlight"
+    onclick={() => {
+      feel('touch')
+    }}
+    class="cursor-pointer font-[inherit] underline decoration-highlight decoration-4 underline-offset-4 hover:bg-highlight hover:text-accent-foreground"
   >
     {label}
   </Drawer.Trigger><Drawer.Content>
@@ -22,7 +26,7 @@
         {#if entry.explained}
           <a
             href={resolve(`/notion/[slug]#${entry.explained.scene}`, { slug: entry.explained.notion })}
-            class="frame bg-highlight px-4 py-2 font-bold shadow-hard"
+            class="frame bg-highlight text-accent-foreground px-4 py-2 font-bold shadow-hard"
             onclick={() => (open = false)}
           >
             Revoir l’explication

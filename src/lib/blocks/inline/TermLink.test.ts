@@ -1,7 +1,11 @@
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
+import { feel } from '#lib/haptics.ts'
 import TermLink from './TermLink.svelte'
+
+// The real feels, watched: on the web they do nothing.
+vi.mock('#lib/haptics.ts', { spy: true })
 
 test('opens the term card with its definition when the word is pressed', async () => {
   await render(TermLink, { props: { term: 'tension', label: 'la tension' } })
@@ -43,4 +47,10 @@ test('closes the card with the Escape key', async () => {
   await expect.element(page.getByRole('dialog', { name: 'Ampère' })).toBeVisible()
   await userEvent.keyboard('{Escape}')
   await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+})
+
+test('feels a light touch as the card opens', async () => {
+  await render(TermLink, { props: { term: 'tension', label: 'la tension' } })
+  await page.getByRole('button', { name: 'la tension' }).click()
+  expect(feel).toHaveBeenCalledWith('touch')
 })

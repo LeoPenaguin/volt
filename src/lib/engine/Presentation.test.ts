@@ -1,13 +1,30 @@
 import { createRawSnippet } from 'svelte'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { expect, test, vi } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
+import { feel } from '#lib/haptics.ts'
+import { lookOf, parseColor, type Backdrop } from '#lib/dotField.ts'
 import Presentation from './Presentation.svelte'
 
-type TestNotion = { slug: string; title: string; scenes: { id: string }[] }
+// The real feels, watched: on the web they do nothing.
+vi.mock('#lib/haptics.ts', { spy: true })
+
+afterEach(() => {
+  vi.mocked(feel).mockClear()
+})
+
+type TestNotion = { slug: string; title: string; scenes: { id: string; backdrop?: Backdrop }[] }
+
+const BACKDROP: Backdrop = { subjects: ['current'] }
+// The blue of its background, over the dark paper of the page: the subject colour shows mostly in blue.
+const BACKGROUND_BLUE = lookOf(BACKDROP, parseColor('#121110')).background[0][2]
 
 const NOTIONS: TestNotion[] = [
-  { slug: 'one', title: 'Notion one', scenes: [{ id: 'first' }, { id: 'second' }, { id: 'third' }] },
+  {
+    slug: 'one',
+    title: 'Notion one',
+    scenes: [{ id: 'first', backdrop: BACKDROP }, { id: 'second' }, { id: 'third' }],
+  },
   { slug: 'two', title: 'Notion two', scenes: [{ id: 'fourth' }, { id: 'fifth' }] },
 ]
 
@@ -139,4 +156,59 @@ test('opens on the scene the address names, in any notion', async () => {
   })
   await expect.element(page.getByText('Scène 2 sur 2')).toBeInTheDocument()
   history.replaceState(null, '', location.pathname)
+})
+
+// Colour of the backdrop canvas at a point of the screen.
+function backdropAt(container: HTMLElement, x: number, y: number): number[] {
+  const canvas = container.querySelector('canvas')!
+  const ratio = canvas.width / innerWidth
+  return [
+    ...canvas
+      .getContext('2d')!
+      .getImageData(x * ratio, y * ratio, 1, 1)
+      .data.slice(0, 3),
+  ]
+}
+
+test('paints the backdrop of the scene on screen behind the scenes', async () => {
+  const { screen, main } = await renderPresentation()
+  const canvas = screen.container.querySelector('canvas')!
+  expect(canvas.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  await vi.waitFor(() => {
+    expect(backdropAt(screen.container, 1, 1)[2]).toBeCloseTo(BACKGROUND_BLUE, -1)
+  })
+})
+
+test('ripples the dots of the backdrop where the reader taps', async () => {
+  const { screen } = await renderPresentation()
+  const middle = [innerWidth / 2, innerHeight / 2] as const
+  await vi.waitFor(() => {
+    expect(backdropAt(screen.container, 1, 1)[2]).toBeCloseTo(BACKGROUND_BLUE, -1)
+  })
+  const before = backdropAt(screen.container, ...middle)
+  await page.getByText('first scene').click()
+  await vi.waitFor(() => {
+    expect(backdropAt(screen.container, ...middle)).not.toEqual(before)
+  })
+})
+
+test('feels each new scene as a notch and the way into another notion as a border', async () => {
+  const { screen } = await renderPresentation()
+  await expect.element(page.getByText('Scène 1 sur 3')).toBeInTheDocument()
+  expect(feel).not.toHaveBeenCalledWith('tick')
+  sectionOf(screen.container, 'second').scrollIntoView()
+  await expect.poll(() => vi.mocked(feel).mock.lastCall).toEqual(['tick'])
+  sectionOf(screen.container, 'fourth').scrollIntoView()
+  await expect.poll(() => vi.mocked(feel).mock.calls).toContainEqual(['boundary'])
+})
+
+test('feels the end of a notion once, until it is left', async () => {
+  const { screen } = await renderPresentation()
+  const doneCount = () => vi.mocked(feel).mock.calls.filter(([name]) => name === 'done').length
+  sectionOf(screen.container, 'third').scrollIntoView()
+  await expect.poll(doneCount).toBe(1)
+  sectionOf(screen.container, 'second').scrollIntoView()
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '50')
+  sectionOf(screen.container, 'third').scrollIntoView()
+  await expect.poll(doneCount).toBe(2)
 })

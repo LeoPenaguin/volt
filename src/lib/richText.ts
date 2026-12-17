@@ -34,8 +34,11 @@ function toSegment(match: RegExpMatchArray): Segment {
   return { type: 'link', label: String(label), notion: String(notion), scene: String(scene) }
 }
 
+export const UNIT_NAMES = ['V', 'A', 'mA', 'W', 'kW', 'h', 'Wh', 'kWh', 'Hz', 'Ω'] as const
+export type Unit = (typeof UNIT_NAMES)[number]
+
 // Unit names read out by screen readers, singular and plural.
-const UNITS: Record<string, [string, string]> = {
+const UNITS: Record<Unit, [string, string]> = {
   V: ['volt', 'volts'],
   A: ['ampère', 'ampères'],
   mA: ['milliampère', 'milliampères'],
@@ -48,12 +51,12 @@ const UNITS: Record<string, [string, string]> = {
   Ω: ['ohm', 'ohms'],
 }
 
-export function isKnownUnit(unit: string): boolean {
+export function isKnownUnit(unit: string): unit is Unit {
   return unit in UNITS
 }
 
 // French plural from 2 on: « 1,5 volt », « 12 volts », « 2 300 watts ».
 export function spokenValue(amount: string, unit: string): string {
-  const [one, many] = UNITS[unit] ?? [unit, unit]
+  const [one, many] = isKnownUnit(unit) ? UNITS[unit] : [unit, unit]
   return `${amount} ${Number(amount.replace(/\s/g, '').replace(',', '.')) >= 2 ? many : one}`
 }

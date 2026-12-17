@@ -2,8 +2,10 @@
      the one whose screen crosses the middle of the screen. Nothing passes over the drawing: the scroll is vertical, the
      captions slide sideways in step with it, under the drawing. -->
 <script lang="ts">
+  import { feel } from '#lib/haptics.ts'
   import { observeMiddle } from '#lib/observeMiddle.ts'
-  import { DIAGRAMS, type DiagramName } from './diagrams/index.ts'
+  import { DIAGRAMS, STEP_FEELS } from './diagrams/index.ts'
+  import type { DiagramName } from './diagrams/names.ts'
   import RichText from './inline/RichText.svelte'
 
   type Props = { diagram: DiagramName; label: string; steps: string[] }
@@ -19,6 +21,9 @@
 
   $effect(() =>
     observeMiddle(stepScreens, (index) => {
+      // Felt going down, as the drawing shows it; going back up is only one notch back.
+      if (index > step) feel(STEP_FEELS[diagram][index - 1] ?? 'tick')
+      else if (index < step) feel('tick')
       step = index
     }),
   )

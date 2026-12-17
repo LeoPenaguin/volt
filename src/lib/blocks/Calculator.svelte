@@ -2,6 +2,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { equation, formatAmount, parseAmount, solve, type Quantity, type Unknown } from '#lib/calculator.ts'
+  import { feel } from '#lib/haptics.ts'
 
   let { quantities }: { quantities: Quantity[] } = $props()
   const id = $props.id()
@@ -18,6 +19,7 @@
   function choose(next: Unknown) {
     if (result !== undefined) texts[unknown] = formatAmount(result)
     unknown = next
+    feel('tick')
   }
 </script>
 
@@ -27,7 +29,7 @@
     <div class="flex flex-wrap gap-2">
       {#each quantities as quantity, i (quantity.unit)}
         <label
-          class="frame cursor-pointer px-3 py-1 hover:bg-highlight has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
+          class="frame cursor-pointer px-3 py-1 hover:bg-highlight hover:text-accent-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-3 has-focus-visible:outline-offset-2"
         >
           <input
             type="radio"

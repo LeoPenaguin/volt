@@ -1,8 +1,12 @@
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
+import { feel } from '#lib/haptics.ts'
 import { formatAmount } from '#lib/calculator.ts'
 import Calculator from './Calculator.svelte'
+
+// The real feels, watched: on the web they do nothing.
+vi.mock('#lib/haptics.ts', { spy: true })
 
 const QUANTITIES = [
   { label: 'Tension', unit: 'V', value: 230 },
@@ -55,4 +59,10 @@ test('picks the quantity to calculate from the keyboard', async () => {
   await page.getByRole('radio', { name: 'Puissance' }).click({ force: true })
   await userEvent.keyboard('{ArrowLeft}')
   await expect.element(page.getByRole('radio', { name: 'Courant' })).toBeChecked()
+})
+
+test('feels a notch when another quantity is picked', async () => {
+  await renderCalculator()
+  await page.getByText('Courant').click()
+  expect(feel).toHaveBeenCalledWith('tick')
 })
