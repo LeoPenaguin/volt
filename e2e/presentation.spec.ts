@@ -28,6 +28,21 @@ test('goes back to the notion grid from the last scene of the introduction', asy
   await expect(page).toHaveURL('/')
 })
 
+test('names the next notion at the end, then opens it when scrolling further', async ({ page }) => {
+  await page.goto('/notion/introduction#start-anywhere')
+  // Where a swipe lands: the last scene is snapped by its bottom.
+  await page.locator('section#start-anywhere').evaluate((section) => {
+    section.scrollIntoView({ block: 'end' })
+  })
+  await expect(page.getByRole('link', { name: 'Cours suivant : Les étages de l’électronique' })).toBeInViewport()
+  await page.locator('main').evaluate((main) => {
+    main.scrollTo(0, main.scrollHeight)
+  })
+  await expect(page).toHaveURL('/notion/etages')
+  await expect(page.getByRole('heading', { level: 1, name: 'Les étages de l’électronique' })).toBeAttached()
+  await expect(page.getByText('Scène 1 sur', { exact: false })).toBeAttached()
+})
+
 test('has no WCAG 2.2 AA violation in a presentation', async ({ page }) => {
   await page.goto('/notion/introduction')
   await expectNoWcagViolation(page)

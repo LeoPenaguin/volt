@@ -11,8 +11,11 @@
   <title>{`${data.notion.title} · Volt`}</title>
 </svelte:head>
 
-<Presentation title={data.notion.title} scenes={data.notion.scenes}>
-  {#snippet scene(item: Scene)}
-    <SceneBlock scene={item} />
-  {/snippet}
-</Presentation>
+<!-- Keyed: moving to the next notion starts a fresh presentation, scrolled to the top. -->
+{#key data.notion.slug}
+  <Presentation title={data.notion.title} scenes={data.notion.scenes} next={data.next}>
+    {#snippet scene(item: Scene)}
+      <SceneBlock scene={item} />
+    {/snippet}
+  </Presentation>
+{/key}

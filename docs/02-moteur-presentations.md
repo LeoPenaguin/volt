@@ -25,6 +25,8 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 - La barre de progression suit la position du scroll : vide en haut, pleine à la dernière scène, et elle avance aussi pendant les étapes d'un schéma. Elle est écrite directement sur l'élément à chaque événement de scroll, sans passer par l'état réactif.
 - Chaque scène porte son identifiant comme ancre : `/notion/introduction#two-operations` ouvre directement ce passage.
 - Le moteur ne connaît pas les blocs : la page lui passe un snippet qui rend chaque scène.
+- Fin d'une notion : sous la dernière scène, une ligne « Cours suivant : … » nomme la notion suivante dans l'ordre de la grille (c'est un lien). Cette scène s'arrête par le bas pour garder la ligne à l'écran ; un scroll de plus ouvre la notion suivante, depuis le début. Rien après la dernière notion.
+- Une scène qui pose ses propres arrêts (les étapes d'un schéma) n'en est pas un elle-même : WebKit laisse s'arrêter n'importe où dans une zone d'arrêt plus haute que l'écran, donc entre deux étapes.
 - Pas encore : sauvegarde de la progression, badges, scènes qui s'arrêtent pour une interaction.
 
 ## Le bloc schéma
