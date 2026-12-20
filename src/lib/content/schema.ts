@@ -175,6 +175,13 @@ export const notionSchema = z
     slug: id('L’adresse de la notion (/notion/slug), en français, et le nom de son fichier.'),
     title: z.string().min(1),
     summary: z.string().min(1).describe('Une phrase, sous le titre sur la carte de l’accueil.'),
+    cover: z
+      .strictObject({
+        diagram: z.enum(DIAGRAM_NAMES),
+        step: z.int().min(0).describe('L’étape montrée, à partir de 0 : la plus parlante.'),
+      })
+      .optional()
+      .describe('Le schéma en image sur la carte de l’accueil. Sans lui, des points aux couleurs des sujets.'),
     scenes: z
       .array(sceneSchema)
       .min(1)

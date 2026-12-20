@@ -31,7 +31,10 @@
         y={276 - (index + 1) * FLOOR_HEIGHT + (FLOOR_HEIGHT - 8) / 2}
         text-anchor="middle"
         dominant-baseline="central"
-        class="fill-foreground font-display text-[17px] font-extrabold"
+        class={[
+          'font-display text-[17px] font-extrabold',
+          index === step ? 'fill-accent-foreground' : 'fill-foreground',
+        ]}
       >
         {floor}
       </text>

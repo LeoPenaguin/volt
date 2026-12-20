@@ -3,6 +3,7 @@
   "slug": "securite",
   "title": "Court-circuit et sécurité",
   "summary": "Le raccourci qui fait chauffer les fils, et ce qui protège les maisons et les corps.",
+  "cover": { "diagram": "short-circuit", "step": 1 },
   "scenes": [
     {
       "id": "shortcut",

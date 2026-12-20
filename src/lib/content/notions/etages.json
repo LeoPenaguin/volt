@@ -3,6 +3,7 @@
   "slug": "etages",
   "title": "Les étages de l’électronique",
   "summary": "Du fil électrique au logiciel : cinq étages, chacun bâti sur celui du dessous.",
+  "cover": { "diagram": "layers", "step": 4 },
   "scenes": [
     {
       "id": "not-the-same-floor",

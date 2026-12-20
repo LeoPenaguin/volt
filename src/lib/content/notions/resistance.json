@@ -3,6 +3,7 @@
   "slug": "resistance",
   "title": "La résistance (ohm)",
   "summary": "Ce qui freine le courant, comme un tuyau plus ou moins étroit.",
+  "cover": { "diagram": "narrowing", "step": 1 },
   "scenes": [
     {
       "id": "brake",
