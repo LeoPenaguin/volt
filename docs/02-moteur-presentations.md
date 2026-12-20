@@ -4,13 +4,14 @@ Une présentation n'est pas codée à la main : elle est décrite en données, c
 
 ## Description des scènes
 
-Le contenu est écrit en JSON, sans toucher au code, dans `src/lib/content/` :
+Le contenu est écrit en JSON, sans toucher au code, dans `src/lib/content/`. Le moteur et les blocs ne savent rien du sujet enseigné : un autre cours (la musique, par exemple) est un autre jeu de ces fichiers.
 
+- `course.json` : ce qui rend le cours propre à son sujet. Son nom (dans les titres des pages), ses sujets avec leur couleur (`"voltage": "#ff5a1f"`, cités par la trame des scènes) et ses unités avec leur nom lu (`"V": ["volt", "volts"]`, pour les valeurs `{1,5 V}`) ;
 - `notions/<slug>.json` : une notion par fichier, nommé d'après son slug (titre, résumé, scènes) ;
 - `notions.json` : l'ordre des cartes de l'accueil, une liste de slugs ;
 - `glossary.json` : les termes du glossaire.
 
-Trois types de scène existent : `title` (texte, note en marge facultative, fond de points), `calculator` (calculette) et `diagram` (schéma animé par étapes, cité par son nom : `"diagram": "water-pipe"`). Les schémas restent des composants Svelte ; le JSON ne fait que les nommer.
+Cinq types de scène existent : `title` (texte, note en marge facultative, fond de points), `slide` (scène composée librement, voir plus bas), `calculator` (calculette), `quiz` (questionnaire) et `diagram` (schéma animé par étapes, cité par son nom : `"diagram": "water-pipe"`). Les schémas restent des composants Svelte ; le JSON ne fait que les nommer.
 
 ```json
 {
@@ -28,7 +29,7 @@ Trois types de scène existent : `title` (texte, note en marge facultative, fond
 ### Le schéma
 
 - La forme des fichiers est décrite une seule fois, avec Zod, dans `src/lib/content/schema.ts` : les types du code en découlent.
-- `pnpm content:schema` en écrit les schémas JSON (`notion.schema.json`, `glossary.schema.json`), que chaque fichier cite par `$schema`. L'éditeur complète alors les clés et les valeurs permises, affiche leur description et souligne les erreurs ; un agent peut valider ses fichiers avec.
+- `pnpm content:schema` en écrit les schémas JSON (`course.schema.json`, `notion.schema.json`, `glossary.schema.json`), que chaque fichier cite par `$schema`. L'éditeur complète alors les clés et les valeurs permises, affiche leur description et souligne les erreurs ; un agent peut valider ses fichiers avec.
 - Les tests de contenu (`src/lib/content/notions.test.ts`) valident chaque fichier contre le schéma, et échouent si les schémas JSON ne suivent plus `schema.ts` : relancer alors `pnpm content:schema`.
 - Zod ne sert qu'aux tests et à l'éditeur : l'appli charge les fichiers sans les revalider, donc sans l'embarquer.
 
@@ -36,7 +37,7 @@ Trois types de scène existent : `title` (texte, note en marge facultative, fond
 
 1. Créer `src/lib/content/notions/<slug>.json`, sur le modèle d'une notion existante.
 2. Ajouter son slug dans `notions.json`, à sa place dans la grille.
-3. Ajouter les termes nouveaux dans `glossary.json`.
+3. Ajouter les termes nouveaux dans `glossary.json`, les sujets ou unités nouveaux dans `course.json` (puis `pnpm content:schema`, qui en tire les valeurs permises).
 4. Lancer `pnpm vitest run src/lib/content` : schéma, termes, unités, liens, calculs et identifiants uniques y sont vérifiés.
 
 Un nouveau type de scène ou un nouveau schéma animé demande du code : un bloc ou un composant de `src/lib/blocks/`, puis sa forme dans `schema.ts` (et son nom dans `blocks/diagrams/names.ts` pour un schéma).
@@ -51,7 +52,9 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 - La barre de progression suit la notion à l'écran : vide à sa première scène, pleine à sa dernière, et elle avance aussi pendant les étapes d'un schéma. Elle glisse vers sa valeur (transition courte, coupée en mouvement réduit), y compris quand on change de notion. Elle est écrite directement sur l'élément à chaque événement de scroll, sans passer par l'état réactif.
 - Chaque scène porte son identifiant comme ancre : `/notion/introduction#two-operations` ouvre directement ce passage.
 - Le moteur ne connaît pas les blocs : la page lui passe un snippet qui rend chaque scène.
-- Fin d'une notion : sous la dernière scène, une ligne « Cours suivant : … » nomme la notion qui suit (c'est aussi un lien). Cette scène s'arrête par le bas pour garder la ligne à l'écran. Rien après la dernière notion.
+- Une scène occupe exactement un écran, quel que soit son contenu : rien ne dépasse, ni sous la barre de progression, ni en bas, ni sur les côtés. Un contenu trop haut se réduit (`src/lib/fit.ts` : le texte principal descend jusqu'à la moitié de sa taille, les petits textes gardent la leur) ; une note ouverte défile dans 40 % de l'écran au plus.
+- Un test e2e (`e2e/fit.spec.ts`) ouvre chaque scène de chaque notion sur le plus petit téléphone visé (360 × 640), notes ouvertes, et échoue si quelque chose dépasse : une scène trop chargée est à couper en deux.
+- Fin d'une notion : en bas de la dernière scène, dans son écran, une ligne « Cours suivant : … » nomme la notion qui suit (c'est aussi un lien). Rien après la dernière notion.
 - Les identifiants de scène sont uniques sur l'ensemble des notions, puisqu'elles partagent une page (vérifié par le test d'intégrité).
 - Une scène qui pose ses propres arrêts (les étapes d'un schéma) n'en est pas un elle-même : WebKit laisse s'arrêter n'importe où dans une zone d'arrêt plus haute que l'écran, donc entre deux étapes.
 - Derrière les scènes, une trame de points (`src/lib/engine/DotField.svelte`) prend le fond de la scène courante : `backdrop` dans la description d'une scène titre ou calculette. Sans `backdrop`, le papier de la page.
@@ -82,6 +85,31 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 - Les champs acceptent la virgule et les espaces entre milliers. Sans résultat possible (champ vide, division par zéro), un message le dit.
 - Le test d'intégrité vérifie les unités et que les valeurs de départ tombent juste.
 - La scène tient dans un écran de téléphone : les deux champs sont côte à côte.
+
+## La slide
+
+Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
+
+| Pièce        | Contenu                                                       | Rendu                                  |
+| ------------ | ------------------------------------------------------------- | -------------------------------------- |
+| `heading`    | `text`, `size` facultative (`l` par défaut)                   | titre posé sur le fond                 |
+| `text`       | `text`, `size` facultative (`m` par défaut)                   | paragraphe posé sur le fond            |
+| `card`       | `pieces` : des `heading`, `text` et `note`                    | encadré qui les regroupe               |
+| `note`       | `label`, `text`                                               | note repliable                         |
+| `quiz`       | `choices`, `explanation` (la question est le titre au-dessus) | réponses à choisir, puis l'explication |
+| `calculator` | `quantities`                                                  | calculette                             |
+
+- Les tailles suivent une échelle courte : `s`, `m`, `l`, `xl`. Un titre `s` reste plus grand qu'un paragraphe `s`.
+- Comme les autres scènes, la slide tient dans un écran : ses titres et paragraphes rapetissent ensemble s'il le faut, et le test anti-débordement la vérifie. Une slide trop chargée devient illisible avant de déborder : mieux vaut la couper en deux.
+- `home` et `backdrop` s'écrivent comme pour une scène `title`. La première et la dernière scène d'une notion peuvent être des slides.
+- Exemple : la scène `rules` de `securite.json`.
+
+## Le questionnaire
+
+- Une scène `quiz` : une question, de deux à six choix (`{ "text": "…", "correct": true }` pour chaque bonne réponse), une explication montrée après validation.
+- Une seule bonne réponse donne des boutons radio, plusieurs donnent des cases à cocher ; la consigne le dit (« Une seule réponse », « Plusieurs réponses possibles »).
+- Après « Valider », chaque choix porte une icône et un texte pour les lecteurs d'écran : bonne réponse, mauvaise réponse, réponse attendue. Le verdict et l'explication sont annoncés par une région `aria-live`. « Réessayer » remet tout à zéro.
+- Le test d'intégrité vérifie que chaque question a au moins une bonne réponse.
 
 ## Trois étages
 
@@ -115,12 +143,13 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 
 ## Texte enrichi
 
-Les textes des scènes (titres, notes, légendes de schéma) acceptent quatre balises, lues par `src/lib/richText.ts` :
+Les textes des scènes (titres, notes, légendes de schéma) acceptent six balises, lues par `src/lib/richText.ts` :
 
 | Écriture                           | Rendu                                                                                                               |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `[[tension]]`, `[[volt\|volts]]`   | mot du glossaire, avec un libellé facultatif après la barre                                                         |
 | `==multiplier et diviser==`        | mot surligné                                                                                                        |
+| `**jamais**`, `*environ*`          | gras, italique (sans autre balise à l'intérieur)                                                                    |
 | `{1,5 V}`                          | valeur avec unité, lue en toutes lettres (« 1,5 volt ») ; milliers séparés par une espace fine insécable (`\u202f`) |
 | `[la tension](tension#water-loop)` | lien vers une scène d'une notion                                                                                    |
 

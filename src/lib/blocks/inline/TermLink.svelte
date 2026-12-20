@@ -26,13 +26,15 @@
         {#if entry.explained}
           <a
             href={resolve(`/notion/[slug]#${entry.explained.scene}`, { slug: entry.explained.notion })}
-            class="frame bg-highlight text-accent-foreground px-4 py-2 font-bold shadow-hard"
+            class="rounded-full bg-highlight px-5 py-2 font-bold text-accent-foreground"
             onclick={() => (open = false)}
           >
             Revoir l’explication
           </a>
         {/if}
-        <Drawer.Close class="frame cursor-pointer bg-card px-4 py-2 font-bold shadow-hard">Fermer</Drawer.Close>
+        <Drawer.Close class="cursor-pointer rounded-full border px-5 py-2 font-bold hover:border-foreground">
+          Fermer
+        </Drawer.Close>
       </div>
     </div>
   </Drawer.Content>

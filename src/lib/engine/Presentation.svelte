@@ -16,10 +16,17 @@
   import { observeMiddle } from '#lib/observeMiddle.ts'
   import DotField from './DotField.svelte'
 
-  // start: the notion the address names; onnotion: another notion now fills the screen.
-  type Props = { notions: TNotion[]; start: string; scene: Snippet<[TScene]>; onnotion: (notion: TNotion) => void }
+  // start: the notion the address names; onnotion: another notion now fills the screen; subjectColors: the colours of
+  // the subjects backdrops name, as the course gives them.
+  type Props = {
+    notions: TNotion[]
+    start: string
+    scene: Snippet<[TScene]>
+    onnotion: (notion: TNotion) => void
+    subjectColors: Record<string, string>
+  }
 
-  let { notions, start, scene, onnotion }: Props = $props()
+  let { notions, start, scene, onnotion, subjectColors }: Props = $props()
   // The prerendered page holds the start notion only, so it opens there; the others join once the page runs.
   let mounted = $state(false)
   const shown = $derived(mounted ? notions : notions.filter(({ slug }) => slug === start))
@@ -116,9 +123,7 @@
     const { scroller } = view
     const middle = scroller.scrollTop + scroller.clientHeight / 2
     const block = blocksOf(scroller).reduce((found, candidate) => (candidate.offsetTop <= middle ? candidate : found))
-    // Full at the last scene: the line naming the next notion under it does not count.
-    const hint = block.querySelector<HTMLElement>('[data-next]')?.offsetHeight ?? 0
-    const span = Math.max(block.offsetHeight - scroller.clientHeight - hint, 1)
+    const span = Math.max(block.offsetHeight - scroller.clientHeight, 1)
     const ratio = Math.min(Math.max((scroller.scrollTop - block.offsetTop) / span, 0), 1)
     view.bar.style.transform = `scaleX(${String(ratio)})`
     view.track.setAttribute('aria-valuenow', String(Math.round(ratio * 100)))
@@ -130,6 +135,7 @@
   <DotField
     bind:this={field}
     backdrop={current.notion.scenes[current.index].backdrop}
+    {subjectColors}
     still={prefersReducedMotion.current}
   />
   <h1 class="sr-only">{current.notion.title}</h1>
@@ -142,7 +148,7 @@
   >
     <div
       bind:this={track}
-      class="frame h-3 flex-1 overflow-hidden bg-card"
+      class="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"
       role="progressbar"
       aria-label="Progression"
       aria-valuemin={0}
@@ -151,13 +157,13 @@
     >
       <div
         bind:this={bar}
-        class="h-full origin-left bg-foreground transition-transform duration-300 ease-out motion-reduce:transition-none"
+        class="h-full origin-left rounded-full bg-foreground transition-transform duration-300 ease-out motion-reduce:transition-none"
         style:transform="scaleX(0)"
       ></div>
     </div>
     <a
       href={resolve('/')}
-      class="frame grid size-11 place-items-center bg-card shadow-hard"
+      class="grid size-11 place-items-center rounded-full border bg-card"
       aria-label="Quitter la présentation"
     >
       <XIcon aria-hidden="true" />
@@ -169,18 +175,16 @@
       {@const next = nextOf(notion)}
       <div data-notion={notion.slug}>
         {#each notion.scenes as item, index (item.id)}
-          <!-- Snapped by its bottom when a notion follows, so the line naming it stays on screen.
-               A scene with snap points of its own (diagram steps) is not one itself: WebKit lets a snap area taller
-               than the screen stop anywhere inside it, between the steps. -->
+          <!-- One screen exactly, the line naming the next notion included: the scene gets the room left.
+               A scene with snap points of its own (diagram steps) is as tall as they make it, and not a snap point
+               itself: WebKit lets a snap area taller than the screen stop anywhere inside it, between the steps. -->
           {@const last = next && index === notion.scenes.length - 1}
           <section
             id={item.id}
             bind:this={sections[offsets[position] + index]}
-            class="has-[.snap-start]:snap-align-none"
-            class:snap-start={!last}
-            class:snap-end={last}
+            class="flex h-dvh snap-start flex-col has-[.snap-start]:h-auto has-[.snap-start]:snap-align-none"
           >
-            {@render scene(item)}
+            <div class="min-h-0 flex-1">{@render scene(item)}</div>
             {#if last}
               <a
                 data-next

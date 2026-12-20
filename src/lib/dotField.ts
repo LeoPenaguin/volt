@@ -1,7 +1,6 @@
 // The backdrop of the presentations: a full-screen grid of dots, in the colours of the scene's subjects, that
 // breathes, flows or bulges behind it. Pure: what the grid looks like at a given time; DotField.svelte draws it.
 import type { Backdrop } from '#lib/content/schema.ts'
-import { SUBJECT_COLORS } from './subjects.ts'
 
 // One effect, one meaning (docs/03-direction-artistique.md). flow: current goes through, a wave runs along the angle.
 // swing: the current changes direction, the wave goes back and forth. slope: a voltage, dots big where it pushes from
@@ -93,12 +92,13 @@ function amountsOf(amount: (effect: Effect) => number): Record<Effect, number> {
 }
 
 // Without a backdrop the grid fades into the paper of the page.
-export function lookOf(backdrop: Backdrop | undefined, paper: Color): Look {
+// subjectColors: of every subject a backdrop may name, as the course gives them.
+export function lookOf(backdrop: Backdrop | undefined, paper: Color, subjectColors: Record<string, string>): Look {
   if (!backdrop) {
     const plain = spread([paper])
     return { background: plain, dots: plain, angle: DOWN, size: 1, presence: 0, amounts: amountsOf(() => 0) }
   }
-  const colors = backdrop.subjects.map((subject) => parseColor(SUBJECT_COLORS[subject]))
+  const colors = backdrop.subjects.map((subject) => parseColor(subjectColors[subject]))
   const effects = backdrop.effects ?? {}
   return {
     background: spread(colors.map((color) => mix(color, paper, BACKGROUND_PAPER_SHARE))),

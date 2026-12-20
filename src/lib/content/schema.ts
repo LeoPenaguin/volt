@@ -4,14 +4,13 @@
 import { z } from 'zod'
 import { DIAGRAM_NAMES } from '#lib/blocks/diagrams/names.ts'
 import { BURSTS, EFFECTS, MAX_INTENSITY, SIZE_RANGE } from '#lib/dotField.ts'
-import { UNIT_NAMES } from '#lib/richText.ts'
-import { SUBJECT_COLORS, type Subject } from '#lib/subjects.ts'
+import { SUBJECTS, UNIT_NAMES } from './course.ts'
 
-const SUBJECTS = Object.keys(SUBJECT_COLORS) as Subject[]
+export const TEXT_SIZES = ['s', 'm', 'l', 'xl'] as const
 
 const MARKUP =
-  'Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, {1,5 V} pour une ' +
-  'valeur et son unité, [texte](notion#scene) pour un lien vers une scène.'
+  'Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, ' +
+  '*italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène.'
 
 const id = (description: string) =>
   z
@@ -61,12 +60,22 @@ const quantitySchema = z.strictObject({
   value: z.number().describe('Valeur de départ.'),
 })
 
+const quantitiesSchema = z
+  .tuple([quantitySchema, quantitySchema, quantitySchema])
+  .describe('Trois grandeurs : la première × la deuxième = la troisième.')
+
+const homeSchema = z
+  .string()
+  .min(1)
+  .optional()
+  .describe('Libellé d’un lien vers la grille des notions (dernière scène).')
+
 const titleSchema = z.strictObject({
   id: sceneId,
   type: z.literal('title'),
   text: richText('Le texte de la scène. \\n passe à la ligne.'),
   note: noteSchema.optional(),
-  home: z.string().min(1).optional().describe('Libellé d’un lien vers la grille des notions (dernière scène).'),
+  home: homeSchema,
   backdrop: backdropSchema.optional(),
 })
 
@@ -75,9 +84,7 @@ const calculatorSchema = z.strictObject({
   type: z.literal('calculator'),
   text: richText('Le texte au-dessus de la calculette.'),
   note: noteSchema.optional(),
-  quantities: z
-    .tuple([quantitySchema, quantitySchema, quantitySchema])
-    .describe('Trois grandeurs : la première × la deuxième = la troisième.'),
+  quantities: quantitiesSchema,
   backdrop: backdropSchema.optional(),
 })
 
@@ -89,7 +96,78 @@ const diagramSchema = z.strictObject({
   steps: z.array(richText('La légende d’une étape.')).min(1).describe('Une légende par étape du schéma.'),
 })
 
-export const sceneSchema = z.discriminatedUnion('type', [titleSchema, calculatorSchema, diagramSchema])
+const choiceSchema = z.strictObject({
+  text: richText('Une réponse proposée.'),
+  correct: z.boolean().optional().describe('Vrai pour une bonne réponse.'),
+})
+
+const answersSchema = {
+  choices: z
+    .array(choiceSchema)
+    .min(2)
+    .max(6)
+    .describe('Les réponses proposées. Une seule bonne : choix unique ; plusieurs : choix multiple.'),
+  explanation: richText('L’explication, montrée une fois la réponse donnée, bonne ou non.'),
+}
+
+const quizSchema = z.strictObject({
+  id: sceneId,
+  type: z.literal('quiz'),
+  question: richText('La question.'),
+  ...answersSchema,
+  note: noteSchema.optional(),
+  backdrop: backdropSchema.optional(),
+})
+
+const size = (fallback: string) =>
+  z.enum(TEXT_SIZES).optional().describe(`Taille, de s (petit) à xl (très grand). ${fallback} par défaut.`)
+
+const headingPiece = z
+  .strictObject({ kind: z.literal('heading'), text: richText('Le titre. \\n passe à la ligne.'), size: size('l') })
+  .describe('Un titre, en gros caractères.')
+
+const textPiece = z
+  .strictObject({ kind: z.literal('text'), text: richText('Le paragraphe. \\n passe à la ligne.'), size: size('m') })
+  .describe('Un paragraphe.')
+
+const notePiece = noteSchema.extend({ kind: z.literal('note') })
+
+const cardPiece = z
+  .strictObject({
+    kind: z.literal('card'),
+    pieces: z.array(z.discriminatedUnion('kind', [headingPiece, textPiece, notePiece])).min(1),
+  })
+  .describe('Un encadré qui regroupe des titres, des paragraphes et des notes.')
+
+const pieceSchema = z.discriminatedUnion('kind', [
+  headingPiece,
+  textPiece,
+  cardPiece,
+  notePiece,
+  z.strictObject({ kind: z.literal('quiz'), ...answersSchema }).describe('Les réponses à la question d’un titre.'),
+  z.strictObject({ kind: z.literal('calculator'), quantities: quantitiesSchema }).describe('Une calculette.'),
+])
+
+const slideSchema = z
+  .strictObject({
+    id: sceneId,
+    type: z.literal('slide'),
+    pieces: z
+      .array(pieceSchema)
+      .min(1)
+      .describe('De haut en bas. Hors d’un encadré, titres et paragraphes sont posés sur le fond.'),
+    home: homeSchema,
+    backdrop: backdropSchema.optional(),
+  })
+  .describe('Une scène composée librement. Le tout tient dans un écran : le texte rapetisse s’il le faut.')
+
+export const sceneSchema = z.discriminatedUnion('type', [
+  titleSchema,
+  slideSchema,
+  calculatorSchema,
+  diagramSchema,
+  quizSchema,
+])
 
 export const notionSchema = z
   .strictObject({
@@ -100,7 +178,9 @@ export const notionSchema = z
     scenes: z
       .array(sceneSchema)
       .min(1)
-      .describe('Dans l’ordre de lecture. La première et la dernière sont des scènes title ; la dernière a home.'),
+      .describe(
+        'Dans l’ordre de lecture. La première et la dernière sont des scènes title ou slide ; la dernière a home.',
+      ),
   })
   .describe('Une notion : une carte de l’accueil et la présentation qu’elle ouvre.')
 
@@ -120,8 +200,30 @@ export const glossarySchema = z
   })
   .describe('Le glossaire central.')
 
+export const courseSchema = z
+  .strictObject({
+    $schema: z.string().optional(),
+    name: z.string().min(1).describe('Le nom de l’appli, dans les titres des pages.'),
+    subjects: z
+      .record(
+        id('Identifiant du sujet, cité par la trame des scènes.'),
+        z
+          .string()
+          .regex(/^#[0-9a-f]{6}$/i)
+          .describe('Sa couleur, en hexadécimal : #ff5a1f.'),
+      )
+      .describe('Les sujets du cours, chacun avec sa couleur. Voir docs/03-direction-artistique.md.'),
+    units: z
+      .record(z.string().min(1), z.tuple([z.string().min(1), z.string().min(1)]))
+      .describe('Les unités des valeurs {1,5 V}, chacune avec son nom lu, au singulier puis au pluriel.'),
+  })
+  .describe('Le cours : ce qui le rend propre à son sujet. Le moteur et les blocs n’en savent rien.')
+
 export type Scene = z.infer<typeof sceneSchema>
 export type SideNoteContent = z.infer<typeof noteSchema>
+export type Choice = z.infer<typeof choiceSchema>
+export type Piece = z.infer<typeof pieceSchema>
+export type TextSize = (typeof TEXT_SIZES)[number]
 export type Notion = z.infer<typeof notionSchema>
 export type Term = z.infer<typeof termSchema>
 export type Backdrop = z.infer<typeof backdropSchema>

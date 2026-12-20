@@ -17,8 +17,16 @@ describe('parseRichText', () => {
 
   test('reads highlighted words', () => {
     expect(parseRichText('==multiplier== suffit')).toEqual([
-      { type: 'mark', text: 'multiplier' },
+      { type: 'emphasis', tag: 'mark', text: 'multiplier' },
       { type: 'text', text: ' suffit' },
+    ])
+  })
+
+  test('reads bold and italic words, bold first', () => {
+    expect(parseRichText('**Toujours** *à peu près*')).toEqual([
+      { type: 'emphasis', tag: 'strong', text: 'Toujours' },
+      { type: 'text', text: ' ' },
+      { type: 'emphasis', tag: 'em', text: 'à peu près' },
     ])
   })
 

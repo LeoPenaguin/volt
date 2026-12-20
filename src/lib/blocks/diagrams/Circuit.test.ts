@@ -9,29 +9,40 @@ async function renderAt(step: number, playing = true) {
   return render(Circuit, { props: { step, playing, label: LABEL } })
 }
 
+// The wires drawn for each step, one layer each: only the current step's shows.
+function expectWiresOf(step: number) {
+  const layers = page.getByTestId('wires').elements()
+  expect(layers.map((layer) => getComputedStyle(layer).opacity)).toEqual(
+    layers.map((_, index) => (index === step ? '1' : '0')),
+  )
+}
+
 test('describes the drawing to screen readers', async () => {
   await renderAt(0)
-  await expect.element(page.getByRole('img', { name: LABEL })).toBeInTheDocument()
+  await expect.element(page.getByRole('img', { name: LABEL })).toHaveAttribute('data-step', '0')
 })
 
 test('leaves a wire apart and the bulb off while the loop is open', async () => {
   await renderAt(0)
-  await expect.element(page.getByTestId('loose-wire')).not.toHaveStyle({ transform: 'none' })
+  expectWiresOf(0)
   await expect.element(page.getByTestId('glow')).toHaveStyle({ opacity: '0' })
+  await expect.element(page.getByTestId('lit')).toHaveStyle({ opacity: '0' })
   await expect.element(page.getByTestId('flow')).toHaveStyle({ opacity: '0' })
 })
 
 test('lights the bulb and sets the current going round once the loop is closed', async () => {
   await renderAt(1)
-  await expect.element(page.getByTestId('loose-wire')).toHaveStyle({ transform: 'none' })
-  await expect.element(page.getByTestId('glow')).toHaveStyle({ opacity: '0.6' })
+  expectWiresOf(1)
+  await expect.element(page.getByTestId('glow')).toHaveStyle({ opacity: '1' })
+  await expect.element(page.getByTestId('lit')).toHaveStyle({ opacity: '1' })
   await expect.element(page.getByTestId('flow')).toHaveStyle({ opacity: '1', animationPlayState: 'running' })
 })
 
 test('opens the switch and stops everything at the last step', async () => {
   await renderAt(2)
-  await expect.element(page.getByTestId('switch')).not.toHaveStyle({ transform: 'none' })
+  expectWiresOf(2)
   await expect.element(page.getByTestId('glow')).toHaveStyle({ opacity: '0' })
+  await expect.element(page.getByTestId('lit')).toHaveStyle({ opacity: '0' })
 })
 
 test('pauses the current while the diagram is off screen', async () => {

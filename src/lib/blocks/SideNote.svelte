@@ -8,12 +8,12 @@
   let { label, text }: SideNoteContent = $props()
 </script>
 
-<details class="group frame bg-card shadow-hard">
+<details class="group frame overflow-hidden bg-card shadow-soft">
   <summary
     onclick={() => {
       feel('touch')
     }}
-    class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-display text-lg font-bold hover:bg-highlight hover:text-accent-foreground [&::-webkit-details-marker]:hidden"
+    class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-display text-lg font-bold hover:bg-muted [&::-webkit-details-marker]:hidden"
   >
     {label}
     <ChevronDownIcon
@@ -21,5 +21,8 @@
       class="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
     />
   </summary>
-  <p class="border-t-(length:--border-width) p-4"><RichText {text} /></p>
+  <!-- However long the note, it scrolls within part of the screen rather than push the scene off it. Focusable, so the
+       keyboard can scroll it too. -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <p tabindex="0" class="max-h-[40dvh] overflow-y-auto border-t p-4"><RichText {text} /></p>
 </details>

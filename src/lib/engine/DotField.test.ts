@@ -1,5 +1,6 @@
 import { render } from 'vitest-browser-svelte'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { SUBJECT_COLORS } from '#lib/content/course.ts'
 import { feel } from '#lib/haptics.ts'
 import { gridOf, lookOf, parseColor, type Backdrop, type Color } from '#lib/dotField.ts'
 import DotField from './DotField.svelte'
@@ -10,7 +11,7 @@ vi.mock('#lib/haptics.ts', { spy: true })
 const PAPER = parseColor('#121110')
 const NEUTRAL: Backdrop = { subjects: ['neutral'] }
 const CURRENT: Backdrop = { subjects: ['current'] }
-const NEUTRAL_DOTS = lookOf(NEUTRAL, PAPER).dots[0]
+const NEUTRAL_DOTS = lookOf(NEUTRAL, PAPER, SUBJECT_COLORS).dots[0]
 
 beforeEach(() => {
   // Frames come when the test says so.
@@ -23,7 +24,7 @@ afterEach(() => {
 })
 
 async function renderField(backdrop: Backdrop | undefined, still = true) {
-  const screen = await render(DotField, { props: { backdrop, still } })
+  const screen = await render(DotField, { props: { backdrop, still, subjectColors: SUBJECT_COLORS } })
   const canvas = screen.container.querySelector('canvas')!
   vi.advanceTimersToNextFrame()
   return { screen, canvas }
@@ -69,7 +70,7 @@ function middleDot() {
 
 test('paints the dots in the colour of the subject, on a background darkened with the paper', async () => {
   const { canvas } = await renderField(CURRENT)
-  const look = lookOf(CURRENT, PAPER)
+  const look = lookOf(CURRENT, PAPER, SUBJECT_COLORS)
   const { dot, between } = middleDot()
   expectColor(pixelAt(canvas, dot.x, dot.y), look.dots[0])
   expectColor(pixelAt(canvas, between.x, between.y), look.background[0])
@@ -84,7 +85,7 @@ test('shows the plain paper of the page without a backdrop', async () => {
 test('glides into the next backdrop instead of jumping to it', async () => {
   const { screen, canvas } = await renderField(undefined, false)
   const { between } = middleDot()
-  const target = lookOf(CURRENT, PAPER).background[0]
+  const target = lookOf(CURRENT, PAPER, SUBJECT_COLORS).background[0]
   await screen.rerender({ backdrop: CURRENT })
   vi.advanceTimersToNextFrame()
   vi.advanceTimersToNextFrame()
@@ -100,7 +101,7 @@ test('changes at once in reduced motion', async () => {
   await screen.rerender({ backdrop: CURRENT })
   vi.advanceTimersToNextFrame()
   const { between } = middleDot()
-  expectColor(pixelAt(canvas, between.x, between.y), lookOf(CURRENT, PAPER).background[0])
+  expectColor(pixelAt(canvas, between.x, between.y), lookOf(CURRENT, PAPER, SUBJECT_COLORS).background[0])
 })
 
 test('skips what was still gliding when reduced motion turns on', async () => {
@@ -110,7 +111,7 @@ test('skips what was still gliding when reduced motion turns on', async () => {
   await screen.rerender({ still: true })
   vi.advanceTimersToNextFrame()
   const { between } = middleDot()
-  expectColor(pixelAt(canvas, between.x, between.y), lookOf(CURRENT, PAPER).background[0])
+  expectColor(pixelAt(canvas, between.x, between.y), lookOf(CURRENT, PAPER, SUBJECT_COLORS).background[0])
 })
 
 test('swells the dots a ripple passes over, then calms down', async () => {

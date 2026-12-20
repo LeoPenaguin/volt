@@ -1,0 +1,26 @@
+{
+  "$schema": "./course.schema.json",
+  "name": "Volt",
+  "subjects": {
+    "voltage": "#ff5a1f",
+    "current": "#2340ff",
+    "resistance": "#7b2ff7",
+    "power": "#ff3d9a",
+    "energy": "#3ddc84",
+    "frequency": "#00c2c7",
+    "danger": "#e4003a",
+    "neutral": "#8a867d"
+  },
+  "units": {
+    "V": ["volt", "volts"],
+    "A": ["ampère", "ampères"],
+    "mA": ["milliampère", "milliampères"],
+    "W": ["watt", "watts"],
+    "kW": ["kilowatt", "kilowatts"],
+    "h": ["heure", "heures"],
+    "Wh": ["wattheure", "wattheures"],
+    "kWh": ["kilowattheure", "kilowattheures"],
+    "Hz": ["hertz", "hertz"],
+    "Ω": ["ohm", "ohms"]
+  }
+}

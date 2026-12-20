@@ -24,7 +24,7 @@ import {
   type Phases,
   type Shot,
 } from './dotField.ts'
-import { SUBJECT_COLORS, type Subject } from './subjects.ts'
+import { SUBJECT_COLORS, type Subject } from './content/course.ts'
 
 const PAPER = parseColor('#121110')
 const WIDTH = 400
@@ -32,7 +32,7 @@ const HEIGHT = 800
 
 // The waves where they stand after `time` seconds at the backdrop's intensities.
 function frameOf(backdrop: Backdrop | undefined, time = 0, shots: Shot[] = []): Frame {
-  const look = lookOf(backdrop, PAPER)
+  const look = lookOf(backdrop, PAPER, SUBJECT_COLORS)
   const phases: Phases = advance({ flow: 0, swing: 0 }, look, time)
   return { look, time, phases, shots, width: WIDTH, height: HEIGHT }
 }
@@ -58,7 +58,7 @@ test('spreads a few colours evenly over the bands, from the first to the last', 
 })
 
 test('shows the subject colour muted with the dark paper, on a background darker still', () => {
-  const look = lookOf({ subjects: ['current'] }, PAPER)
+  const look = lookOf({ subjects: ['current'] }, PAPER, SUBJECT_COLORS)
   const subject = parseColor('#2340ff')
   const [red, green, blue] = look.dots[0]
   expect(blue).toBeLessThan(subject[2])
@@ -71,14 +71,14 @@ test('shows the subject colour muted with the dark paper, on a background darker
 test('keeps every backdrop a dark variation of its subjects', () => {
   const lightness = ([red, green, blue]: Color) => (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
   for (const subject of Object.keys(SUBJECT_COLORS) as Subject[]) {
-    const look = lookOf({ subjects: [subject] }, PAPER)
+    const look = lookOf({ subjects: [subject] }, PAPER, SUBJECT_COLORS)
     expect(lightness(look.background[0])).toBeLessThan(0.15)
     expect(lightness(look.dots[0])).toBeLessThan(0.3)
   }
 })
 
 test('spreads several subjects across the screen, one colour after the other', () => {
-  const look = lookOf({ subjects: ['voltage', 'current'] }, PAPER)
+  const look = lookOf({ subjects: ['voltage', 'current'] }, PAPER, SUBJECT_COLORS)
   const [firstRed, , firstBlue] = look.dots[0]
   const [lastRed, , lastBlue] = look.dots[BANDS - 1]
   expect(firstRed).toBeGreaterThan(firstBlue)
@@ -86,22 +86,26 @@ test('spreads several subjects across the screen, one colour after the other', (
 })
 
 test('fades into the paper of the page without a backdrop', () => {
-  const look = lookOf(undefined, PAPER)
+  const look = lookOf(undefined, PAPER, SUBJECT_COLORS)
   expect(look.background[0]).toEqual(PAPER)
   expect(look.presence).toBe(0)
   expect(dotSize(frameOf(undefined), dotAt(200, 400))).toBe(0)
 })
 
 test('turns on only the effects a backdrop names, at their intensity, its own angle and dot size', () => {
-  const look = lookOf({ subjects: ['energy'], effects: { flow: 2, bulge: 0.5 }, angle: 0, size: 1.1 }, PAPER)
+  const look = lookOf(
+    { subjects: ['energy'], effects: { flow: 2, bulge: 0.5 }, angle: 0, size: 1.1 },
+    PAPER,
+    SUBJECT_COLORS,
+  )
   expect(look.amounts).toEqual({ breathe: 0, flow: 2, swing: 0, slope: 0, bulge: 0.5 })
   expect(look.angle).toBe(0)
   expect(look.size).toBe(1.1)
 })
 
 test('keeps the dot size of a backdrop within a calm range', () => {
-  expect(lookOf({ subjects: ['energy'], size: 5 }, PAPER).size).toBe(SIZE_RANGE[1])
-  expect(lookOf({ subjects: ['energy'], size: 0.1 }, PAPER).size).toBe(SIZE_RANGE[0])
+  expect(lookOf({ subjects: ['energy'], size: 5 }, PAPER, SUBJECT_COLORS).size).toBe(SIZE_RANGE[1])
+  expect(lookOf({ subjects: ['energy'], size: 0.1 }, PAPER, SUBJECT_COLORS).size).toBe(SIZE_RANGE[0])
 })
 
 test('never lets a dot grow past its limit, however strong the effects', () => {
@@ -113,8 +117,8 @@ test('never lets a dot grow past its limit, however strong the effects', () => {
 })
 
 test('glides from one look to the next', () => {
-  const from = lookOf(undefined, PAPER)
-  const to = lookOf({ subjects: ['danger'], effects: { breathe: 1 }, size: 1.2 }, PAPER)
+  const from = lookOf(undefined, PAPER, SUBJECT_COLORS)
+  const to = lookOf({ subjects: ['danger'], effects: { breathe: 1 }, size: 1.2 }, PAPER, SUBJECT_COLORS)
   expect(approach(from, to, 0)).toEqual(from)
   const arrived = approach(from, to, 1)
   expect(arrived.dots[0].map(Math.round)).toEqual(to.dots[0].map(Math.round))
@@ -177,7 +181,7 @@ test('moves a wave along the axis as time goes by', () => {
 })
 
 test('runs the wave faster at a higher intensity, up to a limit, as high as at full intensity', () => {
-  const flowing = (flow: number) => lookOf({ subjects: ['current'], effects: { flow } }, PAPER)
+  const flowing = (flow: number) => lookOf({ subjects: ['current'], effects: { flow } }, PAPER, SUBJECT_COLORS)
   const start: Phases = { flow: 0, swing: 0 }
   expect(advance(start, flowing(1), 1).flow).toBe(2 * advance(start, flowing(0.5), 1).flow)
   expect(advance(start, flowing(4), 1).flow).toBe(advance(start, flowing(MAX_INTENSITY), 1).flow)
@@ -197,7 +201,7 @@ test('sends the wave back and forth when it swings', () => {
   expect(at(0)).toBeCloseTo(at(2 * Math.PI))
   expect(at(0)).not.toBeCloseTo(at(Math.PI / 2))
   // Twice the intensity, twice as fast.
-  const swinging = (swing: number) => lookOf({ subjects: ['frequency'], effects: { swing } }, PAPER)
+  const swinging = (swing: number) => lookOf({ subjects: ['frequency'], effects: { swing } }, PAPER, SUBJECT_COLORS)
   const start: Phases = { flow: 0, swing: 0 }
   expect(advance(start, swinging(1), 1).swing).toBe(2 * advance(start, swinging(0.5), 1).swing)
 })
