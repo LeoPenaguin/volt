@@ -1,4 +1,4 @@
-<!-- Renders a scene text with its inline components (glossary terms, highlights, values, links to a scene). -->
+<!-- Renders a scene text with its inline components (glossary terms, highlights, bold and italic, values, links to a scene). -->
 <script lang="ts">
   import { resolve } from '$app/paths'
   import { parseRichText } from '#lib/richText.ts'
@@ -14,8 +14,8 @@
     {segment.text}
   {:else if segment.type === 'term'}
     <TermLink term={segment.term} label={segment.label} />
-  {:else if segment.type === 'mark'}
-    <mark>{segment.text}</mark>
+  {:else if segment.type === 'emphasis'}
+    <svelte:element this={segment.tag}>{segment.text}</svelte:element>
   {:else if segment.type === 'value'}
     <Value amount={segment.amount} unit={segment.unit} />
   {:else}

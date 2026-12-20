@@ -55,7 +55,7 @@
           data-last={index === steps.length - 1}
           style:animation-timeline={timelines[index]}
         >
-          <p class="frame bg-card p-4 text-xl font-semibold shadow-hard"><RichText text={caption} /></p>
+          <p class="frame bg-card p-4 text-xl font-semibold shadow-soft"><RichText text={caption} /></p>
         </li>
       {/each}
     </ol>

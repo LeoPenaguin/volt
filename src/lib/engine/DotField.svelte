@@ -28,8 +28,11 @@
   } from '#lib/dotField.ts'
   import { feel } from '#lib/haptics.ts'
 
-  // still: reduced motion; the grid holds one picture, changes at once and plays no burst.
-  let { backdrop, still }: { backdrop: Backdrop | undefined; still: boolean } = $props()
+  // still: reduced motion; the grid holds one picture, changes at once and plays no burst. subjectColors: the colour of
+  // every subject a backdrop may name.
+  type Props = { backdrop: Backdrop | undefined; still: boolean; subjectColors: Record<string, string> }
+
+  let { backdrop, still, subjectColors }: Props = $props()
 
   const FADE_PER_S = 5 // how fast a backdrop glides into the next one
   const MAX_FRAME_S = 0.05 // a longer gap (tab back in view) counts as this much
@@ -53,7 +56,7 @@
   $effect(() => {
     const style = getComputedStyle(document.documentElement)
     paper = parseColor(style.getPropertyValue('--paper').trim())
-    look = lookOf(undefined, paper)
+    look = lookOf(undefined, paper, {})
     target = look
     return () => {
       cancelAnimationFrame(request)
@@ -78,7 +81,7 @@
   })
 
   function enter(next: Backdrop | undefined) {
-    target = lookOf(next, paper)
+    target = lookOf(next, paper, subjectColors)
     if (next?.restart) {
       time = 0
       phases = { flow: 0, swing: 0 }

@@ -8,12 +8,30 @@ import GLOSSARY_JSON_SCHEMA from './glossary.schema.json'
 import NOTION_JSON_SCHEMA from './notion.schema.json'
 import { findNotion, NOTIONS } from './notions.ts'
 import ORDER from './notions.json'
-import { glossarySchema, notionSchema, type Scene } from './schema.ts'
+import COURSE from './course.json'
+import COURSE_JSON_SCHEMA from './course.schema.json'
+import { courseSchema, glossarySchema, notionSchema, type Piece, type Scene } from './schema.ts'
 
 const FILES = import.meta.glob('./notions/*.json', { eager: true, import: 'default' })
 
+// Every piece of a slide, those of its cards included.
+function piecesOf(scene: Scene): Piece[] {
+  if (scene.type !== 'slide') return []
+  return scene.pieces.flatMap((piece): Piece[] => (piece.kind === 'card' ? [piece, ...piece.pieces] : [piece]))
+}
+
+function textsOfPiece(piece: Piece): string[] {
+  if (piece.kind === 'heading' || piece.kind === 'text' || piece.kind === 'note') return [piece.text]
+  if (piece.kind === 'quiz') return [piece.explanation, ...piece.choices.map(({ text }) => text)]
+  return []
+}
+
 function textsOf(scene: Scene): string[] {
+  if (scene.type === 'slide') return piecesOf(scene).flatMap(textsOfPiece)
   if (scene.type === 'diagram') return scene.steps
+  if (scene.type === 'quiz') {
+    return [scene.question, scene.explanation, ...scene.choices.map(({ text }) => text), scene.note?.text ?? '']
+  }
   return [scene.text, scene.note?.text ?? '']
 }
 
@@ -44,6 +62,10 @@ test('places every notion file once in the order of the home grid', () => {
   expect(listed.toSorted()).toEqual(Object.keys(FILES).toSorted())
 })
 
+test('writes the course in the shape of the schema', () => {
+  expect(courseSchema.safeParse(COURSE).error?.issues ?? []).toEqual([])
+})
+
 test('writes the glossary in the shape of the schema', () => {
   expect(glossarySchema.safeParse(GLOSSARY).error?.issues ?? []).toEqual([])
 })
@@ -51,6 +73,7 @@ test('writes the glossary in the shape of the schema', () => {
 test('keeps the JSON Schemas in step with schema.ts: pnpm content:schema rewrites them', () => {
   expect(z.toJSONSchema(notionSchema)).toEqual(NOTION_JSON_SCHEMA)
   expect(z.toJSONSchema(glossarySchema)).toEqual(GLOSSARY_JSON_SCHEMA)
+  expect(z.toJSONSchema(courseSchema)).toEqual(COURSE_JSON_SCHEMA)
 })
 
 test('finds a scene from its notion and id', () => {
@@ -81,7 +104,7 @@ test('sends each glossary term back to an existing scene', () => {
 
 test('calculates with three quantities in known units, consistent with each other', () => {
   const calculators = NOTIONS.flatMap(({ scenes }) =>
-    scenes.flatMap((scene) => (scene.type === 'calculator' ? [scene] : [])),
+    scenes.flatMap((scene) => [scene, ...piecesOf(scene)]).flatMap((part) => ('quantities' in part ? [part] : [])),
   )
   for (const { quantities } of calculators) {
     expect(quantities.filter(({ unit }) => !isKnownUnit(unit))).toEqual([])
@@ -91,11 +114,23 @@ test('calculates with three quantities in known units, consistent with each othe
   }
 })
 
+test('gives every question at least one right answer', () => {
+  const unanswered = NOTIONS.flatMap(({ scenes }) =>
+    scenes.flatMap((scene) =>
+      [scene, ...piecesOf(scene)].some((part) => 'choices' in part && !part.choices.some(({ correct }) => correct))
+        ? [scene.id]
+        : [],
+    ),
+  )
+  expect(unanswered).toEqual([])
+})
+
 test('opens every notion with a sentence and ends it with a sentence that leads back to the notions', () => {
-  const openings = NOTIONS.filter(({ scenes }) => scenes[0].type !== 'title').map(({ slug }) => slug)
+  const sentences = new Set(['title', 'slide'])
+  const openings = NOTIONS.filter(({ scenes }) => !sentences.has(scenes[0].type)).map(({ slug }) => slug)
   const endings = NOTIONS.filter(({ scenes }) => {
     const last = scenes.at(-1)
-    return last?.type !== 'title' || last.home === undefined
+    return last === undefined || !('home' in last) || last.home === undefined
   }).map(({ slug }) => slug)
   expect(openings).toEqual([])
   expect(endings).toEqual([])

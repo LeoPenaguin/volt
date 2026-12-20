@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation'
   import { resolve } from '$app/paths'
   import SceneBlock from '#lib/blocks/SceneBlock.svelte'
+  import { COURSE_NAME, SUBJECT_COLORS } from '#lib/content/course.ts'
   import type { Scene } from '#lib/content/schema.ts'
   import { NOTIONS, type Notion } from '#lib/content/notions.ts'
   import Presentation from '#lib/engine/Presentation.svelte'
@@ -21,10 +22,10 @@
 </script>
 
 <svelte:head>
-  <title>{`${shown.title} · Volt`}</title>
+  <title>{`${shown.title} · ${COURSE_NAME}`}</title>
 </svelte:head>
 
-<Presentation notions={NOTIONS} start={data.notion.slug} onnotion={show}>
+<Presentation notions={NOTIONS} start={data.notion.slug} onnotion={show} subjectColors={SUBJECT_COLORS}>
   {#snippet scene(item: Scene)}
     <SceneBlock scene={item} />
   {/snippet}

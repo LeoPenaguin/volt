@@ -2,6 +2,7 @@ import { createRawSnippet } from 'svelte'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { afterEach, expect, test, vi } from 'vitest'
+import { SUBJECT_COLORS } from '#lib/content/course.ts'
 import { feel } from '#lib/haptics.ts'
 import { lookOf, parseColor, type Backdrop } from '#lib/dotField.ts'
 import Presentation from './Presentation.svelte'
@@ -17,7 +18,7 @@ type TestNotion = { slug: string; title: string; scenes: { id: string; backdrop?
 
 const BACKDROP: Backdrop = { subjects: ['current'] }
 // The blue of its background, over the dark paper of the page: the subject colour shows mostly in blue.
-const BACKGROUND_BLUE = lookOf(BACKDROP, parseColor('#121110')).background[0][2]
+const BACKGROUND_BLUE = lookOf(BACKDROP, parseColor('#121110'), SUBJECT_COLORS).background[0][2]
 
 const NOTIONS: TestNotion[] = [
   {
@@ -33,7 +34,9 @@ const scene = createRawSnippet((item: () => { id: string }) => ({
 }))
 
 async function renderPresentation(start = 'one', onnotion = vi.fn()) {
-  const screen = await render(Presentation, { props: { notions: NOTIONS, start, scene, onnotion } })
+  const screen = await render(Presentation, {
+    props: { notions: NOTIONS, start, scene, onnotion, subjectColors: SUBJECT_COLORS },
+  })
   await expect.element(page.getByText('fourth scene')).toBeInTheDocument()
   return { screen, main: screen.container.querySelector('main')!, onnotion }
 }
@@ -88,14 +91,13 @@ test('offers a way out to the home page', async () => {
   await expect.element(page.getByRole('link', { name: 'Quitter la présentation' })).toHaveAttribute('href', '/')
 })
 
-test('names the next notion at the bottom of the last scene, and none after the last notion', async () => {
+test('names the next notion at the bottom of the last scene, within its screen, and none after the last notion', async () => {
   const { screen } = await renderPresentation()
   const link = page.getByRole('link', { name: 'Cours suivant : Notion two' })
   await expect.element(link).toHaveAttribute('href', '/notion/two')
   const last = sectionOf(screen.container, 'third')
   expect(last.contains(link.element())).toBe(true)
-  // Snapped by its bottom, so the line naming the next notion stays on screen.
-  expect(getComputedStyle(last).scrollSnapAlign).toBe('end')
+  expect(last.getBoundingClientRect().height).toBe(innerHeight)
   expect(sectionOf(screen.container, 'fifth').textContent).not.toContain('Cours suivant')
 })
 
@@ -105,7 +107,7 @@ test('leaves snapping to the steps of a scene that has its own snap points', asy
       `<div><p class="h-dvh snap-start">${item().id} step</p><p class="h-dvh snap-start">next step</p></div>`,
   }))
   const screen = await render(Presentation, {
-    props: { notions: NOTIONS, start: 'one', scene: steps, onnotion: vi.fn() },
+    props: { notions: NOTIONS, start: 'one', scene: steps, onnotion: vi.fn(), subjectColors: SUBJECT_COLORS },
   })
   expect(getComputedStyle(sectionOf(screen.container, 'first')).scrollSnapAlign).toBe('none')
 })

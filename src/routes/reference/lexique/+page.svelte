@@ -2,11 +2,12 @@
 <script lang="ts">
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left'
   import { resolve } from '$app/paths'
+  import { COURSE_NAME } from '#lib/content/course.ts'
   import { sortedTerms } from '#lib/content/glossary.ts'
 </script>
 
 <svelte:head>
-  <title>Lexique · Volt</title>
+  <title>{`Lexique · ${COURSE_NAME}`}</title>
 </svelte:head>
 
 <main
@@ -14,7 +15,7 @@
 >
   <a
     href={resolve('/')}
-    class="frame mb-8 inline-flex items-center gap-2 bg-card px-3 py-2 font-bold shadow-hard hover:bg-highlight hover:text-accent-foreground active:translate-1 active:shadow-none"
+    class="mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-2 font-bold hover:border-foreground active:scale-[0.98]"
   >
     <ArrowLeftIcon aria-hidden="true" />
     Accueil
@@ -22,7 +23,7 @@
   <h1 class="mb-8 text-6xl font-extrabold">Lexique</h1>
   <dl class="grid gap-4">
     {#each sortedTerms() as [id, term] (id)}
-      <div {id} class="frame scroll-mt-8 bg-card p-4 shadow-hard">
+      <div {id} class="frame scroll-mt-8 bg-card p-4 shadow-soft">
         <dt class="font-display text-2xl font-extrabold">{term.label}</dt>
         <dd class="mt-2">{term.definition}</dd>
         {#if term.explained}

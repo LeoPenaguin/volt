@@ -30,9 +30,9 @@ test('goes back to the notion grid from the last scene of the introduction', asy
 
 test('names the next notion at the end, then scrolls into it', async ({ page }) => {
   await page.goto('/notion/introduction#start-anywhere')
-  // Where a swipe lands: the last scene is snapped by its bottom.
+  // The last scene holds the line naming the next notion within its screen.
   await page.locator('section#start-anywhere').evaluate((section) => {
-    section.scrollIntoView({ block: 'end' })
+    section.scrollIntoView({ block: 'start' })
   })
   await expect(page.getByRole('link', { name: 'Cours suivant : Les étages de l’électronique' })).toBeInViewport()
   await page.locator('[data-notion="etages"] > section').first().scrollIntoViewIfNeeded()
@@ -68,10 +68,10 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
     }, index)
   await scrollToStep(1)
   await expect(drawing).toHaveAttribute('data-step', '1')
-  await expect(progress).toHaveAttribute('aria-valuenow', '22')
+  await expect(progress).toHaveAttribute('aria-valuenow', '20')
   await scrollToStep(2)
   await expect(drawing).toHaveAttribute('data-step', '2')
-  await expect(progress).toHaveAttribute('aria-valuenow', '33')
+  await expect(progress).toHaveAttribute('aria-valuenow', '30')
 })
 
 test('opens the term card when a linked word is tapped, then goes back to its explanation', async ({ page }) => {

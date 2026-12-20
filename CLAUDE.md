@@ -11,7 +11,7 @@ Ce fichier dit comment travailler sur le code. Le produit est décrit dans [docs
 - Svelte 5 + SvelteKit, génération statique (`adapter-static`), TypeScript, pnpm.
 - **Svelte 5 uniquement, syntaxe runes** (`$state`, `$derived`, `$effect`, `$props`, snippets). Jamais d'ancienne syntaxe Svelte 4 (`export let`, `$:`, `<slot />`, stores pour l'état local).
 - Tailwind CSS v4.
-- Composants d'interface : shadcn-svelte (sur Bits UI), ajoutés par sa CLI dans `src/lib/components/ui/`, puis possédés et restylés en néo-brutaliste sans casser l'accessibilité de Bits UI.
+- Composants d'interface : shadcn-svelte (sur Bits UI), ajoutés par sa CLI dans `src/lib/components/ui/`, puis possédés et restylés avec les jetons de l'appli sans casser l'accessibilité de Bits UI.
 - Capacitor pour les builds iOS et Android. Le même build statique sert le site web. Vibrations par `@capacitor/haptics`, toujours à travers `#lib/haptics.ts`.
 - GSAP + ScrollTrigger pour les animations au scroll. SVG pour les schémas ; canvas seulement quand beaucoup d'éléments bougent en même temps : 2D natif d'abord (la trame de fond), PixiJS ou Konva si ça ne suffit plus.
 
@@ -22,16 +22,16 @@ src/
   routes/                     pages SvelteKit : accueil, notion/[slug], reference/…
   lib/
     engine/                   moteur de présentations : scroll, scènes, progression (indépendant des blocs visuels)
-    blocks/                   blocs de scène réutilisables (Title, Diagram, Slider, Question, Calculator, SideNote, MiniWorkshop…)
+    blocks/                   blocs de scène réutilisables (Title, Piece, Diagram, Quiz, Calculator, SideNote…)
     components/               composants d'interface (PascalCase.svelte), sans logique métier
     components/ui/            composants shadcn-svelte (copiés par la CLI, puis restylés)
-    content/                  données en JSON : notions et leurs scènes, glossaire ; leur schéma Zod (schema.ts)
+    content/                  données en JSON : le cours (course.json : nom, sujets, unités), les notions et leurs scènes, le glossaire ; leur schéma Zod (schema.ts)
     *.ts                      logique pure sans DOM quand c'est possible (testable seule)
   test/                       doublures de test partagées
 e2e/                          tests Playwright
 ```
 
-Garder la séparation : logique pure dans `lib/`, moteur indépendant des blocs, composants « bêtes » (props en entrée, callbacks en sortie), contenu en données JSON dans `content/`, jamais codé page par page (marche à suivre dans [docs/02-moteur-presentations.md](docs/02-moteur-presentations.md)).
+Garder la séparation : logique pure dans `lib/`, moteur indépendant des blocs, composants « bêtes » (props en entrée, callbacks en sortie), contenu en données JSON dans `content/`, jamais codé page par page ; le moteur et les blocs ne savent rien du sujet enseigné, tout ce qui lui est propre est dans `course.json` (marche à suivre dans [docs/02-moteur-presentations.md](docs/02-moteur-presentations.md)).
 
 ## Commandes (créées au démarrage)
 
@@ -92,8 +92,8 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 
 - Mobile d'abord. Les présentations occupent toute la hauteur (`100dvh`, jamais `100vh`) et respectent `safe-area-inset-*`. Pendant une présentation : pas de barre d'onglets ni de menu, seulement une fine barre de progression et un bouton de sortie.
 - Schémas composés à la verticale (lecture de haut en bas).
-- Deux couches visuelles qui restent séparées dans le code : les composants d'interface (design system néo-brutaliste, surtout noir et blanc, couleur réservée à la mise en évidence et aux statuts info, warning, error) et le décor des présentations (pop art, aplats criards, collage). Voir [docs/03-direction-artistique.md](docs/03-direction-artistique.md).
-- Interface : jetons plutôt que valeurs en dur (`frame`, `shadow-hard`, `bg-highlight`, `text-error`, `fill-foreground`…), jamais `white` ou `black`. Jetons listés dans la direction artistique.
+- Sombre partout, sans mode clair. Deux couches visuelles qui restent séparées dans le code : les composants d'interface (sobres et modernes : cartes à peine plus claires que le fond, filets fins, coins arrondis ; le jaune réservé à la mise en évidence, et les couleurs aux statuts info, warning, error) et le décor des présentations (la trame de points, en variations sombres des couleurs de sujet). Voir [docs/03-direction-artistique.md](docs/03-direction-artistique.md).
+- Interface : jetons plutôt que valeurs en dur (`frame`, `shadow-soft`, `bg-card`, `bg-highlight`, `text-error`, `fill-foreground`…), jamais `white` ou `black`. Jetons listés dans la direction artistique.
 - Les statuts ne reposent jamais sur la seule couleur : icône, motif ou bordure en plus.
 - Termes techniques écrits `[[terme]]` dans les textes, reliés au glossaire central.
 - Aucune formule obligatoire : multiplier et diviser suffisent, les formules vont dans des notes repliables.

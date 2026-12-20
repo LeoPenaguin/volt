@@ -23,6 +23,12 @@ test('highlights marked words', async () => {
   expect(screen.container.querySelector('mark')?.textContent).toBe('multiplier')
 })
 
+test('sets words in bold and in italic', async () => {
+  const screen = await renderText('**Jamais** les mains *mouillées*.')
+  expect(screen.container.querySelector('strong')?.textContent).toBe('Jamais')
+  expect(screen.container.querySelector('em')?.textContent).toBe('mouillées')
+})
+
 test('reads a value with its unit in full', async () => {
   await renderText('Une pile : {1,5 V}.')
   await expect.element(page.getByText('1,5 V')).toBeVisible()

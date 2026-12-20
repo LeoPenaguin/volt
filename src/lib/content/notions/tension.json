@@ -48,6 +48,30 @@
       ]
     },
     {
+      "id": "higher-check",
+      "type": "quiz",
+      "backdrop": {
+        "subjects": ["voltage"],
+        "effects": {
+          "slope": 0.5
+        }
+      },
+      "question": "Le même réservoir, perché plus haut. Qu’est-ce qui change ?",
+      "choices": [
+        {
+          "text": "L’eau sort avec plus de force.",
+          "correct": true
+        },
+        {
+          "text": "Le réservoir contient plus d’eau."
+        },
+        {
+          "text": "Rien : c’est le même réservoir."
+        }
+      ],
+      "explanation": "La quantité d’eau ne bouge pas, seule la hauteur change. Plus de hauteur, plus de poussée : c’est ce que la [[tension]] mesure pour l’électricité."
+    },
+    {
       "id": "everyday-voltages",
       "type": "title",
       "text": "Une pile pousse avec {1,5 V}. Une prise de courant, avec {230 V}."

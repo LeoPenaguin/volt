@@ -55,12 +55,43 @@
     },
     {
       "id": "rules",
-      "type": "title",
-      "text": "Trois règles :\n==Débrancher== avant d’ouvrir un appareil.\n==Ne jamais toucher== un fil dénudé.\n==Garder l’eau loin== des prises.",
-      "note": {
-        "label": "Et les piles ?",
-        "text": "Une pile de {1,5 V} ne pousse pas assez fort pour traverser la peau : elle se manipule sans risque. Mais une batterie en court-circuit chauffe très fort, et peut prendre feu."
-      },
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Trois règles",
+          "size": "xl"
+        },
+        {
+          "kind": "text",
+          "text": "À garder en tête *avant* de toucher quoi que ce soit."
+        },
+        {
+          "kind": "card",
+          "pieces": [
+            {
+              "kind": "text",
+              "text": "==Débrancher== avant d’ouvrir un appareil.",
+              "size": "l"
+            },
+            {
+              "kind": "text",
+              "text": "==Ne jamais toucher== un fil dénudé.",
+              "size": "l"
+            },
+            {
+              "kind": "text",
+              "text": "==Garder l’eau loin== des prises.",
+              "size": "l"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "label": "Et les piles ?",
+          "text": "Une pile de {1,5 V} ne pousse pas assez fort pour traverser la peau : elle se manipule sans risque. Mais une batterie en court-circuit chauffe très fort, et peut prendre feu."
+        }
+      ],
       "home": "Voir les notions"
     }
   ]

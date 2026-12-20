@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Le nom de l’appli, dans les titres des pages."
+    },
+    "subjects": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "description": "Identifiant du sujet, cité par la trame des scènes. Minuscules sans accents et tirets."
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9a-f]{6}$",
+        "description": "Sa couleur, en hexadécimal : #ff5a1f."
+      },
+      "description": "Les sujets du cours, chacun avec sa couleur. Voir docs/03-direction-artistique.md."
+    },
+    "units": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "description": "Les unités des valeurs {1,5 V}, chacune avec son nom lu, au singulier puis au pluriel."
+    }
+  },
+  "required": ["name", "subjects", "units"],
+  "additionalProperties": false,
+  "description": "Le cours : ce qui le rend propre à son sujet. Le moteur et les blocs n’en savent rien."
+}
