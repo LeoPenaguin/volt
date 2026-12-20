@@ -112,6 +112,14 @@ Photos des affiches (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Com
 
 Une photo par cours suffit, sur sa première affiche, et seulement pour montrer un objet précis. Chacune est détourée, passée (couleurs adoucies, grain) et bordée de papier crème déchiré, dans un fichier WebP de 800 px au plus.
 
+## L'icône
+
+L'éclair dans la fleur des pages de titre, aux couleurs de la tension : la fleur `#ff5a1f`, l'éclair et le fond `#2d0c00`. Une seule forme, lisible jusqu'à 16 px.
+
+- Les sources sont dans `assets/`, en SVG : `icon-only.svg` (iOS et icône Android classique), `icon-foreground.svg` et `icon-background.svg` (les deux couches de l'icône adaptative d'Android, que le téléphone découpe en cercle ou en carré arrondi : le dessin reste au milieu).
+- `pnpm mobile:icons` en tire toutes les tailles avec `@capacitor/assets`, plus `static/apple-touch-icon.png` (un site ajouté à l'écran d'accueil d'un iPhone). Commande pour macOS (`sips`).
+- Le favicon du site, `src/lib/assets/favicon.svg`, est le même dessin aux coins arrondis, à reprendre à la main s'il change.
+
 ## Le style visuel
 
 Cette partie décrit une notion sans `color` ; aucune n'en est là aujourd'hui. Les cours suivent [leur propre design](#le-design-des-cours).
