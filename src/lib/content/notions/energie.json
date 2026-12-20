@@ -3,6 +3,7 @@
   "slug": "energie",
   "title": "L’énergie (wattheure)",
   "summary": "La puissance multipliée par le temps : ce que compte la facture.",
+  "cover": { "diagram": "bucket", "step": 2 },
   "scenes": [
     {
       "id": "total",

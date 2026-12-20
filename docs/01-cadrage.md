@@ -25,7 +25,7 @@ Multiplier et diviser suffisent. C'est dit dès la présentation d'introduction.
 
 Une page riche :
 
-1. En haut, une grille de cartes soignées, une par notion, visibles dès l'arrivée. Pas de carte des concepts en constellation.
+1. En haut, une grille de cartes soignées, une par notion, visibles dès l'arrivée : une petite image, le titre, une phrase, le nombre d'écrans et le temps moyen de lecture. Pas de carte des concepts en constellation.
 2. Plus bas, d'autres sections ou grilles : informations pratiques sur l'application, liens utiles, appel aux dons, et plus tard les parties pratiques (réparer, fabriquer, outils).
 
 L'accueil est plus calme visuellement que les présentations, mais en porte déjà les signes (couleurs, formes).

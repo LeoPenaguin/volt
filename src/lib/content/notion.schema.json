@@ -19,6 +19,34 @@
       "minLength": 1,
       "description": "Une phrase, sous le titre sur la carte de l’accueil."
     },
+    "cover": {
+      "description": "Le schéma en image sur la carte de l’accueil. Sans lui, des points aux couleurs des sujets.",
+      "type": "object",
+      "properties": {
+        "diagram": {
+          "type": "string",
+          "enum": [
+            "bucket",
+            "circuit",
+            "direction",
+            "flow-rate",
+            "layers",
+            "narrowing",
+            "short-circuit",
+            "water-pipe",
+            "water-tower"
+          ]
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "L’étape montrée, à partir de 0 : la plus parlante."
+        }
+      },
+      "required": ["diagram", "step"],
+      "additionalProperties": false
+    },
     "scenes": {
       "minItems": 1,
       "type": "array",

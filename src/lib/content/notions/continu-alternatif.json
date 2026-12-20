@@ -3,6 +3,7 @@
   "slug": "continu-alternatif",
   "title": "Continu et alternatif (hertz)",
   "summary": "Un courant qui va toujours dans le même sens, ou qui va et vient cinquante fois par seconde.",
+  "cover": { "diagram": "direction", "step": 1 },
   "scenes": [
     {
       "id": "two-ways",

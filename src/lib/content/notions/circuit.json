@@ -3,6 +3,7 @@
   "slug": "circuit",
   "title": "Le circuit",
   "summary": "Une boucle fermée : sans elle, rien ne circule.",
+  "cover": { "diagram": "circuit", "step": 1 },
   "scenes": [
     {
       "id": "a-loop",

@@ -7,7 +7,7 @@ Une présentation n'est pas codée à la main : elle est décrite en données, c
 Le contenu est écrit en JSON, sans toucher au code, dans `src/lib/content/`. Le moteur et les blocs ne savent rien du sujet enseigné : un autre cours (la musique, par exemple) est un autre jeu de ces fichiers.
 
 - `course.json` : ce qui rend le cours propre à son sujet. Son nom (dans les titres des pages), ses sujets avec leur couleur (`"voltage": "#ff5a1f"`, cités par la trame des scènes) et ses unités avec leur nom lu (`"V": ["volt", "volts"]`, pour les valeurs `{1,5 V}`) ;
-- `notions/<slug>.json` : une notion par fichier, nommé d'après son slug (titre, résumé, scènes) ;
+- `notions/<slug>.json` : une notion par fichier, nommé d'après son slug (titre, résumé, image de la carte, scènes) ;
 - `notions.json` : l'ordre des cartes de l'accueil, une liste de slugs ;
 - `glossary.json` : les termes du glossaire.
 
@@ -25,6 +25,11 @@ Cinq types de scène existent : `title` (texte, note en marge facultative, fond 
   ]
 }
 ```
+
+### La carte de l'accueil
+
+- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre des points aux couleurs des sujets de la notion (`src/lib/blocks/Cover.svelte`).
+- Nombre d'écrans et temps moyen : calculés depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrits à la main. Le temps compte 200 mots par minute, notes comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
 
 ### Le schéma
 

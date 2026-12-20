@@ -3,6 +3,7 @@
   "slug": "courant",
   "title": "Le courant (ampère)",
   "summary": "Ce qui circule dans le circuit, compté comme le débit d’un tuyau.",
+  "cover": { "diagram": "flow-rate", "step": 2 },
   "scenes": [
     {
       "id": "what-flows",

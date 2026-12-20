@@ -1,7 +1,9 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
+  import Cover from '#lib/blocks/Cover.svelte'
   import { COURSE_NAME } from '#lib/content/course.ts'
   import { NOTIONS } from '#lib/content/notions.ts'
+  import { readingMinutes, screenCount } from '#lib/content/readingTime.ts'
 </script>
 
 <svelte:head>
@@ -17,10 +19,16 @@
       <li>
         <a
           href={resolve('/notion/[slug]', { slug: notion.slug })}
-          class="frame block h-full bg-card p-4 shadow-soft transition-transform hover:border-highlight active:scale-[0.98] motion-reduce:transition-none"
+          class="frame flex h-full flex-col overflow-hidden bg-card shadow-soft transition-transform hover:border-highlight active:scale-[0.98] motion-reduce:transition-none"
         >
-          <h2 class="text-xl font-bold">{notion.title}</h2>
-          <p class="mt-2">{notion.summary}</p>
+          <Cover {notion} />
+          <div class="flex flex-1 flex-col gap-2 border-t p-4">
+            <h2 class="text-xl font-bold">{notion.title}</h2>
+            <p>{notion.summary}</p>
+            <p class="mt-auto pt-2 text-sm text-muted-foreground">
+              {`${String(screenCount(notion))} écrans · environ ${String(readingMinutes(notion))} min`}
+            </p>
+          </div>
         </a>
       </li>
     {/each}

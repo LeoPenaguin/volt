@@ -3,6 +3,7 @@
   "slug": "tension",
   "title": "La tension (volt)",
   "summary": "Ce qui pousse le courant, vu à travers un circuit d'eau.",
+  "cover": { "diagram": "water-tower", "step": 1 },
   "scenes": [
     {
       "id": "what-pushes",

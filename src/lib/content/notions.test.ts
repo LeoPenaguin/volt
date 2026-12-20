@@ -1,6 +1,7 @@
 // Content integrity: a typo in a scene text fails here instead of showing a broken word or link.
 import { expect, test } from 'vitest'
 import { z } from 'zod'
+import { STEP_FEELS } from '#lib/blocks/diagrams/index.ts'
 import { isKnownUnit, parseRichText, type Segment } from '#lib/richText.ts'
 import { sortedTerms, TERMS } from './glossary.ts'
 import GLOSSARY from './glossary.json'
@@ -8,32 +9,12 @@ import GLOSSARY_JSON_SCHEMA from './glossary.schema.json'
 import NOTION_JSON_SCHEMA from './notion.schema.json'
 import { findNotion, NOTIONS } from './notions.ts'
 import ORDER from './notions.json'
+import { piecesOf, textsOf } from './readingTime.ts'
 import COURSE from './course.json'
 import COURSE_JSON_SCHEMA from './course.schema.json'
-import { courseSchema, glossarySchema, notionSchema, type Piece, type Scene } from './schema.ts'
+import { courseSchema, glossarySchema, notionSchema } from './schema.ts'
 
 const FILES = import.meta.glob('./notions/*.json', { eager: true, import: 'default' })
-
-// Every piece of a slide, those of its cards included.
-function piecesOf(scene: Scene): Piece[] {
-  if (scene.type !== 'slide') return []
-  return scene.pieces.flatMap((piece): Piece[] => (piece.kind === 'card' ? [piece, ...piece.pieces] : [piece]))
-}
-
-function textsOfPiece(piece: Piece): string[] {
-  if (piece.kind === 'heading' || piece.kind === 'text' || piece.kind === 'note') return [piece.text]
-  if (piece.kind === 'quiz') return [piece.explanation, ...piece.choices.map(({ text }) => text)]
-  return []
-}
-
-function textsOf(scene: Scene): string[] {
-  if (scene.type === 'slide') return piecesOf(scene).flatMap(textsOfPiece)
-  if (scene.type === 'diagram') return scene.steps
-  if (scene.type === 'quiz') {
-    return [scene.question, scene.explanation, ...scene.choices.map(({ text }) => text), scene.note?.text ?? '']
-  }
-  return [scene.text, scene.note?.text ?? '']
-}
 
 const SEGMENTS: Segment[] = NOTIONS.flatMap((notion) => notion.scenes.flatMap(textsOf).flatMap(parseRichText))
 
@@ -134,6 +115,15 @@ test('opens every notion with a sentence and ends it with a sentence that leads 
   }).map(({ slug }) => slug)
   expect(openings).toEqual([])
   expect(endings).toEqual([])
+})
+
+test('gives every card a picture: an existing step of a diagram, or the colours of a backdrop', () => {
+  const bare = NOTIONS.filter(({ cover, scenes }) =>
+    cover
+      ? cover.step > STEP_FEELS[cover.diagram].length
+      : !scenes.some((scene) => 'backdrop' in scene && scene.backdrop),
+  )
+  expect(bare.map(({ slug }) => slug)).toEqual([])
 })
 
 test('gives every scene its own id, across notions: they all share one page', () => {
