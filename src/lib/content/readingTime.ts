@@ -21,6 +21,7 @@ function textsOfPiece(piece: Piece): string[] {
 
 // Every rich text of a scene, its folded note included.
 export function textsOf(scene: Scene): string[] {
+  if (scene.type === 'opening') return [scene.title, scene.summary]
   if (scene.type === 'slide') return piecesOf(scene).flatMap(textsOfPiece)
   if (scene.type === 'diagram') return scene.steps
   if (scene.type === 'poster') {

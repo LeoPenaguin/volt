@@ -23,13 +23,13 @@
   }
 </script>
 
-<div class="frame flex flex-col gap-4 bg-card p-4 shadow-soft">
+<div class="frame flex flex-col gap-4 bg-card p-5 shadow-soft">
   <fieldset>
     <legend class="mb-2 font-display text-lg font-bold">Calculer</legend>
     <div class="flex flex-wrap gap-2">
       {#each quantities as quantity, i (quantity.unit)}
         <label
-          class="cursor-pointer rounded-full border px-4 py-1 hover:border-foreground has-checked:border-highlight has-checked:bg-highlight has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
+          class="flex min-h-11 cursor-pointer items-center rounded-full border-3 border-foreground px-4 has-checked:border-highlight has-checked:bg-highlight has-checked:text-accent-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
         >
           <input
             type="radio"
@@ -55,7 +55,7 @@
             inputmode="decimal"
             autocomplete="off"
             bind:value={texts[i]}
-            class="w-full min-w-0 rounded-xl border bg-background px-3 py-2 font-display text-2xl focus-visible:border-foreground"
+            class="w-full min-w-0 rounded-full border-3 border-foreground bg-transparent px-4 py-1.5 font-display text-2xl"
           />
         </label>
       {/if}

@@ -6,6 +6,7 @@
   "color": "#4d9dff",
   "tone": "deep",
   "accent": "#00184a",
+  "light": "#dbe9ff",
   "cover": {
     "diagram": "bucket",
     "step": 2

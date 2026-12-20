@@ -18,6 +18,7 @@ Rien.
 
 ## Vérifications
 
-- [ ] Hook pre-push vert (tests unitaires à 100 % de couverture, e2e)
+- [ ] Hook pre-push vert (tests unitaires à 100 % de couverture)
+- [ ] CI verte, e2e compris
 - [ ] Docs de `docs/` à jour si le comportement ou la configuration a changé
 - [ ] Essayé dans le navigateur (ordinateur et téléphone) si l'interface a changé

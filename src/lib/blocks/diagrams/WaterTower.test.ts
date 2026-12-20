@@ -17,12 +17,13 @@ test('describes the drawing to screen readers', async () => {
 test('sets the tank low with a short jet at the first step', async () => {
   await renderAt(0)
   await expect.element(page.getByTestId('tank')).not.toHaveStyle({ transform: 'none' })
-  await expect.element(page.getByTestId('jet')).not.toHaveStyle({ transform: 'none' })
+  await expect.element(page.getByTestId('jet').first()).toHaveStyle({ opacity: '1' })
+  await expect.element(page.getByTestId('jet').last()).toHaveStyle({ opacity: '0' })
 })
 
 test('raises the tank and lengthens the jet at the second step', async () => {
   await renderAt(1)
   await expect.element(page.getByTestId('tank')).toHaveStyle({ transform: 'none' })
-  await expect.element(page.getByTestId('pipe')).toHaveStyle({ transform: 'none' })
-  await expect.element(page.getByTestId('jet')).toHaveStyle({ transform: 'none' })
+  await expect.element(page.getByTestId('jet').first()).toHaveStyle({ opacity: '0' })
+  await expect.element(page.getByTestId('jet').last()).toHaveStyle({ opacity: '1' })
 })

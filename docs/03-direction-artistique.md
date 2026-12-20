@@ -44,48 +44,77 @@ L'électronique passe pour un milieu masculin, sans aucune raison. Volt ne doit 
 - Éviter les codes visuels « tech virile » : noir et bleu néon façon gaming, fibre de carbone, métal brossé, pochoirs militaires, signalétique de chantier comme décor.
 - Ne pas compenser par l'inverse : pas de rose « pour attirer les filles ». Les couleurs des sujets suffisent, sans code genré.
 
-## Direction à l'essai : un aplat par cours
+## Le design des cours
 
-Depuis le 20 décembre 2026, d'abord sur la tension, puis sur tous les cours : chacun a sa couleur et aucun n'utilise plus la trame de points. Si l'essai est validé, le reste de ce document sera réécrit. Une notion sans `color` suit encore les règles ci-dessous.
+Choisi le 20 décembre 2026, il remplace le premier essai en aplats (Anton, papiers découpés) et les schémas en collage. Maquette animée : <https://claude.ai/artifact/Gx9pCyy6THhEdZEfxHFJuE>. Il vaut pour toutes les notions qui ont une `color`, donc tous les cours ; l'accueil en reprend les cartes et les polices, le lexique les polices seulement, tous deux sur le fond sombre de l'appli.
 
-- **Une couleur vive par cours, une seule**, en aplat du premier au dernier écran (`color` dans le JSON de la notion). Pas de changement de couleur d'une scène à l'autre, pas de trame de points.
-- **Tout ce qui est posé dessus s'y adapte** : texte, barre de progression, boutons, cartes, schémas, fiches du glossaire. L'encre n'est ni noire ni blanche : c'est une nuance de la couleur du cours, foncée sur une couleur vive, claire sur une couleur profonde, la plus proche du fond qui reste lisible (calculée dans `src/lib/theme.ts`, au plus près du contraste AA de 4,5:1, jamais en dessous, vérifié par un test) ; le reste en découle (`[data-flat]` dans `layout.css`). La mise en évidence se fait en négatif : texte couleur du cours sur encre.
-- **Deux tons à comparer** (`tone`) : `bright`, la couleur en fond et un texte foncé de la même teinte ; `deep`, l'inverse, un fond très sombre de cette teinte, un texte clair, et la couleur vive pour les grands titres, les boutons et les formes.
-- **Des titres en montage** (scène `poster`) : chaque ligne, en capitales, remplit la largeur de l'écran, donc une ligne courte s'écrit en très grand ; entre elles, de petites bandes tapées à la machine.
-- **Une police de titre compacte et brute**, Anton, très condensée et très grasse, façon affiche. Elle remplace Bricolage Grotesque dans les notions en couleur (`--display` dans `layout.css`) ; le texte courant ne change pas.
-- **Aucun contour, aucune ombre** sur l'interface : des aplats pleins. Les cartes, les légendes et les réponses d'un questionnaire sont des bouts de papier coupés de travers (`scrap` dans `layout.css`), posés un peu penchés ; la réponse choisie se redresse et prend la couleur vive. Seules les actions et les valeurs (« 50 V ») sont en pastille arrondie, pleine, avec de l'air autour du texte.
-- **Des photos découpées** aux ciseaux, posées sur une seule forme simple (cercle, étoile ou bande), sans petit élément décoratif autour, et qui surgissent à l'arrivée de la scène. Elles montrent un objet utile au propos.
-- **Un rendu de vieux tirage pour toutes les photos**, même d'un objet récent : couleurs délavées, noirs adoucis, voile chaud, grain, marge crème. Le traitement est fait d'avance dans le fichier, jamais par un filtre à l'affichage.
-- En mouvement réduit, tout est en place dès le départ.
+### Trois couleurs par cours
 
-### Un cours, une couleur
+Chaque cours a trois couleurs, et seulement celles-là, sur tous ses écrans :
 
-Chaque cours a sa couleur, et une seule : elle devient son repère, de l'accueil à la dernière scène. La seconde couleur est `accent` : le fond en `deep`, l'encre en `bright`. Sans `accent`, `src/lib/theme.ts` la calcule.
+- **Fond** : un aplat sur tout l'écran, sans dégradé, texture ni trame de points.
+- **Interface** : tout ce qui est posé dessus (en-tête, titres, traits des schémas, cartes).
+- **Clair** : une teinte très pâle de la couleur vive, pour les perles du courant, l'eau, la lumière et les valeurs en pastille. Jamais un grand aplat.
 
-| Cours                         | `color`   | `tone`   | `accent`  |
-| ----------------------------- | --------- | -------- | --------- |
-| Introduction                  | `#4cc3ff` | `bright` | `#002a40` |
-| Qu'est-ce que l'électricité ? | `#b48cff` | `deep`   | `#1d0b36` |
-| Le circuit                    | `#b8f03c` | `bright` | `#1f3000` |
-| La tension (volt)             | `#ff5a1f` | `deep`   | `#2d0c00` |
-| Le courant (ampère)           | `#2bd9c8` | `deep`   | `#002a2e` |
-| La résistance (ohm)           | `#ff3b5c` | `deep`   | `#2e0009` |
-| La puissance (watt)           | `#ffa62b` | `bright` | `#3a1d00` |
-| L'énergie (wattheure)         | `#4d9dff` | `deep`   | `#00184a` |
-| Continu et alternatif (hertz) | `#f55cff` | `deep`   | `#2b0530` |
-| Court-circuit et sécurité     | `#ffd21a` | `deep`   | `#231c00` |
-| Lire une étiquette            | `#ff5c5c` | `bright` | `#3d0000` |
-| Ouvrir un appareil            | `#45e35f` | `deep`   | `#032608` |
-| Les étages de l'électronique  | `#a07bff` | `bright` | `#170540` |
+| Cours                         | Fond      | Interface | Clair     |
+| ----------------------------- | --------- | --------- | --------- |
+| Pourquoi Volt ?               | `#f4ead5` | `#2a1c0a` | `#fffaf0` |
+| Introduction                  | `#4cc3ff` | `#002a40` | `#dbf3ff` |
+| Qu'est-ce que l'électricité ? | `#1d0b36` | `#b48cff` | `#f0e8ff` |
+| Le circuit                    | `#b8f03c` | `#1f3000` | `#fffbd1` |
+| La tension (volt)             | `#2d0c00` | `#ff5a1f` | `#ffd9c4` |
+| Le courant (ampère)           | `#002a2e` | `#2bd9c8` | `#d4fff9` |
+| La résistance (ohm)           | `#2e0009` | `#ff3b5c` | `#ffd6dd` |
+| La puissance (watt)           | `#ffa62b` | `#3a1d00` | `#fff3dc` |
+| L'énergie (wattheure)         | `#00184a` | `#4d9dff` | `#dbe9ff` |
+| Continu et alternatif (hertz) | `#2b0530` | `#f55cff` | `#fddeff` |
+| Court-circuit et sécurité     | `#231c00` | `#ffd21a` | `#fff6d1` |
+| Lire une étiquette            | `#ff5c5c` | `#3d0000` | `#ffdede` |
+| Ouvrir un appareil            | `#032608` | `#45e35f` | `#daf9df` |
+| Les étages de l'électronique  | `#a07bff` | `#170540` | `#ece5ff` |
 
-Photos de l'essai (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Commons :
+- Dans le JSON : `color` est la couleur vive. Avec `tone: "bright"` elle sert de fond, avec `tone: "deep"` d'interface ; `accent` est l'autre couleur de la paire. `light`, facultatif, fixe la teinte claire ; sans lui, c'est la couleur vive mêlée de 80 % de blanc (`src/lib/theme.ts`).
+- Un test vérifie que le texte passe le contraste AA (4,5:1) sur son fond dans chaque cours.
+- La mise en évidence se fait en négatif : texte couleur du fond sur couleur d'interface.
+
+### L'écran
+
+Référence : 390 × 844. Marges de 28 px en haut, 24 px sur les côtés, 32 px en bas, 20 px entre les blocs ; resserrées sur un écran de moins de 700 px de haut (`--screen-top` et `--screen-bottom` dans `layout.css`).
+
+1. **La barre ondulée** (`src/lib/engine/WaveProgress.svelte`) : un fil qui ondule, plein jusqu'à la scène en cours, où une perle est posée. La perle glisse le long du fil en 0,4 s.
+2. **Le nom du cours et la position** : « La tension · 3 sur 9 », sans l'unité entre parenthèses. La croix de sortie est sur la même ligne. Ni bouton Retour ni bouton Suivant : on avance en faisant défiler.
+3. **La scène**, centrée dans la place qui reste.
+4. **La carte de texte** : un galet en couleur d'interface, aux rayons inégaux (classe `frame`, voir `[data-flat] .frame`), texte couleur du fond. À l'intérieur, fond et interface échangent leurs rôles, donc tout ce qu'on y pose s'adapte seul. Sous un schéma, les légendes sont une pile de cartes : celles qui restent dépassent dessous, deux au plus, de 8 px chacune, plus pâles et sans texte, et plus aucune sur la dernière étape ; un petit compte en haut à droite (« 2/3 ») dit où l'on en est ; la carte lue part sur la gauche en 0,5 s. Avec `prefers-reduced-motion`, le changement est immédiat.
+
+**La page de titre** (`src/lib/blocks/Opening.svelte`) ouvre chaque cours : son numéro dans une fleur en couleur d'interface, son titre en 44 px, son résumé à même le fond. La même pour tous, sans schéma : rien n'est encore expliqué.
+
+**L'accueil** : une grille de deux colonnes à toutes les tailles d'écran, sauf la carte du cours à part, tout en haut, qui prend les deux : la fleur à gauche, le texte à droite. Chaque carte est un galet (classe `pebble`) aux couleurs de son cours, fond et interface dans le même sens que ses écrans ; autour, le fond sombre de l'appli et son encre claire. Les titres de page font 44 px, comme celui d'un cours, alignés sur le texte des cartes.
+
+**Le lexique** : une liste dense et sobre, sans carte ni couleur de cours. Un mot, sa définition en petit, une flèche vers la scène qui l'explique, et un filet fin entre les mots.
+
+Choix de questionnaire, boutons et champs : des pilules d'au moins 44 px de haut, pleines quand elles sont choisies, en simple contour de 3 px sinon. L'affiche (`poster`) écrit son titre en 40 px, ses bandes en pilules et son texte sur un galet. Ses photos, traitées d'avance dans le fichier, sont posées sur une seule forme ronde.
+
+### Polices des cours
+
+- **Space Grotesk** (`font-display`) : en-tête, titres (28 à 40 px, moins si la scène est pleine), légendes dans les schémas, chiffres.
+- **Inter** : texte courant et cartes (19 px, graisse 600 sur une carte).
+
+Photos des affiches (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Commons :
 
 - `pump` : <https://commons.wikimedia.org/wiki/File:Old_hand-cranked_water_pump_in_Govik.jpg>
 - `voltmeter` : <https://commons.wikimedia.org/wiki/File:Vintage_voltmeter_(Unsplash).jpg>
 - `batteries` : <https://commons.wikimedia.org/wiki/File:IKEA_LADDA_rechargeable_AA-batteries.jpg>
 - `gamepad` : <https://commons.wikimedia.org/wiki/File:DualSense_Wireless_Controller_Cobalt_Blue.jpg>
+- `switch` : <https://commons.wikimedia.org/wiki/File:Plastic_Light_switch.jpg> (symbole de cloche effacé)
+- `hairdryer` : <https://commons.wikimedia.org/wiki/File:Elektrische_haardroger_van_het_merk_Elektro_Praga_-_INDUS_V09509.JPG>
+- `charger` : <https://commons.wikimedia.org/wiki/File:Orico_YC-PE0508000H_multiport_USB_charger-1.jpg> (marque et référence effacées)
+- `drill` : <https://commons.wikimedia.org/wiki/File:Cordless_drill_Metabo_BS_14,4_Li.JPG>
+
+Une photo par cours suffit, sur sa première affiche, et seulement pour montrer un objet précis. Chacune est détourée, passée (couleurs adoucies, grain) et bordée de papier crème déchiré, dans un fichier WebP de 800 px au plus.
 
 ## Le style visuel
+
+Cette partie décrit une notion sans `color` ; aucune n'en est là aujourd'hui. Les cours suivent [leur propre design](#le-design-des-cours).
 
 Élégant, sobre et minimaliste, avec de temps en temps une touche d'originalité, voire d'extravagance. Sombre partout. L'appli s'efface derrière ce qu'elle explique ; ce qui la rend singulière, ce sont quelques éclats placés avec soin : la trame de points qui bouge, le jaune surligneur, une typographie expressive, un titre très grand.
 
@@ -96,12 +125,11 @@ Photos de l'essai (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Commo
    - Sombre et presque monochrome : encre claire sur papier sombre, cartes à peine plus claires que le fond, filets fins, coins arrondis, ombres diffuses à peine visibles.
    - Une seule couleur vive, le jaune `--highlight`, réservée à ce qui compte : l'action principale, un choix fait, un mot surligné. Les statuts (info, warning, error) ont leurs couleurs, toujours avec une icône ou un motif en plus.
    - Base technique : shadcn-svelte, restylé avec les jetons ci-dessous.
-2. **Le décor des présentations : la trame de points et les schémas en collage**
+2. **Le décor des présentations : la trame de points**
    - Une grille de points qui respire, coule ou bascule selon ce que la scène explique (voir plus bas). C'est elle qui porte la couleur et le mouvement.
    - Feutrée : des variations sombres des couleurs de sujet, jamais un aplat criard.
-   - Les schémas, eux, ont l'air faits à la main : papiers découpés, matières réelles, mouvement image par image (voir « Les schémas »).
 
-En pratique : du texte et des composants calmes, posés sur un fond vivant mais discret, autour de schémas qui ont la main de quelqu'un.
+En pratique : du texte et des composants calmes, posés sur un fond vivant mais discret.
 
 ### Composer une scène
 
@@ -135,6 +163,8 @@ Le jaune ne sert qu'au surlignage et à l'action principale : s'il est partout, 
 - **Schémas** : composés à la verticale pour le mobile, lecture de haut en bas. Exception possible pour les ondes (hertz) : temps qui défile vers le bas, ou passage en paysage.
 
 ## La trame de fond des présentations
+
+Aucun cours ne l'utilise aujourd'hui : elle ne se voit que derrière une notion sans `color`.
 
 Derrière certaines scènes, une grille de points couvre tout l'écran, comme une trame Ben-Day qui bouge. Elle accompagne ce que la scène explique sans le remplacer. Elle appartient à la couche décor : un fond sombre et moderne, des points à peine plus clairs, sous une interface sobre.
 
@@ -182,47 +212,20 @@ Un effet, un sens, toujours le même. Un effet n'apparaît que si la scène parl
 
 ## Les schémas
 
-Direction choisie le 17 décembre 2026 : « fait main, collage ». Maquettes et règles complètes sur le canevas « Charte des schémas » (direction B) : <https://claude.ai/artifact/4sPKutCoZfTEVF4N9GANDH>.
+Des formes rondes et épaisses, en trois couleurs, dans une zone de 400 × 440. Le collage (papier découpé, scotch, étiquettes tapées) est abandonné depuis le 20 décembre 2026.
 
-Des papiers découpés posés sur la nuit, tenus par un bout de scotch. Le dessin a l'air fait à la main, image par image ; l'interface autour (barre de progression, légende) reste sobre.
+- **Le test des deux secondes** : on comprend le dessin sans lire la carte. Une idée par étape.
+- **Traits** : 18 pour le trait principal, 5 à 8 pour les détails, bouts et jonctions ronds. Plots de 26. Boucles aux coins d'au moins 60 de rayon ; aucun angle vif.
+- **Pièces communes** (`src/lib/blocks/diagrams/parts/`) : la pile (`Battery`), la lampe (`Bulb`), la boucle (`loop.ts`), les perles du courant (`Pearls`), le tuyau à gouttes (`Tube`). Toujours les mêmes d'un schéma à l'autre.
+- **Couleurs** : `foreground` (interface), `background` (fond), `light` (ce qui coule ou brille) et `dark`, la plus sombre de la paire, pour ce qui se dessine sur le clair.
+- **Sens du courant** : il sort du + de la pile, à droite, monte, traverse la lampe et redescend à gauche.
+- **Légendes** : Space Grotesk, 18 à 22 px, près de ce qu'elles nomment, reliées par un pointillé rond si besoin.
 
-### Ce qui ne change pas
+### Mouvement et performance
 
-- **Le test des deux secondes** : on comprend le dessin sans lire la légende. La silhouette se lit avant la texture.
-- **Une idée par étape** : ce qui change s'allume, le reste se tait. Un seul éclat (halo jaune flou) par étape, sur ce qui change.
-- **La couleur dit le sujet**, la même que la trame : ce qui circule (eau, courant) est bleu, ce qui pousse (hauteur, pile) est orange. Deux couleurs de sujet au plus par schéma.
-- **Des étiquettes** dans le dessin, un ou deux mots : « pile », « ampoule », « hauteur ».
-- Composé à la verticale, centré, juste au-dessus de sa légende.
-
-### Le collage
-
-- **Découpé, pas tracé** : les formes sont des morceaux de papier aux bords un peu irréguliers, avec une ombre courte. Pas de contours épais.
-- **De vraies matières, par touches** : l'eau, le cuivre d'un fil, le verre d'une ampoule, le carton. Une ou deux par schéma.
-- **Posé de travers** : chaque pièce tourne de 1 à 3°, un bout de scotch la tient, sans gêner la lecture.
-- **Étiquettes tapées** à la machine (Special Elite) sur du papier crème, texte sombre.
-- **Trame pour les ombres** : le côté ombré d'une pièce prend une trame de points.
-- **Image par image** : le mouvement avance par à-coups, environ 12 images par seconde (`steps()`), façon stop motion. Le changement d'étape reste un fondu doux.
-- Texte sur un papier vif : toujours sombre, contraste AA.
-
-| Papier, matière | Teinte                | Usage                   |
-| --------------- | --------------------- | ----------------------- |
-| Carton          | `#8a7f72`             | contenants, tuyaux      |
-| Kraft sombre    | `#2b2724`             | sol, fonds              |
-| Papier crème    | `#efe6d2`             | étiquettes              |
-| Eau             | texture bleue         | ce qui circule          |
-| Cuivre          | `#f6cfa6` → `#8a4f2c` | fils électriques        |
-| Papier orange   | `#e0612f`             | tension, pile           |
-| Papier bleu     | `#5f78ff`             | courant                 |
-| Papier jaune    | `#f2d21b`             | lumière, étape en cours |
-
-### Dans l'appli
-
-- **Aucun filtre SVG** (`<filter>`). Le bord découpé, le grain, l'ombre courte et le trait tremblé du circuit étaient des filtres : WebKit, le moteur de tous les navigateurs de l'iPhone, figeait l'écran à chaque changement d'étape (0,7 à 1,9 s sur un simulateur iOS 26.4), même avec un calque par étape. Ils sont retirés le 20 décembre 2026. Ces textures reviendront, si elles reviennent, dans le tracé lui-même ou dans une image préparée d'avance ; un halo se fait en dégradé, une trame en motif (`<pattern>`).
-- **Un schéma est une pile de calques**, un SVG chacun, superposés. Ce qui change d'une étape à l'autre est dessiné d'avance, dans un calque par étape (fil écarté puis rejoint, ampoule éteinte puis allumée), et le changement d'étape ne fait que modifier l'**opacité** de ces calques.
-- Ce qui bouge en continu (le courant, les gouttes) a son propre calque.
-- Premier schéma refait ainsi : le circuit (`Circuit.svelte`). Mesuré dans Chrome sur deux changements d'étape, quand il avait encore ses filtres : 11 ms de rastérisation, contre 98 ms pour le même dessin en un seul SVG. À confirmer sur un vrai Android milieu de gamme.
-- Les étiquettes utilisent Special Elite (`font-typewriter`), embarquée comme les autres polices ; les papiers ont leurs jetons (`fill-cardboard`, `fill-paper-orange`…) dans `src/routes/layout.css`.
-- Le mouvement reste en `transform` et `opacity`. En mouvement réduit : l'image finale de chaque étape, fixe.
+- **Aucun filtre** (`<filter>`, `filter`) : WebKit, le moteur de tous les navigateurs de l'iPhone, figeait l'écran de 0,7 à 1,9 s à chaque changement d'étape. Ce qui s'allume ou chauffe est un dégradé radial dont l'opacité change.
+- `transform` et `opacity` seulement, avec une exception : les perles, un seul tracé pointillé dont le décalage avance (`stroke-dashoffset`), bien plus léger qu'un élément par perle. Si un Android milieu de gamme perd des images, leur donner un calque à part.
+- Boucles en pause hors écran ; en mouvement réduit, l'image finale de chaque étape, fixe.
 
 ## Les vibrations
 
@@ -269,8 +272,8 @@ Source de vérité des jetons de la couche interface. L'appli est sombre partout
 
 ### Typographies
 
-- **Titres et textes de scène** : Bricolage Grotesque (classe `font-display`), grotesque expressive au caractère un peu bancale : la touche d'originalité de la typographie.
-- **Texte courant** : Atkinson Hyperlegible Next (police par défaut), dessinée pour la lisibilité, y compris pour les personnes malvoyantes.
+- **Titres et textes de scène** : Space Grotesk (classe `font-display`).
+- **Texte courant** : Inter (police par défaut).
 - Les deux sont embarquées (`@fontsource-variable`), pour fonctionner hors ligne dans l'appli.
 
 ## Le mouvement

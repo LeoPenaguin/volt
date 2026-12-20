@@ -1,6 +1,5 @@
 <!-- Scrollytelling: the diagram stays pinned and still while the reader scrolls down, one screen per step. The step is
-     the one whose screen crosses the middle of the screen. Nothing passes over the drawing: the scroll is vertical, the
-     captions slide sideways in step with it, under the drawing. -->
+     the one whose screen crosses the middle of the screen. The captions are a pile of cards under the drawing. -->
 <script lang="ts">
   import { feel } from '#lib/haptics.ts'
   import { observeMiddle } from '#lib/observeMiddle.ts'
@@ -10,14 +9,24 @@
 
   type Props = { diagram: DiagramName; label: string; steps: string[] }
 
+  // The cards waiting under the current one: how far each sticks out, how much it shrinks, how faint it is.
+  const PILE_GAP_PX = 8
+  const PILE_SHRINK = 0.05
+  const PILE_OPACITIES = [0.5, 0.25]
+
+  // depth: 0 for the card being read, 1 for the next one; below 0, already read and off the screen.
+  function placeOf(depth: number): string {
+    if (depth < 0) return 'translateX(-110vw) rotate(-8deg)'
+    const level = Math.min(depth, PILE_OPACITIES.length)
+    return `translateY(${String(level * PILE_GAP_PX)}px) scale(${String(1 - level * PILE_SHRINK)})`
+  }
+
   let { diagram, label, steps }: Props = $props()
   let step = $state(0)
   let onScreen = $state(false)
   let root: HTMLElement
   const stepScreens: (HTMLElement | null)[] = $state([])
   const Drawing = $derived(DIAGRAMS[diagram])
-  // Each step screen names a scroll timeline that drives its sliding caption.
-  const timelines = $derived(steps.map((_, index) => `--step-${String(index)}`))
 
   $effect(() =>
     observeMiddle(stepScreens, (index) => {
@@ -39,108 +48,44 @@
   })
 </script>
 
-<div bind:this={root} style:timeline-scope={timelines.join(', ')}>
+<div bind:this={root}>
   <div
-    class="sticky top-0 flex h-dvh flex-col items-center overflow-x-clip px-6 pt-[max(env(safe-area-inset-top),4rem)] pb-[max(env(safe-area-inset-bottom),3rem)]"
+    class="sticky top-0 mx-auto flex h-dvh max-w-xl flex-col gap-5 pt-(--screen-top) pr-[max(env(safe-area-inset-right),1.5rem)] pb-(--screen-bottom) pl-[max(env(safe-area-inset-left),1.5rem)]"
   >
-    <!-- The drawing takes the room left above the captions, and shrinks rather than slip under them. -->
-    <div class="flex min-h-0 w-full max-w-xs flex-1 justify-center pb-4">
+    <!-- The drawing takes the room left above the card, and shrinks rather than slip under it. -->
+    <div class="min-h-0 w-full flex-1">
       <Drawing {step} playing={onScreen} {label} />
     </div>
-    <ol class="grid w-full max-w-xl">
+    <!-- A pile of cards, all as tall as the longest caption: the one read is thrown aside, the next ones, two at most, stick out below. -->
+    <ol class="grid w-full pb-4">
       {#each steps as caption, index (index)}
+        {@const depth = index - step}
+        <!-- Covered, not hidden: screen readers read every caption. Tabbing to a link in one brings its step up. -->
         <li
-          class="slide-caption col-start-1 row-start-1 self-end"
-          data-active={index === step}
-          data-last={index === steps.length - 1}
-          style:animation-timeline={timelines[index]}
+          class="frame col-start-1 row-start-1 origin-bottom bg-card px-5.5 py-5 text-[1.1875rem]/[1.4] font-semibold transition duration-500 ease-out data-[active=false]:pointer-events-none motion-reduce:transition-none"
+          data-active={depth === 0}
+          style:z-index={steps.length - index}
+          style:transform={placeOf(depth)}
+          style:opacity={depth > 0 ? (PILE_OPACITIES[depth - 1] ?? 0) : 1}
+          onfocusin={() => {
+            if (depth !== 0) stepScreens[index]?.scrollIntoView()
+          }}
         >
-          <p class="frame bg-card p-4 text-xl font-semibold shadow-soft"><RichText text={caption} /></p>
+          <div class="transition-opacity duration-300 motion-reduce:transition-none" style:opacity={depth > 0 ? 0 : 1}>
+            <!-- Screen readers already count the items of the list. -->
+            <span aria-hidden="true" class="float-right ml-3 font-display text-sm/[1.65rem] font-bold">
+              {`${String(index + 1)}/${String(steps.length)}`}
+            </span>
+            <RichText text={caption} />
+          </div>
         </li>
       {/each}
     </ol>
   </div>
   <!-- One empty screen per step, to scroll through; screen readers get the captions above. -->
   <ol class="mt-[-100dvh]" aria-hidden="true">
-    {#each timelines as timeline, index (timeline)}
-      <li bind:this={stepScreens[index]} class="h-dvh snap-start" style:view-timeline-name={timeline}></li>
+    {#each steps, index (index)}
+      <li bind:this={stepScreens[index]} class="h-dvh snap-start snap-always"></li>
     {/each}
   </ol>
 </div>
-
-<style>
-  /* The step screen's view timeline runs from 0 % (entering at the bottom) through 50 % (filling the screen) to 100 %
-     (leaving at the top): the caption comes in from the right, stops, then leaves to the left. Transform only. */
-  .slide-caption {
-    animation: caption-slide linear both;
-  }
-
-  /* The last caption stays where it stopped: once the steps are over, it leaves upwards with the drawing, not sideways. */
-  .slide-caption[data-last='true'] {
-    animation-name: caption-slide-in;
-  }
-
-  @keyframes caption-slide-in {
-    from {
-      transform: translateX(100vw);
-    }
-    50%,
-    to {
-      transform: none;
-    }
-  }
-
-  @keyframes caption-slide {
-    from {
-      transform: translateX(100vw);
-    }
-    50% {
-      transform: none;
-    }
-    to {
-      transform: translateX(-100vw);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .slide-caption {
-      animation-name: caption-fade;
-    }
-
-    .slide-caption[data-last='true'] {
-      animation-name: caption-fade-in;
-    }
-  }
-
-  @keyframes caption-fade-in {
-    0%,
-    40% {
-      opacity: 0;
-    }
-    50%,
-    100% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes caption-fade {
-    0%,
-    40% {
-      opacity: 0;
-    }
-    50% {
-      opacity: 1;
-    }
-    60%,
-    100% {
-      opacity: 0;
-    }
-  }
-
-  /* Without scroll-driven animations (Firefox for now): only the current caption shows. */
-  @supports not (animation-timeline: view()) {
-    .slide-caption[data-active='false'] {
-      visibility: hidden;
-    }
-  }
-</style>

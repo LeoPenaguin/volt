@@ -5,25 +5,12 @@ import Poster from './Poster.svelte'
 
 const IMAGE = { name: 'pump', alt: 'Une pompe' }
 
-test('fills the width with every line of the title, whatever its length', async () => {
-  const { container } = await render(Poster, { lines: [{ text: 'tension.' }, { text: 'ne bouge pas' }] })
-  container.style.height = '100dvh' // as in a presentation: without room, the text shrinks
-  await document.fonts.ready
-  const short = page.getByText('tension.').element() as HTMLElement
-  const long = page.getByText('ne bouge pas').element() as HTMLElement
-  const room = short.parentElement!.clientWidth
-  await vi.waitFor(() => {
-    for (const line of [short, long]) {
-      expect(line.offsetWidth).toBeLessThanOrEqual(room)
-      expect(line.offsetWidth).toBeGreaterThan(room * 0.95)
-    }
-  })
-})
-
-test('keeps a typed strip small', async () => {
+test('sets its lines as a large title, and the strips smaller, in pills', async () => {
   await render(Poster, { lines: [{ text: 'mot', strip: true }, { text: 'Le titre' }] })
-  const size = (text: string) => parseFloat(getComputedStyle(page.getByText(text, { exact: true }).element()).fontSize)
-  expect(size('mot')).toBeLessThan(size('Le titre') / 2)
+  const sizeOf = (text: string) =>
+    parseFloat(getComputedStyle(page.getByText(text, { exact: true }).element()).fontSize)
+  expect(sizeOf('Le titre')).toBe(40)
+  expect(sizeOf('mot')).toBe(20)
 })
 
 test('brings the photo in when the poster comes on screen, and again after it left', async () => {

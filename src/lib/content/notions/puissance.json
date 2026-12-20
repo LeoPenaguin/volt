@@ -6,6 +6,7 @@
   "color": "#ffa62b",
   "tone": "bright",
   "accent": "#3a1d00",
+  "light": "#fff3dc",
   "scenes": [
     {
       "id": "same-socket",
@@ -22,6 +23,11 @@
           "text": "plus."
         }
       ],
+      "image": {
+        "name": "hairdryer",
+        "alt": "Un ancien sèche-cheveux noir, son cordon enroulé et sa prise.",
+        "shape": "burst"
+      },
       "text": "Un sèche-cheveux et un chargeur de téléphone se branchent au même endroit. L'un utilise cent fois plus que l'autre."
     },
     {

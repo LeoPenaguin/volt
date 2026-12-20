@@ -1,0 +1,66 @@
+{
+  "$schema": "../notion.schema.json",
+  "slug": "a-propos",
+  "title": "Pourquoi Volt ?",
+  "summary": "Ce que propose cette application, et ce qui l'a fait naître.",
+  "apart": true,
+  "color": "#f4ead5",
+  "tone": "bright",
+  "accent": "#2a1c0a",
+  "light": "#fffaf0",
+  "scenes": [
+    {
+      "id": "black-boxes",
+      "type": "poster",
+      "lines": [{ "text": "Nos appareils sont des", "strip": true }, { "text": "boîtes noires." }],
+      "text": "Un sèche-cheveux, un chargeur, une enceinte : ils servent tous les jours, sans rien montrer de ce qui se passe dedans. Le jour où ils s'arrêtent, on les remplace."
+    },
+    {
+      "id": "open-them",
+      "type": "title",
+      "text": "Volt est né de l'envie d'==ouvrir ces boîtes== : expliquer ce qu'il y a dedans, à partir de zéro."
+    },
+    {
+      "id": "what-it-changes",
+      "type": "slide",
+      "pieces": [
+        { "kind": "heading", "text": "Comprendre un appareil, ça change quoi ?" },
+        {
+          "kind": "card",
+          "pieces": [
+            { "kind": "text", "text": "Le ==garder== plus longtemps.", "size": "l" },
+            { "kind": "text", "text": "Le ==réparer==, parfois.", "size": "l" },
+            { "kind": "text", "text": "En ==fabriquer== un, un jour.", "size": "l" },
+            { "kind": "text", "text": "En ==racheter moins==.", "size": "l" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-school",
+      "type": "slide",
+      "pieces": [
+        { "kind": "heading", "text": "Ce n'est pas l'école" },
+        { "kind": "text", "text": "Aucune connaissance n'est attendue, en maths non plus." },
+        {
+          "kind": "card",
+          "pieces": [
+            { "kind": "text", "text": "Des cours de quelques minutes, à faire défiler." },
+            { "kind": "text", "text": "Des dessins animés, et peu de texte." },
+            { "kind": "text", "text": "Les mots techniques soulignés : un toucher ouvre leur définition." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "non-profit",
+      "type": "title",
+      "text": "Volt est un projet associatif, financé par les ==dons==.",
+      "note": {
+        "label": "Peut-on réutiliser les cours ?",
+        "text": "Oui : les textes et les dessins se partagent et s'adaptent, en citant Volt, sous la même licence et sans usage commercial (CC BY-NC-SA 4.0). Le code est libre (licence MIT)."
+      },
+      "home": "Voir les notions"
+    }
+  ]
+}

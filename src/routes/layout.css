@@ -1,18 +1,18 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
-@import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource-variable/atkinson-hyperlegible-next';
-@import '@fontsource/special-elite';
-@import '@fontsource/anton';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
 
 /* Volt tokens: the interface layer (sober and modern, with one bright accent). Source of truth, documented in
    docs/03-direction-artistique.md. Dark everywhere: paper is the dark ground, surface the cards lifted from it,
    ink the light text, line the hairlines around them. */
 :root {
   color-scheme: dark;
-  --ink: #f2efe8; /* off-white, a touch warm */
-  --paper: #121110; /* near black, a touch warm */
+  --ground: #121110; /* near black, a touch warm */
+  --ui: #f2efe8; /* off-white, a touch warm */
+  --paper: var(--ground);
+  --ink: var(--ui);
   --surface: #1c1b19; /* cards, one step lighter than paper */
   --line: color-mix(in oklab, var(--ink) 16%, var(--paper));
   --shade: oklch(0 0 0 / 0.7); /* shadows */
@@ -23,28 +23,61 @@
   --error: #ff6b6b;
   --border-width: 1px;
   --radius: 1rem;
-  --display: 'Bricolage Grotesque Variable', sans-serif; /* titles */
+  --display: 'Space Grotesk Variable', sans-serif; /* titles */
+  --light: var(--ink); /* what glows or flows in the drawings, and what is written over it */
+  --dark: var(--paper);
+
+  /* The room a scene leaves to the header above it (waving bar, then name and way out) and to the bottom edge. */
+  --header-top: max(env(safe-area-inset-top), 1.75rem);
+  --header-gap: 0.5rem;
+  --wave-height: calc((min(100vw, 36rem) - 3rem) * 24 / 342);
+  --screen-top: calc(var(--header-top) + var(--wave-height) + 2 * var(--header-gap) + 2.75rem);
+  --screen-bottom: max(env(safe-area-inset-bottom), 2rem);
 }
 
-/* A notion with a flat colour of its own: paper, ink and lift come from src/lib/theme.ts, the rest follows. One colour
-   and its ink, nothing else: what stands out is written in reverse. */
+@media (max-height: 700px) {
+  :root {
+    --header-top: max(env(safe-area-inset-top), 0.75rem);
+    --header-gap: 0rem;
+    --screen-bottom: max(env(safe-area-inset-bottom), 1rem);
+  }
+}
+
+/* The round design: flat colours and pebbles. A notion brings its own three colours, --ground, --ui and --light (and
+   --dark), from src/lib/theme.ts; the home page and the lexicon wear the neutral pair above. */
 [data-flat] {
-  --surface: color-mix(in oklab, var(--lift) 25%, var(--paper));
-  --shape: color-mix(in oklab, var(--lift) 45%, var(--paper));
-  --line: transparent; /* no outlines: solid pieces, told apart by their colour */
+  --paper: var(--ground);
+  --ink: var(--ui);
+}
+
+/* A card is a pebble in the colour of the interface: inside, ground and interface trade places, so everything laid on
+   it follows; a card within a card trades them back. */
+[data-flat] .frame {
+  --paper: var(--ui);
+  --ink: var(--ground);
+}
+
+[data-flat] .frame .frame {
+  --paper: var(--ground);
+  --ink: var(--ui);
+}
+
+[data-flat],
+[data-flat] .frame {
+  --surface: var(--paper);
+  --shape: var(--ink);
+  --line: transparent; /* no hairlines: solid pieces, told apart by their colour */
   --highlight: var(--ink);
   --info: var(--ink);
   --warning: var(--ink);
   --error: var(--ink);
-  --shade: color-mix(in oklab, var(--ink) 55%, transparent);
-  --display: 'Anton', sans-serif;
-  font-synthesis-weight: none; /* Anton has one weight, heavy already: no fake bold on top */
+  --shade: transparent;
 }
 
 /* Computed again where the colours change: a variable is resolved where it is declared. */
 :root,
-[data-flat] {
-  --headline: var(--ink); /* poster titles */
+[data-flat],
+[data-flat] .frame {
   /* shadcn-svelte names, so its components follow the tokens. */
   --background: var(--paper);
   --foreground: var(--ink);
@@ -67,24 +100,11 @@
 }
 
 @theme inline {
-  --font-sans: 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --font-sans: 'Inter Variable', sans-serif;
   --font-display: var(--display);
-  --font-typewriter: 'Special Elite', monospace;
-  /* Decor layer: the cut papers and materials of the diagrams (docs/03-direction-artistique.md, « Les schémas »). */
-  --color-cardboard: #8a7f72;
-  --color-kraft: #2b2724;
-  --color-cream: #efe6d2;
-  --color-tape: #e8dcc0;
-  --color-copper-light: #f6cfa6;
-  --color-copper: #d89463;
-  --color-copper-dark: #8a4f2c;
-  --color-metal: #9a958c;
-  --color-paper-orange: #e0612f;
-  --color-paper-blue: #8fa2ff;
-  --color-paper-yellow: #f2d21b;
-  --color-bulb-lit: #fff6c2;
+  --color-light: var(--light);
+  --color-dark: var(--dark);
   --shadow-soft: 0 1px 0 0 color-mix(in oklab, var(--ink) 6%, transparent) inset, 0 16px 40px -16px var(--shade);
-  --color-headline: var(--headline);
   --color-shape: var(--shape);
   --color-highlight: var(--highlight);
   --color-info: var(--info);
@@ -117,25 +137,25 @@
   border-radius: var(--radius);
 }
 
-/* A scrap of paper cut by hand: straight cuts, none of them square. It clips, so focus outlines go inside. */
-@utility scrap {
-  clip-path: polygon(0 5px, 99% 0, 100% calc(100% - 3px), 1.2% 100%);
+/* The uneven round corners of a course's cards. */
+@utility pebble {
+  border-radius: 32px 40px 36px 44px / 40px 32px 44px 36px;
 }
 
-/* Cards of a coloured notion are scraps too, laid a little askew, flat on the page. Unlayered: wins over utilities. */
+/* Unlayered: wins over utilities. */
 [data-flat] .frame {
-  @apply scrap;
-  border-radius: 0;
+  @apply pebble;
+  border: 0;
   box-shadow: none;
-  rotate: -0.8deg;
+  color: var(--ink);
+  font-weight: 600;
 }
 
-/* Anton's letters sit in a box much taller than its lines: a highlight filling it would cover the lines around. */
 [data-flat] mark {
-  border-radius: 0;
-  background: linear-gradient(var(--highlight), var(--highlight)) center / 100% 1.1em no-repeat;
+  border-radius: 0.3em;
 }
 
+/* Cards that clip their content would cut an outline drawn outside. */
 [data-flat] .frame summary:focus-visible,
 [data-flat] .frame [tabindex]:focus-visible {
   outline-offset: -6px;

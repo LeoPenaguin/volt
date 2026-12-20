@@ -6,6 +6,7 @@
   "color": "#b8f03c",
   "tone": "bright",
   "accent": "#1f3000",
+  "light": "#fffbd1",
   "cover": {
     "diagram": "circuit",
     "step": 1

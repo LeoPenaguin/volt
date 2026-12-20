@@ -6,6 +6,8 @@ const PORT = 5183
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
+  // Each page loads some 200 modules from the dev server: with more browsers at once, pages time out before they start.
+  workers: 2,
   forbidOnly: Boolean(process.env.CI),
   reporter: 'list',
   // Reduced motion: scroll animations jump to their end state, hence deterministic.

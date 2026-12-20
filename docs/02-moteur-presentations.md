@@ -28,8 +28,12 @@ Six types de scène existent : `title` (texte, note en marge facultative, fond d
 
 ### La carte de l'accueil
 
-- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre des points de la couleur de la notion (`color`) ou, si elle n'en a pas, aux couleurs de ses sujets (`src/lib/blocks/Cover.svelte`).
-- Nombre d'écrans et temps moyen : calculés depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrits à la main. Le temps compte 200 mots par minute, notes comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
+- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre le numéro du cours dans une fleur, comme sa page de titre.
+- Temps moyen : calculé depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrit à la main. Le temps compte 200 mots par minute, notes comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
+
+### Un cours à part
+
+`"apart": true` sort une notion de la suite numérotée : sa carte prend les deux colonnes de la grille, avec un point d'interrogation dans la fleur à la place du numéro, et les autres cours ne la comptent pas. Elle garde sa place dans `notions.json` et dans le défilement. Seul « Pourquoi Volt ? » (`a-propos.json`) s'en sert.
 
 ### Le schéma
 
@@ -51,10 +55,10 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 
 ## Ce que fait le moteur aujourd'hui
 
-- `src/lib/engine/Presentation.svelte` affiche les scènes l'une sous l'autre, chacune de la hauteur de l'écran, avec un défilement qui s'arrête à chaque scène (`scroll-snap`).
+- `src/lib/engine/Presentation.svelte` affiche les scènes l'une sous l'autre, chacune de la hauteur de l'écran, avec un défilement qui s'arrête à chaque scène (`scroll-snap`). Un geste, même fort, n'avance que d'un écran (`scroll-snap-stop: always`), étapes d'un schéma comprises.
 - Toutes les notions se suivent dans ce même défilement, dans l'ordre de la grille : passer à la notion suivante ou revenir à la précédente, c'est un scroll de plus, comme entre deux scènes. `/notion/tension` ouvre la bande sur la notion tension ; la page prérendue ne contient qu'elle, les autres s'ajoutent autour une fois la page chargée, sans déplacer ce qui est à l'écran. L'adresse, le titre de l'onglet et le titre lu par les lecteurs d'écran suivent la notion à l'écran (sans navigation : un rechargement rouvre la notion en cours).
 - Une scène peut être plus haute que l'écran (un schéma à trois étapes en fait trois). La scène courante est celle qui traverse le milieu de l'écran (`IntersectionObserver`, `src/lib/observeMiddle.ts`) : elle donne l'annonce « Scène X sur N » aux lecteurs d'écran.
-- La barre de progression suit la notion à l'écran : vide à sa première scène, pleine à sa dernière, et elle avance aussi pendant les étapes d'un schéma. Elle glisse vers sa valeur (transition courte, coupée en mouvement réduit), y compris quand on change de notion. Elle est écrite directement sur l'élément à chaque événement de scroll, sans passer par l'état réactif.
+- La barre de progression (`WaveProgress.svelte`) montre la place de la scène en cours dans la notion : « scène 3 sur 9 » la remplit aux trois neuvièmes. Les étapes d'un schéma ne la font pas avancer.
 - Chaque scène porte son identifiant comme ancre : `/notion/introduction#two-operations` ouvre directement ce passage.
 - Le moteur ne connaît pas les blocs : la page lui passe un snippet qui rend chaque scène.
 - Une scène occupe exactement un écran, quel que soit son contenu : rien ne dépasse, ni sous la barre de progression, ni en bas, ni sur les côtés. Un contenu trop haut se réduit (`src/lib/fit.ts` : le texte principal descend jusqu'à la moitié de sa taille, les petits textes gardent la leur) ; une note ouverte défile dans 40 % de l'écran au plus.
@@ -77,8 +81,7 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 ## Le bloc schéma
 
 - Récit au scroll : le dessin reste fixé en haut de l'écran, un écran de scroll par étape, avec un arrêt à chacune. L'étape courante est celle dont l'écran traverse le milieu de l'écran.
-- Le dessin reste fixe : rien ne passe par-dessus. Le geste est un scroll vertical, et les légendes glissent de droite à gauche au rythme du doigt, sous le dessin, comme un scroll horizontal. La dernière légende ne repart pas sur le côté : une fois les étapes finies, elle reste en place et remonte avec le dessin. Fait en CSS natif (`animation-timeline: view()`, Chrome et Safari) ; en mouvement réduit la légende apparaît en fondu, et sans prise en charge (Firefox) seule la légende de l'étape courante s'affiche.
-- D'autres blocs peuvent suivre le même principe : un geste vertical qui anime le contenu dans une autre direction.
+- Le dessin reste fixe. Les légendes forment une pile de cartes, toutes à la hauteur de la plus longue : la carte lue part sur la gauche, la suivante monte à sa place, et revenir en arrière la ramène. Atteindre au clavier un lien d'une légende cachée amène son étape.
 - Les lecteurs d'écran lisent les légendes dans l'ordre ; le dessin porte une description (`label`).
 - Chaque dessin est un composant SVG de `src/lib/blocks/diagrams/`, qui reçoit `step` et `playing` (faux hors écran : les animations en boucle se mettent en pause). Il est enregistré sous un nom dans `diagrams/index.ts`, que les scènes citent (`diagram: 'water-pipe'`).
 - Passages entre étapes en transitions CSS sur `opacity` et `transform`. GSAP n'est pas encore installé : il viendra pour une animation liée en continu à la position du scroll.
@@ -93,12 +96,12 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 
 ## L'affiche
 
-Une scène `poster`, pour les moments forts. À l'essai sur la notion tension, voir [la direction artistique](03-direction-artistique.md#direction-à-lessai--un-aplat-par-cours).
+Une scène `poster`, pour les moments forts. Son allure est décrite dans [la direction artistique](03-direction-artistique.md#lécran).
 
-- `lines` : une à cinq lignes de quelques mots, sans balise. Chacune remplit la largeur ; avec `"strip": true`, c'est une petite bande tapée à la machine.
+- `lines` : une à cinq lignes de quelques mots, sans balise. Elles forment un grand titre ; avec `"strip": true`, la ligne est plus petite, dans une pilule.
 - `image`, facultative : `name` (un fichier de `src/lib/content/images/`, sans extension), `alt`, et `shape`, la forme derrière elle (`circle`, `burst` ou `slab`). Elle prend la place laissée par le texte.
 - `text`, `note` et `home`, facultatifs.
-- Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat. `tone` dit si elle sert de fond (`bright`) ou de couleur vive sur un fond sombre (`deep`), et `accent`, facultatif, fixe la seconde couleur : l'encre en `bright`, le fond en `deep`.
+- Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat. `tone` dit si elle sert de fond (`bright`) ou de couleur vive sur un fond sombre (`deep`), `accent`, facultatif, fixe la seconde couleur (l'interface en `bright`, le fond en `deep`) et `light`, facultatif, la teinte claire.
 
 ## La slide
 
@@ -144,7 +147,8 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 ## Règles de conception
 
 - Une scène = une idée = un écran (`100dvh`). Deux ou trois phrases au maximum, c'est l'image qui explique.
-- Chaque notion s'ouvre sur une phrase (une scène titre), jamais directement sur un schéma, et se termine par une phrase avec le lien « Voir les notions » (`home`). Vérifié par le test d'intégrité.
+- Chaque notion s'ouvre sur sa page de titre : son numéro dans l'ordre des cours (sauf pour un cours à part), son titre et son résumé. Elle est fabriquée par `notions.ts` à partir de `title`, `summary` et `notions.json`, donc jamais écrite dans le JSON. Elle compte comme un écran (« 1 sur 10 »). Un lien vers une scène précise ne passe pas par elle.
+- Vient ensuite une phrase (une scène titre), jamais directement un schéma, et la notion se termine par une phrase avec le lien « Voir les notions » (`home`). Vérifié par le test d'intégrité.
 - Le scroll fait avancer la scène. Certaines scènes s'arrêtent pour une interaction, puis le scroll reprend.
 - Chaque scène a un identifiant stable, pour permettre les liens directs vers un passage précis.
 - Les blocs sont paramétrables et thémables, pour varier le rendu d'une notion à l'autre tout en partageant le code.

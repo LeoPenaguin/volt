@@ -40,30 +40,24 @@
     result = undefined
   }
 
-  // Picked or right: the strong colour; right but missed: in reverse; the rest stays quiet.
-  function tintOf(index: number): string {
-    const mark = markOf(index)
-    if (mark === 'missed') return 'bg-foreground text-background'
-    const strong = mark === 'right' || (result === undefined && picked[index])
-    return strong ? 'bg-highlight text-accent-foreground' : 'bg-card text-foreground'
-  }
-
   const markOf = (index: number): Mark => result?.marks[index]
 </script>
 
-<form class="flex flex-col gap-4" onsubmit={check}>
-  <fieldset class="flex flex-col gap-3" disabled={result !== undefined}>
-    <legend class="mb-3 font-typewriter text-lg">
+<form class="flex flex-col gap-[calc(1rem*var(--fit,1))]" onsubmit={check}>
+  <fieldset class="flex flex-col gap-[calc(0.75rem*var(--fit,1))]" disabled={result !== undefined}>
+    <legend
+      class="mb-[calc(0.75rem*var(--fit,1))] font-display text-[max(1rem,1.125rem*var(--fit,1))] leading-snug font-bold"
+    >
       {multiple ? 'Plusieurs réponses possibles' : 'Une seule réponse'}
     </legend>
     {#each choices as choice, index (index)}
       {@const mark = markOf(index)}
       <label
         class={[
-          'scrap flex cursor-pointer items-center gap-3 px-4 py-3 text-lg/snug font-semibold transition-transform duration-200 ease-[cubic-bezier(0.2,1.8,0.4,1)] has-focus-visible:outline-3 has-focus-visible:-outline-offset-6 has-focus-visible:outline-current motion-reduce:transition-none',
-          index % 2 === 0 ? '-rotate-1' : 'rotate-1',
-          result === undefined && 'has-checked:scale-[1.03] has-checked:rotate-0 active:scale-[0.97]',
-          tintOf(index),
+          'flex min-h-11 cursor-pointer items-center gap-3 rounded-full border-3 px-5 py-[calc(0.625rem*var(--fit,1))] text-[max(1rem,1.125rem*var(--fit,1))] leading-snug font-semibold transition-transform duration-200 ease-in-out has-focus-visible:outline-3 has-focus-visible:outline-offset-3 motion-reduce:transition-none',
+          result === undefined && 'active:scale-[0.98]',
+          // Filled when picked, right or wrong; the icon and its words tell which.
+          picked[index] ? 'border-highlight bg-highlight text-accent-foreground' : 'border-foreground',
           mark === 'wrong' && 'line-through decoration-2',
         ]}
       >
@@ -85,14 +79,14 @@
       </label>
     {/each}
   </fieldset>
-  <p aria-live="polite" class="font-display text-3xl font-extrabold empty:hidden">
+  <p aria-live="polite" class="font-display text-[calc(1.75rem*var(--fit,1))] leading-tight font-bold empty:hidden">
     {#if result}{result.passed ? 'Bonne réponse.' : 'Pas tout à fait.'}{/if}
   </p>
   {#if result}
-    <p><RichText text={explanation} /></p>
+    <p class="text-[max(0.875rem,1rem*var(--fit,1))] leading-snug"><RichText text={explanation} /></p>
     <button
       type="button"
-      class="self-start rounded-full border bg-card px-6 py-3 font-display text-xl font-bold hover:border-foreground"
+      class="self-start rounded-full border-3 border-foreground min-h-11 px-6 py-[calc(0.75rem*var(--fit,1))] font-display text-[max(1rem,1.25rem*var(--fit,1))] font-bold"
       onclick={retry}
     >
       Réessayer
@@ -100,7 +94,7 @@
   {:else}
     <button
       type="submit"
-      class="self-start rounded-full bg-highlight px-6 py-3 font-display text-xl font-bold text-accent-foreground transition-transform active:scale-[0.98] disabled:bg-card disabled:text-muted-foreground motion-reduce:transition-none"
+      class="self-start rounded-full bg-highlight min-h-11 px-6 py-[calc(0.75rem*var(--fit,1))] font-display text-[max(1rem,1.25rem*var(--fit,1))] font-bold text-accent-foreground transition-transform active:scale-[0.98] disabled:bg-muted disabled:text-muted-foreground motion-reduce:transition-none"
       disabled={!picked.some(Boolean)}
     >
       Valider

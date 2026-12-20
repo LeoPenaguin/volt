@@ -19,23 +19,32 @@
       "minLength": 1,
       "description": "Une phrase, sous le titre sur la carte de l’accueil."
     },
+    "apart": {
+      "description": "Vrai : un cours hors de la suite, sans numéro, dont la carte prend toute la largeur de la grille.",
+      "type": "boolean"
+    },
     "color": {
       "description": "L’aplat de couleur de toute la notion ; le texte et l’interface s’y adaptent. Sans lui, le fond sombre.",
       "type": "string",
       "pattern": "^#[0-9a-f]{6}$"
     },
     "tone": {
-      "description": "bright (par défaut) : la couleur en fond ; deep : un fond très sombre de sa teinte, la couleur en titre.",
+      "description": "bright (par défaut) : la couleur en fond ; deep : un fond très sombre de sa teinte, la couleur pour le texte et l’interface.",
       "type": "string",
       "enum": ["bright", "deep"]
     },
     "accent": {
-      "description": "La seconde couleur : l’encre en bright, le fond en deep. Sans elle, elle est calculée.",
+      "description": "La seconde couleur : l’interface en bright, le fond en deep. Sans elle, elle est calculée.",
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "light": {
+      "description": "La teinte claire : perles du courant, eau, lumière. Sans elle, la couleur mêlée de 80 % de blanc.",
       "type": "string",
       "pattern": "^#[0-9a-f]{6}$"
     },
     "cover": {
-      "description": "Le schéma en image sur la carte de l’accueil. Sans lui, des points aux couleurs des sujets.",
+      "description": "Le schéma en image sur la carte de l’accueil. Sans lui, le numéro du cours dans une fleur.",
       "type": "object",
       "properties": {
         "diagram": {

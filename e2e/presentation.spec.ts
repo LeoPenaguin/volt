@@ -4,16 +4,17 @@ import { expectNoWcagViolation } from './a11y'
 test('opens a notion from its card and reads it to the end', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: /Introduction/ }).click()
+  await expect(page.getByRole('img', { name: 'Cours 1', exact: true })).toBeInViewport()
   await expect(page.getByText("L'électricité est partout.")).toBeVisible()
 
   await page.getByText('Les cours suivent un ordre conseillé').scrollIntoViewIfNeeded()
-  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
+  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '6')
 })
 
 test('opens a presentation at the scene named in the link', async ({ page }) => {
   await page.goto('/notion/introduction#two-operations')
   await expect(page.getByText('Deux opérations suffisent')).toBeInViewport()
-  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '50')
+  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '4')
 })
 
 test('leaves the presentation for the home page', async ({ page }) => {
@@ -46,7 +47,7 @@ test('scrolls back up into the previous notion', async ({ page }) => {
   await expect(page.locator('[data-notion="electricite"] > section').first()).toBeInViewport({ ratio: 0.9 })
   await page.locator('section#start-anywhere').scrollIntoViewIfNeeded()
   await expect(page).toHaveURL('/notion/introduction')
-  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
+  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '6')
 })
 
 test('has no WCAG 2.2 AA violation in a presentation', async ({ page }) => {
@@ -56,6 +57,8 @@ test('has no WCAG 2.2 AA violation in a presentation', async ({ page }) => {
 
 test('has no WCAG 2.2 AA violation on a notion with a colour of its own', async ({ page }) => {
   await page.goto('/notion/tension')
+  await expectNoWcagViolation(page)
+  await page.goto('/notion/tension#what-pushes')
   await expect(page.getByRole('img', { name: /pompe à eau/ })).toHaveCSS('opacity', '1')
   await expectNoWcagViolation(page)
 })
@@ -65,19 +68,20 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
   const drawing = page.getByRole('img', { name: /Une ampoule en haut/ })
   await expect(drawing).toHaveAttribute('data-step', '0')
   const progress = page.getByRole('progressbar', { name: 'Progression' })
-  await expect(progress).toHaveAttribute('aria-valuenow', '0')
   // One screen per step, as a snapped swipe would land (WebKit does not snap after a scripted scroll).
   const scrollToStep = (index: number) =>
     page.locator('main').evaluate((main, step) => {
       const diagram = main.querySelector<HTMLElement>('#closing-the-loop')!
       main.scrollTo(0, diagram.offsetTop + step * main.clientHeight)
     }, index)
+  await scrollToStep(0)
+  await expect(progress).toHaveAttribute('aria-valuenow', '3')
   await scrollToStep(1)
   await expect(drawing).toHaveAttribute('data-step', '1')
-  await expect(progress).toHaveAttribute('aria-valuenow', '22')
+  await expect(progress).toHaveAttribute('aria-valuenow', '3')
   await scrollToStep(2)
   await expect(drawing).toHaveAttribute('data-step', '2')
-  await expect(progress).toHaveAttribute('aria-valuenow', '33')
+  await expect(progress).toHaveAttribute('aria-valuenow', '3')
 })
 
 test('opens the term card when a linked word is tapped, then goes back to its explanation', async ({ page }) => {

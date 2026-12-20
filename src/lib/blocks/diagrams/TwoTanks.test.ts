@@ -22,7 +22,7 @@ test('lets nothing flow between tanks at the same height', async () => {
 
 test('raises a tank and makes the water run', async () => {
   await renderAt(1)
-  await expect.element(page.getByTestId('pipe')).toHaveStyle({ transform: 'none' })
+  await expect.element(page.getByTestId('difference')).toHaveStyle({ opacity: '1' })
   await expect.element(page.getByTestId('raised')).not.toHaveStyle({ transform: 'none' })
   await expect.element(page.getByTestId('flow')).toHaveStyle({ opacity: '1', animationPlayState: 'running' })
 })

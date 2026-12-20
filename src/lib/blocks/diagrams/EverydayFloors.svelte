@@ -1,20 +1,24 @@
 <!-- Everyday objects, each going up to its floor of electronics. Steps 0 to 2: a toaster, a fan, a torch, one floor
      higher each time. Step 3: a phone, which lights every floor. -->
 <script lang="ts">
-  import { FLOORS } from './Layers.svelte'
+  import Floor from './parts/Floor.svelte'
+  import { FLOOR_HEIGHT, FLOORS, middleOf } from './parts/floors.ts'
   import type { DiagramProps } from './types.ts'
 
   let { step, label }: DiagramProps = $props()
 
-  const FLOOR_HEIGHT = 52 // px in the viewBox, gap included
   const PHONE_STEP = 3
-  const topOf = (floor: number) => 276 - (floor + 1) * FLOOR_HEIGHT
 </script>
 
 {#snippet toaster()}
   <!-- Two slices of bread sticking out, and the lever on the side. -->
-  <path d="M-19 0 V-19 H-3 V0 Z M3 0 V-19 H19 V0 Z" stroke-width="3" class="fill-background stroke-foreground" />
-  <path d="M-26 19 V2 Q-26 -7 -17 -7 H17 Q26 -7 26 2 V19 Z" class="fill-foreground" />
+  <path
+    d="M-19 0 V-19 H-3 V0 Z M3 0 V-19 H19 V0 Z"
+    stroke-width="4"
+    stroke-linejoin="round"
+    class="fill-background stroke-foreground"
+  />
+  <path d="M-26 19 V2 Q-26 -7 -17 -7 H17 Q26 -7 26 2 V11 Q26 19 18 19 H-18 Q-26 19 -26 11 Z" class="fill-foreground" />
   <path d="M26 3 H34" stroke-width="5" stroke-linecap="round" class="stroke-foreground" />
 {/snippet}
 
@@ -26,40 +30,29 @@
 
 {#snippet torch()}
   <rect x="-30" y="-8" width="36" height="16" rx="3" class="fill-foreground" />
-  <path d="M6 -8 L18 -16 V16 L6 8 Z" class="fill-foreground" />
+  <path
+    d="M6 -8 L18 -16 V16 L6 8 Z"
+    stroke-width="4"
+    stroke-linejoin="round"
+    class="fill-foreground stroke-foreground"
+  />
   <path d="M24 -10 L32 -14 M25 0 H34 M24 10 L32 14" stroke-width="4" stroke-linecap="round" class="stroke-foreground" />
 {/snippet}
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
+<svg viewBox="0 0 400 440" role="img" aria-label={label} class="size-full" data-step={step}>
   {#each FLOORS as floor, index (floor)}
     {@const lit = index === step || step >= PHONE_STEP}
-    <rect
-      data-testid="floor"
-      data-lit={lit}
-      x="3"
-      y={topOf(index)}
-      width="154"
-      height={FLOOR_HEIGHT - 8}
-      stroke-width="3"
-      class={lit ? 'fill-highlight stroke-foreground' : 'fill-card stroke-foreground'}
-    />
-    <text
-      x="80"
-      y={topOf(index) + (FLOOR_HEIGHT - 8) / 2}
-      text-anchor="middle"
-      dominant-baseline="central"
-      class={['font-display text-[16px] font-extrabold', lit ? 'fill-accent-foreground' : 'fill-foreground']}
-    >
-      {floor}
-    </text>
+    <g data-testid="floor" data-lit={lit}>
+      <Floor name={floor} x={6} width={252} middle={middleOf(index)} {lit} />
+    </g>
   {/each}
   {#each [toaster, fan, torch] as object, index (index)}
-    <g transform={`translate(200 ${String(topOf(index) + (FLOOR_HEIGHT - 8) / 2)})`}>
+    <g transform={`translate(328 ${String(middleOf(index))}) scale(1.6)`}>
       <g
         data-testid="object"
-        class="transition duration-500 motion-reduce:transition-none"
+        class="transition duration-500 ease-in-out motion-reduce:transition-none"
         style:opacity={index <= step ? 1 : 0}
-        style:transform={index <= step ? 'none' : `translateY(${String(FLOOR_HEIGHT)}px)`}
+        style:transform={index <= step ? 'none' : `translateY(${String(FLOOR_HEIGHT / 2)}px)`}
       >
         {@render object()}
       </g>
@@ -67,12 +60,12 @@
   {/each}
   <g
     data-testid="object"
-    class="transition duration-500 motion-reduce:transition-none"
+    class="transition duration-500 ease-in-out motion-reduce:transition-none"
     style:opacity={step >= PHONE_STEP ? 1 : 0}
     style:transform={step >= PHONE_STEP ? 'none' : `translateY(${String(FLOOR_HEIGHT)}px)`}
   >
-    <rect x="175" y={topOf(4)} width="50" height="94" rx="9" class="fill-foreground" />
-    <rect x="181" y={topOf(4) + 9} width="38" height="70" rx="2" class="fill-background" />
-    <circle cx="200" cy={topOf(4) + 86} r="3" class="fill-background" />
+    <rect x="286" y="14" width="84" height="150" rx="20" class="fill-foreground" />
+    <rect x="296" y="28" width="64" height="108" rx="10" class="fill-light" />
+    <circle cx="328" cy="150" r="5" class="fill-background" />
   </g>
 </svg>

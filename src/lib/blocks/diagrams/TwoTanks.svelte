@@ -1,100 +1,86 @@
 <!-- Only a difference of height pushes. Step 0: two tanks side by side at the same height, nothing flows. Step 1: one
      goes up, the water runs to the other. Step 2: a bird with both feet on the same wire, no difference between them. -->
 <script lang="ts">
+  import Pearls from './parts/Pearls.svelte'
   import type { DiagramProps } from './types.ts'
 
   let { step, playing, label }: DiagramProps = $props()
 
-  const DROP_COUNT = 5
-  const RUN_SECONDS = 2 // time for a drop to go from one tank to the other
-  const RISE = 100 // px the left tank goes up
+  const id = $props.id()
+  const RISE = 130 // px the left tank goes up
+  const PIPE = 'M80,340 V350 A40,40 0 0 0 120,390 H280 A40,40 0 0 0 320,350 V340'
   const high = $derived(step >= 1)
   const bird = $derived(step >= 2)
+  const FADING = 'transition-opacity duration-500 motion-reduce:transition-none'
 </script>
 
+<!-- A tank with the pipe under it, longer than shown: its lower end stays out of sight behind the cut. -->
 {#snippet tank(x: number)}
-  <rect {x} y="160" width="80" height="62" stroke-width="6" class="fill-card stroke-foreground" />
-  <rect x={x + 3} y="180" width="74" height="39" class="fill-sky-300" />
+  <g transform={`translate(${String(x)})`}>
+    <path d="M0,300 V480" stroke-width="42" class="stroke-foreground" />
+    <path d="M-46,208 H46 V260 A36,36 0 0 1 10,296 H-10 A36,36 0 0 1 -46,260 Z" class="fill-light" />
+    <path
+      d="M-50,170 V260 A40,40 0 0 0 -10,300 H10 A40,40 0 0 0 50,260 V170"
+      stroke-width="18"
+      stroke-linecap="round"
+      class="stroke-foreground"
+    />
+    <path d="M0,286 V480" stroke-width="20" class="stroke-light" />
+  </g>
 {/snippet}
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
-  <g
-    data-testid="tanks"
-    class="transition-opacity duration-500 motion-reduce:transition-none"
-    style:opacity={bird ? 0 : 1}
-  >
-    <!-- The pipe under the raised tank: scaled from its bottom, so it always meets the tank. -->
-    <rect
-      data-testid="pipe"
-      x="46"
-      y="122"
-      width="18"
-      height="110"
-      stroke-width="4"
-      class="origin-bottom fill-sky-300 stroke-foreground transition-transform duration-700 transform-fill motion-reduce:transition-none"
-      style:transform={high ? 'none' : `scaleY(${String(1 - RISE / 110)})`}
-    />
-    <rect x="176" y="220" width="18" height="14" stroke-width="4" class="fill-sky-300 stroke-foreground" />
-    <rect x="46" y="230" width="148" height="18" stroke-width="4" class="fill-sky-300 stroke-foreground" />
-    <g
+<svg viewBox="0 0 400 440" role="img" aria-label={label} class="size-full" data-step={step} fill="none">
+  <g data-testid="tanks" class={FADING} style:opacity={bird ? 0 : 1}>
+    <clipPath id={`${id}-above`}><rect width="400" height="346" /></clipPath>
+    <path d={PIPE} stroke-width="42" class="stroke-foreground" />
+    <g clip-path={`url(#${id}-above)`}>
+      <g
+        data-testid="raised"
+        class="transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+        style:transform={high ? `translateY(${String(-RISE)}px)` : 'none'}
+      >
+        {@render tank(80)}
+      </g>
+      {@render tank(320)}
+    </g>
+    <path d={PIPE} stroke-width="20" class="stroke-light" />
+    <Pearls
+      d={PIPE}
+      beads={8}
+      moving={playing && step === 1}
       data-testid="flow"
-      class="transition-opacity duration-300 motion-reduce:transition-none"
-      style:opacity={step === 1 ? 1 : 0}
-      style:animation-play-state={playing && step === 1 ? 'running' : 'paused'}
-    >
-      {#each Array.from({ length: DROP_COUNT }, (_, index) => index) as index (index)}
-        <circle
-          cx="55"
-          cy="239"
-          r="5"
-          class="fill-sky-700"
-          style:animation-duration={`${String(RUN_SECONDS)}s`}
-          style:animation-delay={`${String((-index * RUN_SECONDS) / DROP_COUNT)}s`}
-        />
-      {/each}
-    </g>
+      class="stroke-dark"
+      style="opacity: {step === 1 ? 1 : 0}"
+    />
+    <!-- The difference of height between the two waters. -->
     <g
-      data-testid="raised"
-      class="transition-transform duration-700 motion-reduce:transition-none"
-      style:transform={high ? `translateY(${String(-RISE)}px)` : 'none'}
+      data-testid="difference"
+      class={`stroke-foreground ${FADING}`}
+      style:opacity={high ? 1 : 0}
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     >
-      {@render tank(15)}
+      <path d="M152,78 H248 M152,208 H248" stroke-width="6" stroke-dasharray="0.1 14" />
+      <path d="M200,98 V188 M188,110 L200,96 L212,110 M188,176 L200,190 L212,176" />
     </g>
-    {@render tank(145)}
-    <line x1="5" y1="262" x2="235" y2="262" stroke-width="6" class="stroke-foreground" />
+    <text
+      x="226"
+      y="150"
+      class={`fill-foreground font-display text-[20px] font-bold ${FADING}`}
+      style:opacity={high ? 1 : 0}
+    >
+      hauteur
+    </text>
   </g>
-  <g
-    data-testid="bird"
-    class="transition-opacity duration-500 motion-reduce:transition-none"
-    style:opacity={bird ? 1 : 0}
-  >
-    <path d="M0 190 Q120 206 240 190" fill="none" stroke-width="6" class="stroke-foreground" />
-    <path d="M110 160 V196 M130 160 V196" stroke-width="4" class="stroke-foreground" />
-    <path d="M84 128 L38 150 L80 152 Z" class="fill-foreground" />
-    <ellipse cx="118" cy="132" rx="46" ry="33" class="fill-foreground" />
-    <circle cx="158" cy="100" r="22" class="fill-foreground" />
-    <path d="M178 94 L202 102 L178 108 Z" class="fill-headline" />
-    <circle cx="164" cy="95" r="4" class="fill-background" />
-    <path d="M90 126 Q112 158 138 130" fill="none" stroke-width="4" class="stroke-background" />
+  <g data-testid="bird" class={FADING} style:opacity={bird ? 1 : 0} stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-10,330 Q200,356 410,330" stroke-width="18" class="stroke-foreground" />
+    <path d="M182,270 V334 M222,270 V334" stroke-width="8" class="stroke-foreground" />
+    <path d="M150,220 L78,250 L140,258 Z" stroke-width="18" class="fill-foreground stroke-foreground" />
+    <ellipse cx="198" cy="228" rx="76" ry="56" class="fill-foreground" />
+    <circle cx="262" cy="172" r="38" class="fill-foreground" />
+    <path d="M302,166 L326,176 L302,184 Z" stroke-width="10" class="fill-light stroke-light" />
+    <circle cx="272" cy="164" r="7" class="fill-background" />
+    <path d="M152,216 Q188,270 232,224" stroke-width="8" class="stroke-background" />
   </g>
 </svg>
-
-<style>
-  circle[r='5'] {
-    animation: run linear infinite;
-    animation-play-state: inherit;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    circle[r='5'] {
-      animation-play-state: paused;
-    }
-  }
-
-  /* From under one tank to under the other. Transform only. */
-  @keyframes run {
-    to {
-      transform: translateX(130px);
-    }
-  }
-</style>

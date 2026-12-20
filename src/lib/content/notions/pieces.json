@@ -22,6 +22,10 @@
           "text": "pièces."
         }
       ],
+      "image": {
+        "name": "drill",
+        "alt": "Une perceuse sans fil ouverte : le moteur, la gâchette et des fils apparaissent dans la poignée."
+      },
       "text": "Un grille-pain, une lampe, une perceuse : une fois ouverts, ils montrent presque toujours les mêmes familles de pièces."
     },
     {

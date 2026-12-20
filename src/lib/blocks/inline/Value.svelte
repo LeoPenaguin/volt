@@ -6,7 +6,7 @@
 </script>
 
 <span
-  class="inline-block rounded-full border bg-card px-[0.6em] py-[0.08em] font-display leading-[1.15] whitespace-nowrap in-data-flat:bg-highlight in-data-flat:text-accent-foreground"
+  class="inline-block rounded-full border bg-card px-[0.6em] py-[0.08em] font-display leading-[1.15] whitespace-nowrap in-data-flat:bg-light in-data-flat:text-dark"
 >
   <span aria-hidden="true">{`${amount} ${unit}`}</span><span class="sr-only">{spokenValue(amount, unit)}</span>
 </span>

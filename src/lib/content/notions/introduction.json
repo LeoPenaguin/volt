@@ -22,6 +22,10 @@
           "text": "rarement."
         }
       ],
+      "image": {
+        "name": "switch",
+        "alt": "Un interrupteur mural carré, aux coins arrondis, imitation bois."
+      },
       "text": "Elle allume une lampe, fait tourner une perceuse, chauffe une bouilloire. Ce qui se passe entre l'interrupteur et la lampe reste caché."
     },
     {

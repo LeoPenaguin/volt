@@ -25,7 +25,7 @@ Multiplier et diviser suffisent. C'est dit dès la présentation d'introduction.
 
 Une page riche :
 
-1. En haut, une grille de cartes soignées, une par notion, visibles dès l'arrivée : une petite image, le titre, une phrase, le nombre d'écrans et le temps moyen de lecture. Pas de carte des concepts en constellation.
+1. En haut, une grille de cartes soignées, une par notion, visibles dès l'arrivée : une petite image, le titre et le temps moyen de lecture, plus une phrase de résumé quand l'écran est assez large. Toujours sur deux colonnes, téléphone compris. Pas de carte des concepts en constellation. Tout en haut, un cours à part, sans numéro et sur les deux colonnes, présente l'application et sa raison d'être.
 2. Plus bas, d'autres sections ou grilles : informations pratiques sur l'application, liens utiles, appel aux dons, et plus tard les parties pratiques (réparer, fabriquer, outils).
 
 L'accueil est plus calme visuellement que les présentations, mais en porte déjà les signes (couleurs, formes).
@@ -61,7 +61,11 @@ D'autres ressources s'y ajouteront.
 
 ## Contenu du MVP
 
-Une présentation d'introduction et douze notions. Les textes font foi dans `src/lib/content/notions/` ; l'ordre est celui de `notions.json`.
+Un cours à part sur l'application, une présentation d'introduction et douze notions. Les textes font foi dans `src/lib/content/notions/` ; l'ordre est celui de `notions.json`.
+
+### Pourquoi Volt ? (cours à part)
+
+Nos appareils sont des boîtes noires ; Volt est né de l'envie de les ouvrir. Ce que comprendre change (garder, réparer, fabriquer, racheter moins), comment se lit l'application, le projet associatif et les dons. Aucun mot technique.
 
 ### Introduction
 

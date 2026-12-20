@@ -46,7 +46,7 @@ Garder la séparation : logique pure dans `lib/`, moteur indépendant des blocs,
 | Schémas JSON du contenu, après un changement de `content/schema.ts`            | `pnpm content:schema`                                        |
 | Apps mobiles : build + synchro, build + synchro + Xcode, ouvrir Android Studio | `pnpm mobile:sync`, `pnpm mobile:ios`, `pnpm mobile:android` |
 
-Hooks (Husky) : **pre-commit** = lint + types ; **commit-msg** = commitlint ; **pre-push** = nom de branche + tests unitaires (100 %) + e2e. Ne jamais les contourner (`--no-verify`) : corriger la cause.
+Hooks (Husky) : **pre-commit** = lint + types ; **commit-msg** = commitlint ; **pre-push** = nom de branche + tests unitaires (100 %). Les e2e tournent dans la CI, sur chaque PR : ne pas fusionner avant qu'elle soit verte. Ne jamais les contourner (`--no-verify`) : corriger la cause.
 
 ## Langues
 
@@ -82,7 +82,7 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 
 ## Règles de performance
 
-- N'animer que `transform` et `opacity`. Jamais `width`, `height`, `top`, `left` ni des attributs de géométrie SVG en continu.
+- N'animer que `transform` et `opacity` (seule exception : les perles du courant, voir « Les schémas » dans la direction artistique). Aucun filtre SVG ou CSS dans un schéma. Jamais `width`, `height`, `top`, `left` ni des attributs de géométrie SVG en continu.
 - Les animations à haute fréquence ne passent pas par l'état réactif : GSAP ou références directes aux éléments.
 - Mettre en pause toute animation d'une scène hors écran.
 - `prefers-reduced-motion` : parallaxe coupée, mouvements calmés.
@@ -90,10 +90,10 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 
 ## Conventions d'interface
 
-- Mobile d'abord. Les présentations occupent toute la hauteur (`100dvh`, jamais `100vh`) et respectent `safe-area-inset-*`. Pendant une présentation : pas de barre d'onglets ni de menu, seulement une fine barre de progression et un bouton de sortie.
+- Mobile d'abord. Les présentations occupent toute la hauteur (`100dvh`, jamais `100vh`) et respectent `safe-area-inset-*`. Pendant une présentation : pas de barre d'onglets ni de menu, seulement la barre de progression, le nom du cours avec la position, et un bouton de sortie.
 - Schémas composés à la verticale (lecture de haut en bas).
 - Sombre partout, sans mode clair. Deux couches visuelles qui restent séparées dans le code : les composants d'interface (sobres et modernes : cartes à peine plus claires que le fond, filets fins, coins arrondis ; le jaune réservé à la mise en évidence, et les couleurs aux statuts info, warning, error) et le décor des présentations (la trame de points, en variations sombres des couleurs de sujet). Voir [docs/03-direction-artistique.md](docs/03-direction-artistique.md).
-- **En cours d'essai, sur tous les cours** : un cours, une couleur. Tout le cours (fond, texte, interface) est fait de nuances d'une seule couleur (`color` et `tone` dans son JSON), sans trame de points, sans contour ni ombre. Cette direction l'emporte sur la ligne précédente pour les notions qui ont une `color`. Voir « Direction à l'essai » dans la direction artistique.
+- **Les cours ont leur propre design** : trois couleurs chacun (fond, interface, clair, calculées depuis `color`, `tone`, `accent` et `light` dans son JSON), formes rondes, cartes en galet, Space Grotesk et Inter, sans trame de points ni ombre. Il l'emporte sur la ligne précédente pour les notions qui ont une `color`. Voir « Le design des cours » dans la direction artistique.
 - Interface : jetons plutôt que valeurs en dur (`frame`, `shadow-soft`, `bg-card`, `bg-highlight`, `text-error`, `fill-foreground`…), jamais `white` ou `black`. Jetons listés dans la direction artistique.
 - Les statuts ne reposent jamais sur la seule couleur : icône, motif ou bordure en plus.
 - Termes techniques écrits `[[terme]]` dans les textes, reliés au glossaire central.
