@@ -60,9 +60,9 @@ test('keeps the JSON Schemas in step with schema.ts: pnpm content:schema rewrite
 })
 
 test('finds a scene from its notion and id', () => {
-  expect(sceneExists('tension', 'water-loop')).toBe(true)
+  expect(sceneExists('tension', 'push-is-voltage')).toBe(true)
   expect(sceneExists('tension', 'nowhere')).toBe(false)
-  expect(sceneExists('nothing', 'water-loop')).toBe(false)
+  expect(sceneExists('nothing', 'push-is-voltage')).toBe(false)
 })
 
 test('cites only terms of the glossary', () => {
@@ -119,11 +119,11 @@ test('opens every notion with a sentence and ends it with a sentence that leads 
   expect(endings).toEqual([])
 })
 
-test('gives every card a picture: an existing step of a diagram, or the colours of a backdrop', () => {
-  const bare = NOTIONS.filter(({ cover, scenes }) =>
+test('gives every card a picture: an existing step of a diagram, its own colour, or those of a backdrop', () => {
+  const bare = NOTIONS.filter(({ cover, color, scenes }) =>
     cover
       ? cover.step > STEP_FEELS[cover.diagram].length
-      : !scenes.some((scene) => 'backdrop' in scene && scene.backdrop),
+      : !color && !scenes.some((scene) => 'backdrop' in scene && scene.backdrop),
   )
   expect(bare.map(({ slug }) => slug)).toEqual([])
 })

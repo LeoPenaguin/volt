@@ -2,66 +2,120 @@
   "$schema": "../notion.schema.json",
   "slug": "courant",
   "title": "Le courant (ampère)",
-  "summary": "Ce qui circule dans le circuit, compté comme le débit d’un tuyau.",
-  "cover": { "diagram": "flow-rate", "step": 2 },
+  "summary": "Ce qui circule dans le circuit, compté comme le débit d'un tuyau.",
+  "color": "#2bd9c8",
+  "tone": "deep",
+  "accent": "#002a2e",
+  "cover": {
+    "diagram": "flow-rate",
+    "step": 2
+  },
   "scenes": [
     {
       "id": "what-flows",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["current"],
-        "effects": {
-          "flow": 1
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Ce qui entre dans la lampe",
+          "strip": true
+        },
+        {
+          "text": "en ressort."
         }
-      },
-      "text": "Le [[courant]], c’est l’électricité qui circule dans un [[circuit]]. Plus il en passe, plus le courant est fort."
+      ],
+      "text": "Poussés par [la tension](tension#push-is-voltage), les électrons circulent dans la boucle. Ce mouvement s'appelle le [[courant]]."
+    },
+    {
+      "id": "in-and-out",
+      "type": "diagram",
+      "diagram": "in-and-out",
+      "label": "Une ampoule sur un fil vertical. Des électrons y entrent par le haut et en ressortent par le bas, en nombre égal.",
+      "steps": [
+        "D'un côté, des électrons entrent dans l'ampoule.",
+        "De l'autre, des électrons en ressortent.",
+        "Pendant que cinq entrent, cinq sortent. L'ampoule n'en garde aucun."
+      ]
     },
     {
       "id": "counting",
       "type": "diagram",
       "diagram": "flow-rate",
-      "label": "Un tuyau vertical barré d’un trait, où passent des gouttes, peu puis beaucoup.",
+      "label": "Un tuyau vertical barré d'un trait, où passent des gouttes, peu puis beaucoup.",
       "steps": [
         "Un tuyau, et un trait tracé en travers. On compte ce qui passe le trait en une seconde.",
-        "Peu de gouttes à chaque seconde : un petit débit. C’est un faible courant.",
-        "Beaucoup de gouttes à chaque seconde : un gros débit. C’est un fort courant."
+        "Peu de gouttes à chaque seconde : un petit débit. C'est un faible courant.",
+        "Beaucoup de gouttes à chaque seconde : un gros débit. C'est un fort courant."
       ]
     },
     {
       "id": "ampere",
       "type": "title",
-      "text": "Ce débit d’électricité se mesure en [[ampere|ampères]]. Une lampe de bureau en demande moins de {1 A}, une bouilloire environ {10 A}."
+      "text": "Ce débit se mesure en [[ampere|ampères]], notés A. Une bouilloire tire environ {10 A}."
+    },
+    {
+      "id": "milliamps",
+      "type": "title",
+      "text": "Les petits courants se comptent en millièmes : 1 000 [[milliampere|milliampères]] font un ampère. Une lampe de bureau récente tire environ {35 mA}."
+    },
+    {
+      "id": "eaten-check",
+      "type": "quiz",
+      "question": "Une ampoule allumée. Où le courant est-il le plus fort ?",
+      "choices": [
+        {
+          "text": "Avant l'ampoule : elle en consomme une partie."
+        },
+        {
+          "text": "Après l'ampoule."
+        },
+        {
+          "text": "Partout pareil.",
+          "correct": true
+        }
+      ],
+      "explanation": "Dans une boucle simple, le courant est le même partout. Autant d'électrons entrent dans l'ampoule qu'il en sort : elle ne les « mange » pas."
+    },
+    {
+      "id": "which-way",
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Dans quel sens ?"
+        },
+        {
+          "kind": "text",
+          "text": "Sur les schémas, le courant va du plus vers le moins. Les électrons, eux, vont dans l'autre sens : une convention fixée avant leur découverte, sans effet sur le reste."
+        }
+      ]
     },
     {
       "id": "same-everywhere",
       "type": "title",
-      "backdrop": {
-        "subjects": ["current"],
-        "effects": {
-          "flow": 1
-        }
-      },
-      "text": "Dans une boucle simple, le courant est le même partout. Autant d’électricité entre dans l’ampoule qu’il en sort : elle ne le « mange » pas.",
-      "note": {
-        "label": "Alors, que consomme l’ampoule ?",
-        "text": "L’énergie que le courant transporte, pas le courant lui-même. Comme un moulin prend la force de l’eau sans la boire."
-      }
+      "text": "Ce que l'ampoule prend, c'est l'[[energie|énergie]] que le courant transporte. Comme un moulin prend la force de l'eau ==sans la boire==."
     },
     {
       "id": "what-sets-it",
       "type": "title",
-      "backdrop": {
-        "subjects": ["voltage", "resistance"],
-        "effects": {
-          "slope": 1,
-          "flow": 0.5
-        }
-      },
-      "text": "Le courant dépend de deux choses : ce qui pousse, et ce qui freine. La poussée, c’est [la tension](tension#push-is-voltage). Le frein, c’est la [[resistance|résistance]].",
+      "text": "Le courant dépend de ce qui pousse, [la tension](tension#push-is-voltage), et de ce qui freine : la [[resistance|résistance]], le cours suivant.",
       "note": {
         "label": "La formule",
-        "text": "Courant = tension ÷ résistance. En symboles : I = U ÷ R. Le I vient d’« intensité », l’autre nom du courant."
-      },
+        "text": "Courant = tension ÷ résistance. En symboles : I = U ÷ R. Le I vient d'« intensité », l'autre nom du courant."
+      }
+    },
+    {
+      "id": "wire-sizes",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Gros courant,",
+          "strip": true
+        },
+        {
+          "text": "gros fil."
+        }
+      ],
+      "text": "Le câble d'un four est plus épais que celui d'une lampe. Un fil trop fin pour son courant chauffe.",
       "home": "Voir les notions"
     }
   ]

@@ -1,36 +1,64 @@
 {
   "$schema": "../notion.schema.json",
   "slug": "energie",
-  "title": "L’énergie (wattheure)",
-  "summary": "La puissance multipliée par le temps : ce que compte la facture.",
-  "cover": { "diagram": "bucket", "step": 2 },
+  "title": "L'énergie (wattheure)",
+  "summary": "La puissance multipliée par le temps : ce que comptent la facture et les batteries.",
+  "color": "#4d9dff",
+  "tone": "deep",
+  "accent": "#00184a",
+  "cover": {
+    "diagram": "bucket",
+    "step": 2
+  },
   "scenes": [
+    {
+      "id": "box-and-hairdryer",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Une box de 10 watts,",
+          "strip": true
+        },
+        {
+          "text": "autant qu'un"
+        },
+        {
+          "text": "sèche-cheveux."
+        }
+      ],
+      "text": "Allumée toute l'année, elle utilise autant qu'un sèche-cheveux de {2 kW} sept minutes par jour. Le temps compte autant que la puissance."
+    },
+    {
+      "id": "same-total",
+      "type": "diagram",
+      "diagram": "two-buckets",
+      "label": "Deux robinets au-dessus de deux seaux : un filet d'eau continu pour la box, un gros jet de temps en temps pour le sèche-cheveux. Les deux seaux se remplissent autant.",
+      "steps": [
+        "L'eau, c'est l'énergie. La box : un filet qui ne s'arrête jamais. Le sèche-cheveux : un gros jet, sept minutes par jour.",
+        "Six mois plus tard, les deux seaux en sont au même point.",
+        "Au bout d'un an, presque autant d'énergie des deux côtés."
+      ]
+    },
     {
       "id": "total",
       "type": "title",
-      "backdrop": {
-        "subjects": ["power", "energy"],
-        "effects": {
-          "bulge": 1
-        }
-      },
-      "text": "La [[puissance]] dit à quel rythme un appareil utilise l’énergie. L’[[energie|énergie]], c’est le total, une fois le temps passé."
+      "text": "La [[puissance]] dit à quel rythme un appareil utilise l'[[energie|énergie]]. L'énergie utilisée, c'est le total, une fois le temps passé."
     },
     {
       "id": "filling-up",
       "type": "diagram",
       "diagram": "bucket",
-      "label": "Un robinet ouvert au-dessus d’un seau, qui se remplit peu à peu.",
+      "label": "Un robinet ouvert au-dessus d'un seau, qui se remplit peu à peu.",
       "steps": [
-        "Un robinet coule dans un seau. La force avec laquelle il coule, c’est la puissance.",
-        "Au bout d’une heure, le seau s’est un peu rempli.",
-        "Au bout de trois heures, trois fois plus. Ce qui s’est accumulé, c’est l’énergie."
+        "Un robinet remplit un seau. Ici, l'eau représente l'énergie, et la force du robinet, la puissance de l'appareil.",
+        "Au bout d'une heure, le seau s'est un peu rempli.",
+        "Au bout de trois heures, trois fois plus. Ce qui s'est accumulé, c'est l'énergie utilisée."
       ]
     },
     {
       "id": "watt-hour",
       "type": "title",
-      "text": "L’énergie se compte en [[wattheure|wattheures]] : des watts pendant des heures. Une ampoule de {10 W} allumée {3 h} :\n10 × 3 = {30 Wh}",
+      "text": "L'énergie se compte en [[wattheure|wattheures]] : des watts pendant des heures. Une ampoule de {10 W} allumée {3 h} :\n10 × 3 = {30 Wh}",
       "note": {
         "label": "La formule",
         "text": "Énergie = puissance × durée. En symboles : E = P × t."
@@ -39,7 +67,25 @@
     {
       "id": "kilowatt-hour",
       "type": "title",
-      "text": "Pour les gros chiffres, on compte par milliers : 1 000 wattheures font un [[kilowattheure]], noté kWh. C’est l’unité de la facture d’électricité."
+      "text": "Pour les gros chiffres, on compte par milliers : 1 000 wattheures font un [[kilowattheure]], noté kWh. C'est l'unité de la facture d'électricité."
+    },
+    {
+      "id": "kwh-check",
+      "type": "quiz",
+      "question": "« 2 kW » sur un sèche-cheveux, « kWh » sur une facture. Que disent-ils ?",
+      "choices": [
+        {
+          "text": "La même chose, écrite deux fois."
+        },
+        {
+          "text": "Le kW dit à quel rythme ; le kWh, combien au total.",
+          "correct": true
+        },
+        {
+          "text": "Le kWh est une vitesse : des kilowatts par heure."
+        }
+      ],
+      "explanation": "Un kWh, c'est un kilowatt pendant une heure : une multiplication, pas une division. L'écriture « kW/h », fréquente, est fausse."
     },
     {
       "id": "try-appliance",
@@ -64,27 +110,9 @@
       ]
     },
     {
-      "id": "small-but-long",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["power", "energy"],
-        "effects": {
-          "bulge": 1
-        },
-        "size": 0.6
-      },
-      "text": "Une box internet de {10 W}, allumée toute l’année : environ {88 kWh}. Presque autant qu’un sèche-cheveux de {2 kW}, dix minutes par jour."
-    },
-    {
       "id": "batteries",
       "type": "title",
-      "backdrop": {
-        "subjects": ["energy"],
-        "effects": {
-          "bulge": 1.5
-        }
-      },
-      "text": "Une batterie stocke de l’énergie, comptée en wattheures elle aussi. Celle d’un téléphone : environ {15 Wh}. Celle d’un vélo électrique : environ {500 Wh}.",
+      "text": "Une batterie stocke de l'énergie, en wattheures elle aussi : environ {15 Wh} pour un téléphone, {500 Wh} pour un vélo électrique. Une pile se jette vide ; une batterie ==se recharge==.",
       "home": "Voir les notions"
     }
   ]

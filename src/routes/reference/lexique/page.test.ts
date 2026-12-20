@@ -1,7 +1,7 @@
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { expect, test } from 'vitest'
-import { sortedTerms } from '#lib/content/glossary.ts'
+import { expect, onTestFinished, test } from 'vitest'
+import { sortedTerms, TERMS } from '#lib/content/glossary.ts'
 import Page from './+page.svelte'
 
 test('lists the terms in alphabetical order, with their definition', async () => {
@@ -16,6 +16,10 @@ test('lists the terms in alphabetical order, with their definition', async () =>
 })
 
 test('links each explained term back to its scene, and leaves the others without a link', async () => {
+  onTestFinished(() => {
+    delete TERMS.unexplained
+  })
+  TERMS.unexplained = { label: 'Inexpliqué', definition: 'Un mot sans scène.' }
   await render(Page)
   for (const [id, { explained }] of sortedTerms()) {
     const links = page.elementLocator(document.getElementById(id)!).getByRole('link')

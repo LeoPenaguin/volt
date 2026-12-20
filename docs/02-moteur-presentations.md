@@ -28,7 +28,7 @@ Six types de scène existent : `title` (texte, note en marge facultative, fond d
 
 ### La carte de l'accueil
 
-- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre des points aux couleurs des sujets de la notion (`src/lib/blocks/Cover.svelte`).
+- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre des points de la couleur de la notion (`color`) ou, si elle n'en a pas, aux couleurs de ses sujets (`src/lib/blocks/Cover.svelte`).
 - Nombre d'écrans et temps moyen : calculés depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrits à la main. Le temps compte 200 mots par minute, notes comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
 
 ### Le schéma
@@ -98,7 +98,7 @@ Une scène `poster`, pour les moments forts. À l'essai sur la notion tension, v
 - `lines` : une à cinq lignes de quelques mots, sans balise. Chacune remplit la largeur ; avec `"strip": true`, c'est une petite bande tapée à la machine.
 - `image`, facultative : `name` (un fichier de `src/lib/content/images/`, sans extension), `alt`, et `shape`, la forme derrière elle (`circle`, `burst` ou `slab`). Elle prend la place laissée par le texte.
 - `text`, `note` et `home`, facultatifs.
-- Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat.
+- Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat. `tone` dit si elle sert de fond (`bright`) ou de couleur vive sur un fond sombre (`deep`), et `accent`, facultatif, fixe la seconde couleur : l'encre en `bright`, le fond en `deep`.
 
 ## La slide
 
@@ -123,6 +123,7 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 - Une scène `quiz` : une question, de deux à six choix (`{ "text": "…", "correct": true }` pour chaque bonne réponse), une explication montrée après validation.
 - Une seule bonne réponse donne des boutons radio, plusieurs donnent des cases à cocher ; la consigne le dit (« Une seule réponse », « Plusieurs réponses possibles »).
 - Après « Valider », chaque choix porte une icône et un texte pour les lecteurs d'écran : bonne réponse, mauvaise réponse, réponse attendue. Le verdict et l'explication sont annoncés par une région `aria-live`. « Réessayer » remet tout à zéro.
+- Un schéma qui montre la réponse vient dans une scène `diagram` juste après : une question répondue remplit déjà un petit écran.
 - Le test d'intégrité vérifie que chaque question a au moins une bonne réponse.
 
 ## Trois étages
@@ -167,7 +168,7 @@ Les textes des scènes (titres, notes, légendes de schéma) acceptent six balis
 | `{1,5 V}`                          | valeur avec unité, lue en toutes lettres (« 1,5 volt ») ; milliers séparés par une espace fine insécable (`\u202f`) |
 | `[la tension](tension#water-loop)` | lien vers une scène d'une notion                                                                                    |
 
-Un retour à la ligne (`\n`) dans le texte d'une scène titre passe à la ligne à l'écran ; une espace insécable (`\u00a0`) garde un calcul d'un seul tenant.
+Un retour à la ligne (`\n`) dans le texte d'une scène titre passe à la ligne à l'écran ; une espace insécable (`\u00a0`) garde un calcul d'un seul tenant. Les espaces de la ponctuation française, des milliers et des unités sont rendues insécables à l'affichage : les écrire normalement.
 
 Un test d'intégrité (`src/lib/content/notions.test.ts`) vérifie que chaque terme, unité et lien cité existe.
 

@@ -1,14 +1,29 @@
 {
   "$schema": "../notion.schema.json",
   "slug": "etages",
-  "title": "Les étages de l’électronique",
+  "title": "Les étages de l'électronique",
   "summary": "Du fil électrique au logiciel : cinq étages, chacun bâti sur celui du dessous.",
-  "cover": { "diagram": "layers", "step": 4 },
+  "color": "#a07bff",
+  "tone": "bright",
+  "accent": "#170540",
+  "cover": {
+    "diagram": "layers",
+    "step": 4
+  },
   "scenes": [
     {
       "id": "not-the-same-floor",
-      "type": "title",
-      "text": "Une lampe de poche, un ventilateur, un téléphone. Tous marchent à l’électricité, mais pas au même étage."
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Grille-pain, ventilateur,",
+          "strip": true
+        },
+        {
+          "text": "téléphone."
+        }
+      ],
+      "text": "Tous marchent à l'électricité, mais pas au même étage."
     },
     {
       "id": "five-floors",
@@ -16,11 +31,11 @@
       "diagram": "layers",
       "label": "Cinq étages empilés, de bas en haut : électrique, électromécanique, électronique, numérique, logiciel.",
       "steps": [
-        "En bas, l’électrique : des fils, une pile, une ampoule. Le [[courant]] passe, ou il ne passe pas.",
-        "Au-dessus, l’électromécanique : le courant fait bouger quelque chose. Un moteur tourne, une sonnette sonne.",
-        "Puis l’électronique : de petites pièces dosent le courant, au lieu de seulement l’allumer ou l’éteindre.",
-        "Le numérique : des milliards d’interrupteurs minuscules, qui ne connaissent que deux états. Allumé, éteint.",
-        "Tout en haut, le logiciel : une suite d’instructions qui dit au numérique quoi faire."
+        "En bas, l'électrique : des fils, un interrupteur, un élément chauffant. Le [[courant]] passe, ou il ne passe pas.",
+        "Au-dessus, l'électromécanique : le courant fait bouger quelque chose. Un [[moteur]] tourne, un thermostat claque.",
+        "Puis l'électronique : de petites pièces, les [[transistor|transistors]], commandent un courant par un autre. Elles le dosent, au lieu de seulement l'allumer.",
+        "Le numérique : des milliards de transistors minuscules, qui ne connaissent que deux états. Oui, non.",
+        "Tout en haut, le logiciel : une suite d'instructions qui dit au numérique quoi faire."
       ]
     },
     {
@@ -29,16 +44,53 @@
       "text": "Chaque étage est fait de celui du dessous. Un téléphone contient aussi des fils, et un petit moteur : celui qui vibre."
     },
     {
+      "id": "floor-check",
+      "type": "quiz",
+      "question": "Une bouilloire qui s'arrête seule quand l'eau bout, avec un « clac ». À quel étage ?",
+      "choices": [
+        {
+          "text": "Électrique"
+        },
+        {
+          "text": "Électromécanique",
+          "correct": true
+        },
+        {
+          "text": "Numérique"
+        }
+      ],
+      "explanation": "Une lame de métal se courbe sous la chaleur et ouvre le contact d'un coup : c'est le clac. Une pièce qui bouge, rien d'électronique."
+    },
+    {
       "id": "everyday-floors",
-      "type": "title",
-      "text": "Une lampe de poche reste en bas. Un ventilateur monte d’un étage. Un téléphone les occupe tous."
+      "type": "diagram",
+      "diagram": "everyday-floors",
+      "label": "Les cinq étages de l'électronique. Un grille-pain, un ventilateur, une lampe de poche et un téléphone y prennent place.",
+      "steps": [
+        "Un vieux grille-pain reste en bas.",
+        "Un ventilateur monte d'un étage.",
+        "Une lampe de poche à [[led|LED]] atteint l'électronique.",
+        "Un téléphone occupe tous les étages."
+      ]
     },
     {
       "id": "scope",
-      "type": "title",
-      "text": "Volt explique en détail les trois premiers étages. Le numérique et le logiciel sont là pour situer, sans plus.",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "La suite :",
+          "strip": true
+        },
+        {
+          "text": "monter"
+        },
+        {
+          "text": "les étages."
+        }
+      ],
+      "text": "Volt explique les trois premiers étages ; le numérique et le logiciel servent à situer. Un montage Arduino part de l'électronique et monte jusqu'au logiciel.",
       "note": {
-        "label": "Pourquoi s’arrêter là ?",
+        "label": "Pourquoi s'arrêter là ?",
         "text": "Les deux derniers étages reposent sur les trois premiers. Les comprendre suffit pour ouvrir, réparer ou fabriquer la plupart des appareils."
       },
       "home": "Voir les notions"

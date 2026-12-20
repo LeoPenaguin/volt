@@ -1,0 +1,106 @@
+{
+  "$schema": "../notion.schema.json",
+  "slug": "pieces",
+  "title": "Ouvrir un appareil",
+  "summary": "Sous la coque, presque toujours les mêmes familles de pièces.",
+  "color": "#45e35f",
+  "tone": "deep",
+  "accent": "#032608",
+  "scenes": [
+    {
+      "id": "inside-intro",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Sous la coque,",
+          "strip": true
+        },
+        {
+          "text": "peu de"
+        },
+        {
+          "text": "pièces."
+        }
+      ],
+      "text": "Un grille-pain, une lampe, une perceuse : une fois ouverts, ils montrent presque toujours les mêmes familles de pièces."
+    },
+    {
+      "id": "unplug-first",
+      "type": "title",
+      "text": "D'abord, ==débrancher==. Certaines pièces gardent une charge après : les [[condensateur|condensateurs]], de petites réserves d'électricité. Ceux d'un micro-ondes restent dangereux longtemps : il ne s'ouvre pas."
+    },
+    {
+      "id": "way-in",
+      "type": "title",
+      "text": "Le [[cordon]] amène le secteur : deux fils, parfois un troisième, vert et jaune, pour la terre. Puis l'interrupteur, et souvent un [[fusible]] qui protège l'appareil."
+    },
+    {
+      "id": "heating-parts",
+      "type": "title",
+      "text": "Dans ce qui chauffe, un fil résistant, enroulé ou plié : l'[[element-chauffant|élément chauffant]]. Près de lui, un [[thermostat]] coupe le courant quand il fait assez chaud."
+    },
+    {
+      "id": "electromagnet",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Un fil enroulé",
+          "strip": true
+        },
+        {
+          "text": "devient"
+        },
+        {
+          "text": "aimant."
+        }
+      ],
+      "text": "Traversée par un courant, une bobine de fil attire le fer : c'est un [[electroaimant|électroaimant]]. Le courant coupé, l'aimant disparaît."
+    },
+    {
+      "id": "motor",
+      "type": "title",
+      "text": "Un [[moteur]], ce sont des électroaimants qui s'attirent et se repoussent tour à tour, et font tourner un axe. Perceuse, ventilateur, machine à coudre : tous en ont un."
+    },
+    {
+      "id": "hairdryer-check",
+      "type": "quiz",
+      "question": "Un sèche-cheveux souffle de l'air chaud. Quelles pièces contient-il ?",
+      "choices": [
+        {
+          "text": "Un élément chauffant",
+          "correct": true
+        },
+        {
+          "text": "Un moteur",
+          "correct": true
+        },
+        {
+          "text": "Une sécurité contre la surchauffe",
+          "correct": true
+        },
+        {
+          "text": "Un transformateur"
+        }
+      ],
+      "explanation": "Un élément chauffant, un moteur qui fait tourner l'hélice, une sécurité qui coupe s'il chauffe trop. Pas de transformateur : il marche directement sur le secteur."
+    },
+    {
+      "id": "circuit-board",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Une plaque verte,",
+          "strip": true
+        },
+        {
+          "text": "des pièces"
+        },
+        {
+          "text": "minuscules."
+        }
+      ],
+      "text": "C'est une [[carte-electronique|carte électronique]] : elle dose et commande le courant. Ses pièces ont leur étage, dans [les étages](etages#five-floors).",
+      "home": "Voir les notions"
+    }
+  ]
+}

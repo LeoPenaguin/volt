@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { isKnownUnit, parseRichText, spokenValue } from './richText'
+import { groupUnbroken, isKnownUnit, parseRichText, spokenValue, type Segment } from './richText'
 
 describe('parseRichText', () => {
   test('keeps plain text as one segment', () => {
@@ -40,6 +40,45 @@ describe('parseRichText', () => {
       { type: 'link', label: 'le circuit', notion: 'tension', scene: 'water-loop' },
       { type: 'text', text: '.' },
     ])
+  })
+})
+
+describe('French typography', () => {
+  test('keeps double punctuation and quotes with their words', () => {
+    expect(parseRichText('Sûr ? « Oui » : voilà.')).toEqual([
+      { type: 'text', text: 'Sûr\u00a0? «\u00a0Oui\u00a0»\u00a0: voilà.' },
+    ])
+  })
+
+  test('keeps a number in one piece, with its unit', () => {
+    expect(parseRichText('2 000 W, 10 % et 5 heures')).toEqual([
+      { type: 'text', text: '2\u00a0000\u00a0W, 10\u00a0% et 5 heures' },
+    ])
+  })
+})
+
+describe('groupUnbroken', () => {
+  const textOf = (segment: Segment) => {
+    if (segment.type === 'value') return segment.amount
+    return 'label' in segment ? segment.label : segment.text
+  }
+  const textsOf = (text: string) => groupUnbroken(parseRichText(text)).map((group) => group.map(textOf))
+
+  test('keeps a term with the letters and marks it touches', () => {
+    expect(textsOf("C'est l'[[volt]], ou [[watt]].")).toEqual([
+      ["C'est "],
+      ["l'", 'volt', ','],
+      [' ou '],
+      ['watt', '.'],
+    ])
+  })
+
+  test('keeps two boxes together when nothing but a mark stands between them', () => {
+    expect(textsOf('{1 V}/{2 V} ici')).toEqual([['1', '/', '2'], [' ici']])
+  })
+
+  test('leaves highlights and plain text alone', () => {
+    expect(textsOf('Un ==mot==, seul')).toEqual([['Un '], ['mot'], [', seul']])
   })
 })
 

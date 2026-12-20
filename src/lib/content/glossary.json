@@ -1,9 +1,25 @@
 {
   "$schema": "./glossary.schema.json",
   "terms": {
+    "charge": {
+      "label": "Charge électrique",
+      "definition": "Ce que portent les grains minuscules de toute matière. Il en existe deux sortes, positive et négative.",
+      "explained": {
+        "notion": "electricite",
+        "scene": "tiny-charges"
+      }
+    },
+    "electron": {
+      "label": "Électron",
+      "definition": "Une charge négative minuscule. Dans un métal, les électrons se déplacent librement : ce sont eux qui circulent dans un fil.",
+      "explained": {
+        "notion": "electricite",
+        "scene": "free-electrons"
+      }
+    },
     "tension": {
       "label": "Tension",
-      "definition": "La poussée qui fait circuler le courant dans un circuit. Elle se mesure en volts.",
+      "definition": "La poussée qui fait circuler le courant, toujours mesurée entre deux points, comme les deux bornes d'une pile. Elle se mesure en volts.",
       "explained": {
         "notion": "tension",
         "scene": "push-is-voltage"
@@ -30,12 +46,12 @@
       "definition": "Ce qui ouvre ou ferme la boucle d’un circuit. Ouvert, plus rien ne circule.",
       "explained": {
         "notion": "circuit",
-        "scene": "switch"
+        "scene": "closing-the-loop"
       }
     },
     "courant": {
       "label": "Courant",
-      "definition": "L’électricité qui circule dans un circuit. Il se mesure en ampères.",
+      "definition": "Les charges électriques qui circulent dans un circuit. Il se mesure en ampères.",
       "explained": {
         "notion": "courant",
         "scene": "what-flows"
@@ -83,7 +99,11 @@
     },
     "led": {
       "label": "LED",
-      "definition": "Une petite lampe électronique qui éclaire beaucoup en consommant peu. Elle ne supporte qu’un faible courant."
+      "definition": "Une petite lampe électronique qui éclaire beaucoup en consommant peu.",
+      "explained": {
+        "notion": "etages",
+        "scene": "everyday-floors"
+      }
     },
     "puissance": {
       "label": "Puissance",
@@ -103,10 +123,10 @@
     },
     "energie": {
       "label": "Énergie",
-      "definition": "Ce qu’un appareil a utilisé au total : sa puissance multipliée par le temps. Elle se compte en wattheures.",
+      "definition": "Ce que l'électricité transporte : de quoi chauffer, éclairer, faire tourner. Elle se compte en wattheures.",
       "explained": {
-        "notion": "energie",
-        "scene": "total"
+        "notion": "electricite",
+        "scene": "energy-carrier"
       }
     },
     "wattheure": {
@@ -146,7 +166,7 @@
       "definition": "Un raccourci sans frein pour le courant. Il devient énorme et fait chauffer les fils.",
       "explained": {
         "notion": "securite",
-        "scene": "short"
+        "scene": "shortcut"
       }
     },
     "fusible": {
@@ -170,7 +190,7 @@
       "definition": "Un dispositif qui coupe le courant dès qu’une partie s’échappe du circuit, par exemple à travers un corps.",
       "explained": {
         "notion": "securite",
-        "scene": "protections"
+        "scene": "earth"
       }
     },
     "hertz": {
@@ -179,6 +199,150 @@
       "explained": {
         "notion": "continu-alternatif",
         "scene": "hertz"
+      }
+    },
+    "borne": {
+      "label": "Borne",
+      "definition": "Chacun des deux points d'une pile ou d'une batterie, le plus et le moins, entre lesquels se mesure sa tension.",
+      "explained": {
+        "notion": "tension",
+        "scene": "two-points"
+      }
+    },
+    "milliampere": {
+      "label": "Milliampère",
+      "definition": "Un millième d'ampère, noté mA. L'unité des petits courants.",
+      "explained": {
+        "notion": "courant",
+        "scene": "milliamps"
+      }
+    },
+    "kilowatt": {
+      "label": "Kilowatt",
+      "definition": "Mille watts, notés kW.",
+      "explained": {
+        "notion": "puissance",
+        "scene": "on-labels"
+      }
+    },
+    "element-chauffant": {
+      "label": "Élément chauffant",
+      "definition": "Un fil très résistant qui chauffe exprès quand le courant le traverse, comme dans un grille-pain ou une bouilloire.",
+      "explained": {
+        "notion": "resistance",
+        "scene": "heat"
+      }
+    },
+    "transformateur": {
+      "label": "Transformateur",
+      "definition": "Deux bobines de fil autour d'un noyau de fer, qui changent la tension d'un courant alternatif.",
+      "explained": {
+        "notion": "continu-alternatif",
+        "scene": "why-alternating"
+      }
+    },
+    "secteur": {
+      "label": "Secteur",
+      "definition": "Le réseau électrique des prises : en France, 230 volts alternatifs à 50 hertz.",
+      "explained": {
+        "notion": "continu-alternatif",
+        "scene": "mains"
+      }
+    },
+    "surcharge": {
+      "label": "Surcharge",
+      "definition": "Trop d'appareils qui tirent du courant en même temps sur la même ligne. Le disjoncteur la coupe.",
+      "explained": {
+        "notion": "securite",
+        "scene": "protections"
+      }
+    },
+    "terre": {
+      "label": "Terre",
+      "definition": "Le fil vert et jaune, relié au sol, qui emmène le courant qui s'échapperait par la carcasse d'un appareil.",
+      "explained": {
+        "notion": "securite",
+        "scene": "earth"
+      }
+    },
+    "electrisation": {
+      "label": "Électrisation",
+      "definition": "Une blessure causée par un courant qui traverse le corps. Quand elle tue, on parle d'électrocution.",
+      "explained": {
+        "notion": "securite",
+        "scene": "body"
+      }
+    },
+    "milliampere-heure": {
+      "label": "Milliampère-heure",
+      "definition": "Noté mAh : la quantité de charges qu'une batterie peut fournir. Ce n'est pas une énergie, qui dépend aussi de la tension.",
+      "explained": {
+        "notion": "etiquette",
+        "scene": "mah"
+      }
+    },
+    "double-isolation": {
+      "label": "Double isolation",
+      "definition": "Un appareil entouré de deux couches d'isolant, signalé par un carré dans un carré. Il n'a pas besoin de la terre.",
+      "explained": {
+        "notion": "etiquette",
+        "scene": "label-symbols"
+      }
+    },
+    "condensateur": {
+      "label": "Condensateur",
+      "definition": "Une pièce qui garde une petite réserve d'électricité, parfois longtemps après le débranchement.",
+      "explained": {
+        "notion": "pieces",
+        "scene": "unplug-first"
+      }
+    },
+    "cordon": {
+      "label": "Cordon",
+      "definition": "Le câble qui relie un appareil à la prise.",
+      "explained": {
+        "notion": "pieces",
+        "scene": "way-in"
+      }
+    },
+    "thermostat": {
+      "label": "Thermostat",
+      "definition": "Une pièce qui coupe le courant quand la température voulue est atteinte, et le rétablit quand elle baisse.",
+      "explained": {
+        "notion": "pieces",
+        "scene": "heating-parts"
+      }
+    },
+    "electroaimant": {
+      "label": "Électroaimant",
+      "definition": "Une bobine de fil qui devient un aimant quand le courant la traverse.",
+      "explained": {
+        "notion": "pieces",
+        "scene": "electromagnet"
+      }
+    },
+    "moteur": {
+      "label": "Moteur",
+      "definition": "Des électroaimants qui s'attirent et se repoussent tour à tour pour faire tourner un axe.",
+      "explained": {
+        "notion": "pieces",
+        "scene": "motor"
+      }
+    },
+    "carte-electronique": {
+      "label": "Carte électronique",
+      "definition": "Une plaque, souvent verte, qui porte et relie des composants électroniques.",
+      "explained": {
+        "notion": "pieces",
+        "scene": "circuit-board"
+      }
+    },
+    "transistor": {
+      "label": "Transistor",
+      "definition": "Un composant électronique qui commande un courant par un autre, comme un interrupteur ou un robinet piloté.",
+      "explained": {
+        "notion": "etages",
+        "scene": "five-floors"
       }
     }
   }

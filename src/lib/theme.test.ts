@@ -43,6 +43,11 @@ test('turns a notion around in the deep tone: a dark shade as the paper, a light
   expect(contrast(value('paper'), value('ink'))).toBeGreaterThanOrEqual(10)
 })
 
+test('takes the second colour of the pair as given: the ink when bright, the paper when deep', () => {
+  expect(themeOf({ color: '#b8f03c', accent: '#1f3000' })).toContain('--paper: #b8f03c; --ink: #1f3000')
+  expect(themeOf({ color: '#b48cff', tone: 'deep', accent: '#1d0b36' })).toContain('--paper: #1d0b36')
+})
+
 test('lightens a colour too dark to strike on its deep paper', () => {
   expect(themeOf({ color: '#2340ff', tone: 'deep' })).not.toContain('--headline: #2340ff')
 })

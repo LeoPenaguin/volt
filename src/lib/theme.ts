@@ -40,28 +40,31 @@ function vividOf(color: Color): Color {
 }
 
 export const TONES = ['bright', 'deep'] as const
-type Colors = { color?: string; tone?: (typeof TONES)[number] }
+type Colors = { color?: string; tone?: (typeof TONES)[number]; accent?: string }
 
 // The style to set on an element that wears data-flat. lift: what cards are tinted with, away from the ink, so that
-// text reads even better on them.
-export function themeOf({ color, tone }: Colors): string | undefined {
+// text reads even better on them. accent: the other colour of the pair, the ink when bright, the paper when deep;
+// without it, worked out from the first.
+export function themeOf({ color, tone, accent }: Colors): string | undefined {
   if (color === undefined) return undefined
-  return tone === 'deep' ? deep(color) : bright(color)
+  return tone === 'deep' ? deep(color, accent) : bright(color, accent)
 }
 
 // The colour itself as the paper.
-function bright(color: string): string {
+function bright(color: string, accent?: string): string {
   const dark = contrast(color, hexOf(BLACK)) >= contrast(color, hexOf(WHITE))
-  const ink = dark
-    ? shadeOn(color, vividOf(parseColor(color)), BLACK, INK_CONTRAST)
-    : shadeOn(color, parseColor(color), WHITE, INK_CONTRAST)
+  const ink =
+    accent ??
+    (dark
+      ? shadeOn(color, vividOf(parseColor(color)), BLACK, INK_CONTRAST)
+      : shadeOn(color, parseColor(color), WHITE, INK_CONTRAST))
   return `--paper: ${color}; --ink: ${ink}; --lift: ${hexOf(dark ? WHITE : BLACK)}`
 }
 
 // The other way round: a very dark shade as the paper, a light tint to read, and the colour itself where it strikes
 // (titles, buttons, shapes), lightened only if it does not read.
-function deep(color: string): string {
-  const paper = hexOf(mix(vividOf(parseColor(color)), BLACK, DEEP_BLACK_SHARE))
+function deep(color: string, accent?: string): string {
+  const paper = accent ?? hexOf(mix(vividOf(parseColor(color)), BLACK, DEEP_BLACK_SHARE))
   const ink = shadeOn(paper, parseColor(color), WHITE, DEEP_INK_CONTRAST)
   const strong = shadeOn(paper, parseColor(color), WHITE, INK_CONTRAST)
   return `--paper: ${paper}; --ink: ${ink}; --lift: ${color}; --headline: ${strong}; --highlight: ${strong}; --shape: ${strong}`

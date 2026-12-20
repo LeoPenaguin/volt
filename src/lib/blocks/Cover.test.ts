@@ -25,3 +25,9 @@ test('shows dots in the colours of the subjects without a diagram', async () => 
   expect(getComputedStyle(dots).backgroundImage).toContain('linear-gradient')
   expect(screen.container.querySelector('[data-step]')).toBeNull()
 })
+
+test('shows dots in the colour of the notion when it has one', async () => {
+  const scenes: Notion['scenes'] = [{ id: 'a', type: 'title', text: 'a' }]
+  const screen = await render(Cover, { notion: { ...NOTION, color: '#ffa62b', scenes } })
+  expect(getComputedStyle(screen.getByTestId('dots').element()).backgroundImage).toContain('linear-gradient')
+})

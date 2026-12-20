@@ -27,32 +27,32 @@ test('presents the notion scene by scene', async () => {
   const notion = findNotion('introduction')!
   await render(Page, { props: { data: { notion }, params: { slug: 'introduction' } } })
   await expect.element(page.getByRole('heading', { level: 1, name: 'Introduction' })).toBeInTheDocument()
-  await expect.element(page.getByText("L'électricité est partout. On la voit rarement.")).toBeVisible()
+  await expect.element(page.getByText("L'électricité est partout.")).toBeVisible()
   await expect.element(page.getByText('Et les formules ?')).toBeInTheDocument()
   await expect
-    .element(page.getByRole('link', { name: 'Cours suivant : Les étages de l’électronique' }))
+    .element(page.getByRole('link', { name: "Cours suivant : Qu'est-ce que l'électricité ?" }))
     .toBeInTheDocument()
 })
 
 test('follows the notion on screen in the address and the tab title', async () => {
   await render(Page, { props: { data: { notion: findNotion('introduction')! }, params: { slug: 'introduction' } } })
   document.querySelector('section#start-anywhere')!.scrollIntoView({ block: 'end' })
-  document.querySelector('[data-notion="etages"] > section')!.scrollIntoView()
+  document.querySelector('[data-notion="electricite"] > section')!.scrollIntoView()
   await vi.waitFor(() => {
-    expect(goto).toHaveBeenCalledWith('/notion/etages', { state: {}, shallow: true, replace: true })
+    expect(goto).toHaveBeenCalledWith('/notion/electricite', { state: {}, shallow: true, replace: true })
   })
   await vi.waitFor(() => {
-    expect(document.title).toBe('Les étages de l’électronique · Volt')
+    expect(document.title).toBe("Qu'est-ce que l'électricité ? · Volt")
   })
 })
 
 test('keeps the address when it already names the notion on screen', async () => {
-  history.replaceState(null, '', '/notion/etages#layers-intro')
+  history.replaceState(null, '', '/notion/electricite#door-spark')
   vi.mocked(goto).mockClear()
   await render(Page, { props: { data: { notion: findNotion('introduction')! }, params: { slug: 'introduction' } } })
-  document.querySelector('[data-notion="etages"] > section')!.scrollIntoView()
+  document.querySelector('[data-notion="electricite"] > section')!.scrollIntoView()
   await vi.waitFor(() => {
-    expect(document.title).toBe('Les étages de l’électronique · Volt')
+    expect(document.title).toBe("Qu'est-ce que l'électricité ? · Volt")
   })
   expect(goto).not.toHaveBeenCalled()
   history.replaceState(null, '', '/')

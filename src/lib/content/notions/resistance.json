@@ -3,18 +3,35 @@
   "slug": "resistance",
   "title": "La résistance (ohm)",
   "summary": "Ce qui freine le courant, comme un tuyau plus ou moins étroit.",
-  "cover": { "diagram": "narrowing", "step": 1 },
+  "color": "#ff3b5c",
+  "tone": "deep",
+  "accent": "#2e0009",
+  "cover": {
+    "diagram": "narrowing",
+    "step": 1
+  },
   "scenes": [
+    {
+      "id": "toaster-question",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Le grille-pain rougit,",
+          "strip": true
+        },
+        {
+          "text": "son câble"
+        },
+        {
+          "text": "non."
+        }
+      ],
+      "text": "Le même courant traverse les deux. La différence tient en un mot."
+    },
     {
       "id": "brake",
       "type": "title",
-      "backdrop": {
-        "subjects": ["current", "resistance"],
-        "effects": {
-          "flow": 0.4
-        }
-      },
-      "text": "Tout ce que le [[courant]] traverse le freine un peu. Ce frein s’appelle la [[resistance|résistance]]."
+      "text": "Tout ce que le [[courant]] traverse le freine un peu. Ce frein s'appelle la [[resistance|résistance]]."
     },
     {
       "id": "narrow-pipe",
@@ -22,40 +39,74 @@
       "diagram": "narrowing",
       "label": "Un tuyau vertical où passent des gouttes, puis rétréci en son milieu, où il en passe moins.",
       "steps": [
-        "Un tuyau large : l’eau passe en masse.",
-        "Le même tuyau, rétréci en son milieu. À poussée égale, il passe beaucoup moins d’eau. Ce rétrécissement, c’est la résistance."
+        "Un tuyau large : l'eau passe en masse.",
+        "Le même tuyau, rétréci en son milieu. À poussée égale, il passe beaucoup moins d'eau. Ce rétrécissement, c'est la résistance."
       ]
     },
     {
       "id": "ohm",
       "type": "title",
-      "text": "La résistance se mesure en [[ohm|ohms]], notés Ω. Un fil de cuivre en a presque zéro. Le filament d’une ancienne ampoule, plusieurs centaines."
+      "text": "La résistance se mesure en [[ohm|ohms]], notés Ω. Un fil de cuivre en a presque zéro. Le filament allumé d'une ancienne ampoule, plusieurs centaines."
     },
     {
       "id": "heat",
       "type": "title",
-      "backdrop": {
-        "subjects": ["resistance", "energy"],
-        "effects": {
-          "bulge": 1,
-          "flow": 0.4
+      "text": "Freiner le courant produit de la chaleur. Dans un grille-pain, un fil très résistant chauffe exprès : c'est l'[[element-chauffant|élément chauffant]]. Le câble, lui, résiste à peine."
+    },
+    {
+      "id": "thin-wire-glows",
+      "type": "diagram",
+      "diagram": "thin-wire",
+      "label": "Une pile et une boucle faite d'un gros fil et d'un fil fin. Quand le courant passe, seul le fil fin rougit.",
+      "steps": [
+        "Un gros fil et un fil fin, dans la même boucle. Rien ne passe encore.",
+        "Le courant passe. Le fil fin le freine beaucoup : il chauffe et rougit.",
+        "Le même courant traverse le gros fil, qui le freine à peine : il reste froid."
+      ]
+    },
+    {
+      "id": "more-push-check",
+      "type": "quiz",
+      "question": "Un même fil chauffant, branché sur une pile de 3 V au lieu de 1,5 V. Que fait le courant ?",
+      "choices": [
+        {
+          "text": "Il augmente.",
+          "correct": true
+        },
+        {
+          "text": "Il reste le même : le fil freine pareil."
+        },
+        {
+          "text": "Il diminue."
         }
-      },
-      "text": "Freiner le courant produit de la chaleur. Un grille-pain, un radiateur, une bouilloire : un fil qui résiste y chauffe exprès."
+      ],
+      "explanation": "Plus de poussée pour le même frein : plus de courant. Pour un frein qui ne change pas, deux fois plus de tension donnent deux fois plus de courant.",
+      "note": {
+        "label": "La formule",
+        "text": "Résistance = tension ÷ courant. En symboles : R = U ÷ I. La même que pour [le courant](courant#what-sets-it), retournée."
+      }
     },
     {
       "id": "conductors",
       "type": "title",
-      "text": "Le cuivre résiste peu : c’est un [[conducteur]]. Le plastique, le verre, l’air résistent énormément : ce sont des [[isolant|isolants]]. Un câble, c’est du cuivre dans du plastique."
+      "text": "Le cuivre résiste peu : c'est un [[conducteur]]. Le plastique, le verre, l'air sec résistent énormément : ce sont des [[isolant|isolants]]. Le corps et l'eau du robinet conduisent, mal mais assez."
     },
     {
-      "id": "limit",
-      "type": "title",
-      "text": "Une résistance sert aussi à limiter le courant. Sans elle, une petite [[led|LED]] branchée sur une pile grille en un instant.",
-      "note": {
-        "label": "La formule",
-        "text": "Résistance = tension ÷ courant. En symboles : R = U ÷ I. La même que pour [le courant](courant#what-sets-it), retournée."
-      },
+      "id": "copper-in-plastic",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Un câble,",
+          "strip": true
+        },
+        {
+          "text": "du cuivre"
+        },
+        {
+          "text": "dans du plastique."
+        }
+      ],
+      "text": "Le cuivre laisse passer, le plastique protège. « Une résistance » désigne aussi une pièce qui freine, et l'élément chauffant d'un chauffe-eau.",
       "home": "Voir les notions"
     }
   ]

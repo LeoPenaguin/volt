@@ -3,58 +3,87 @@
   "slug": "continu-alternatif",
   "title": "Continu et alternatif (hertz)",
   "summary": "Un courant qui va toujours dans le même sens, ou qui va et vient cinquante fois par seconde.",
-  "cover": { "diagram": "direction", "step": 1 },
+  "color": "#f55cff",
+  "tone": "deep",
+  "accent": "#2b0530",
+  "cover": {
+    "diagram": "direction",
+    "step": 1
+  },
   "scenes": [
     {
-      "id": "two-ways",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["current", "frequency"],
-        "effects": {
-          "swing": 1
+      "id": "socket-not-battery",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Une prise",
+          "strip": true
+        },
+        {
+          "text": "n'est pas"
+        },
+        {
+          "text": "une pile."
         }
-      },
-      "text": "Le [[courant]] circule de deux façons : toujours dans le même sens, ou en changeant de sens sans arrêt."
+      ],
+      "text": "Les deux poussent le courant, mais pas de la même façon."
     },
     {
       "id": "direction",
       "type": "diagram",
       "diagram": "direction",
-      "label": "Un fil où avancent des points, d’abord toujours dans le même sens, puis en allant et venant.",
+      "label": "Un fil où avancent des points, d'abord toujours dans le même sens, puis en allant et venant.",
       "steps": [
-        "Dans une pile, le courant va toujours dans le même sens. C’est le courant [[continu]].",
-        "Dans une prise, il change de sens sans arrêt : il va, il revient. C’est le courant [[alternatif]]."
+        "Dans une pile, le courant va toujours dans le même sens. C'est le courant [[continu]].",
+        "Dans une prise, il change de sens sans arrêt : il va, il revient. C'est le courant [[alternatif]]."
       ]
     },
     {
       "id": "hertz",
       "type": "title",
-      "backdrop": {
-        "subjects": ["frequency"],
-        "effects": {
-          "swing": 1.5
+      "text": "Le nombre d'allers-retours par seconde se mesure en [[hertz]], notés Hz. Sur les prises en France : {50 Hz}, cinquante par seconde."
+    },
+    {
+      "id": "flip-check",
+      "type": "quiz",
+      "question": "À 50 Hz, combien de fois par seconde le courant change-t-il de sens ?",
+      "choices": [
+        {
+          "text": "25"
+        },
+        {
+          "text": "50"
+        },
+        {
+          "text": "100",
+          "correct": true
         }
-      },
-      "text": "Le nombre d’allers-retours par seconde se mesure en [[hertz]]. Celui des prises, en Europe : {50 Hz}, cinquante fois par seconde."
+      ],
+      "explanation": "Chaque aller-retour compte deux changements de sens : 2 × 50 = 100. Bien trop vite pour être vu."
     },
     {
       "id": "why-alternating",
       "type": "title",
-      "text": "Pourquoi de l’alternatif dans les prises ? Sa [[tension]] se change facilement, ce qui permet de le transporter loin sans trop de pertes.",
+      "text": "Pourquoi de l'alternatif ? Les alternateurs des centrales le produisent en tournant, et sa [[tension]] se change facilement, ce qui permet de le transporter loin.",
       "note": {
         "label": "Le transformateur",
-        "text": "Deux bobines de fil enroulées autour d’un même noyau de fer. Il ne marche qu’en alternatif. C’est lui qui abaisse la tension des lignes électriques avant qu’elle arrive dans les maisons."
+        "text": "Un [[transformateur]] : deux bobines de fil autour d'un même noyau de fer. Il ne marche qu'en alternatif. C'est lui qui abaisse la tension des lignes avant les maisons."
       }
+    },
+    {
+      "id": "mains",
+      "type": "title",
+      "text": "Le réseau des prises s'appelle le [[secteur]]. « Brancher sur secteur », dans une notice, veut dire sur les {230 V} alternatifs d'une prise."
     },
     {
       "id": "chargers",
       "type": "title",
-      "text": "L’électronique, elle, veut du continu. Un chargeur change le {230 V} alternatif de la prise en {5 V} continu pour le téléphone."
+      "text": "L'électronique, elle, veut du continu. Un chargeur change le {230 V} alternatif du secteur en {5 V} continu pour le téléphone."
     },
     {
       "id": "labels",
       "type": "title",
-      "text": "Sur les chargeurs, une petite vague signale l’alternatif ; un trait plein au-dessus de pointillés signale le continu. Ils disent ce que l’appareil accepte et ce qu’il fournit.",
+      "text": "Sur un chargeur, une petite vague signale l'alternatif ; un trait plein au-dessus de pointillés, le continu. [Lire une étiquette](etiquette#label-input) en dit plus.",
       "home": "Voir les notions"
     }
   ]

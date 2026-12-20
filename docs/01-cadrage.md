@@ -61,28 +61,34 @@ D'autres ressources s'y ajouteront.
 
 ## Contenu du MVP
 
-Une présentation d'introduction et neuf notions.
+Une présentation d'introduction et douze notions. Les textes font foi dans `src/lib/content/notions/` ; l'ordre est celui de `notions.json`.
 
 ### Introduction
 
 1. « L'électricité est partout. On la voit rarement. »
-2. « Volt, ampère, watt, hertz. Quatre mots sur chaque étiquette, rarement expliqués. »
-3. « Deux opérations suffisent pour tout comprendre ici : multiplier et diviser. » Suivi d'exemples du quotidien, sans vocabulaire technique : « 10 % de batterie par heure × 5 heures = 50 %. On multiplie. 100 % ÷ 10 % par heure = 10 heures. On divise. », chaque calcul sur sa ligne
-4. « Les notions sont indépendantes. Commencez par celle qui vous intrigue. » Retour à la grille.
+2. « Volt, ampère, watt, hertz » : quatre mots sur chaque étiquette, rarement expliqués. Chacun a son cours.
+3. « Deux opérations suffisent pour tout comprendre ici : multiplier et diviser. »
+4. Des exemples du quotidien, sans vocabulaire technique : « 10 % de batterie par heure × 5 heures = 50 %. On multiplie. 100 % ÷ 10 % par heure = 10 heures. On divise. », chaque calcul sur sa ligne
+5. « Les cours suivent un ordre conseillé, jamais imposé : chacun peut s'ouvrir en premier. » Retour à la grille.
 
-Pas de calculette dans l'introduction (le bloc existe, il attend sa notion) : c'est trop tôt. Tension, courant, puissance, 230 V, 10 A et un calcul, avant même la première notion, font peur au lieu de rassurer. L'introduction doit rester légère ; les grandeurs et les calculs viennent pas à pas, dans les notions.
+Pas de calculette dans l'introduction : c'est trop tôt. Tension, courant, puissance, 230 V, 10 A et un calcul, avant même la première notion, font peur au lieu de rassurer. L'introduction doit rester légère ; les grandeurs et les calculs viennent pas à pas, dans les notions.
 
-### Les neuf notions
+### Les douze notions
 
-1. **Les étages de l'électronique** : électrique, électromécanique, électronique, numérique, logiciel. Chaque étage est fait de l'étage du dessous. Sert de carte pour situer le reste.
+1. Qu'est-ce que l'électricité ? (les charges, les électrons)
 2. Le circuit
-3. Le courant (ampère)
-4. La tension (volt)
+3. La tension (volt)
+4. Le courant (ampère)
 5. La résistance (ohm)
 6. La puissance (watt)
 7. L'énergie (wattheure)
 8. Continu et alternatif (hertz)
 9. Court-circuit et sécurité
+10. Lire une étiquette
+11. Ouvrir un appareil
+12. **Les étages de l'électronique** : électrique, électromécanique, électronique, numérique, logiciel. Chaque étage est fait de l'étage du dessous. En fin de parcours, pour situer ce qui a été vu et ce qui vient après.
+
+_Lire un schéma_ viendra plus tard.
 
 L'application le dit clairement : elle explique en détail les étages électrique, électromécanique et électronique. Le numérique et le logiciel sont présentés pour situer, pas approfondis.
 
@@ -115,7 +121,7 @@ L'application se présente comme une association et vit des dons, sur le modèle
 
 ## Questions ouvertes
 
-- [x] Nombre de notions : neuf, validé
+- [x] Nombre de notions : douze et une introduction, validé
 - [ ] Contenu des grilles pratiques (réparer, fabriquer, outils) dans les sections basses de l'accueil
 - [ ] Nom définitif (« Volt » est provisoire)
 - [ ] Statut juridique de l'association

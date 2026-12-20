@@ -20,7 +20,7 @@ Les textes de l'appli sont en français.
 >
 > Deux opérations suffisent pour tout comprendre ici : multiplier et diviser.
 >
-> Les notions sont indépendantes. Commencez par celle qui vous intrigue.
+> Les cours suivent un ordre conseillé, jamais imposé : chacun peut s'ouvrir en premier.
 
 ## Un domaine qui n'appartient à personne
 
@@ -46,7 +46,7 @@ L'électronique passe pour un milieu masculin, sans aucune raison. Volt ne doit 
 
 ## Direction à l'essai : un aplat par cours
 
-Depuis le 20 décembre 2026, sur une seule notion pilote, la tension. Si l'essai est validé, cette direction remplace le fond sombre et la trame de points dans toutes les présentations ; le reste de ce document sera alors réécrit. En attendant, les autres notions suivent les règles ci-dessous.
+Depuis le 20 décembre 2026, d'abord sur la tension, puis sur tous les cours : chacun a sa couleur et aucun n'utilise plus la trame de points. Si l'essai est validé, le reste de ce document sera réécrit. Une notion sans `color` suit encore les règles ci-dessous.
 
 - **Une couleur vive par cours, une seule**, en aplat du premier au dernier écran (`color` dans le JSON de la notion). Pas de changement de couleur d'une scène à l'autre, pas de trame de points.
 - **Tout ce qui est posé dessus s'y adapte** : texte, barre de progression, boutons, cartes, schémas, fiches du glossaire. L'encre n'est ni noire ni blanche : c'est une nuance de la couleur du cours, foncée sur une couleur vive, claire sur une couleur profonde, la plus proche du fond qui reste lisible (calculée dans `src/lib/theme.ts`, au plus près du contraste AA de 4,5:1, jamais en dessous, vérifié par un test) ; le reste en découle (`[data-flat]` dans `layout.css`). La mise en évidence se fait en négatif : texte couleur du cours sur encre.
@@ -60,18 +60,23 @@ Depuis le 20 décembre 2026, sur une seule notion pilote, la tension. Si l'essai
 
 ### Un cours, une couleur
 
-Chaque cours a sa couleur, et une seule : elle devient son repère, de l'accueil à la dernière scène. Une fois l'essai validé, chaque notion reçoit la sienne dans `color`. Point de départ, à choisir et ajuster ensemble ; seule la tension est en place.
+Chaque cours a sa couleur, et une seule : elle devient son repère, de l'accueil à la dernière scène. La seconde couleur est `accent` : le fond en `deep`, l'encre en `bright`. Sans `accent`, `src/lib/theme.ts` la calcule.
 
-| Cours                         | Couleur de départ | État                    |
-| ----------------------------- | ----------------- | ----------------------- |
-| La tension                    | `#ff5a1f`         | à l'essai               |
-| Le courant                    | `#2340ff`         | proposition             |
-| La résistance                 | `#7b2ff7`         | proposition             |
-| La puissance                  | `#ff3d9a`         | proposition             |
-| L'énergie                     | `#3ddc84`         | proposition             |
-| Continu et alternatif         | `#00c2c7`         | proposition             |
-| Court-circuit et sécurité     | `#e4003a`         | proposition             |
-| Introduction, étages, circuit | à choisir         | trois teintes à trouver |
+| Cours                         | `color`   | `tone`   | `accent`  |
+| ----------------------------- | --------- | -------- | --------- |
+| Introduction                  | `#4cc3ff` | `bright` | `#002a40` |
+| Qu'est-ce que l'électricité ? | `#b48cff` | `deep`   | `#1d0b36` |
+| Le circuit                    | `#b8f03c` | `bright` | `#1f3000` |
+| La tension (volt)             | `#ff5a1f` | `deep`   | `#2d0c00` |
+| Le courant (ampère)           | `#2bd9c8` | `deep`   | `#002a2e` |
+| La résistance (ohm)           | `#ff3b5c` | `deep`   | `#2e0009` |
+| La puissance (watt)           | `#ffa62b` | `bright` | `#3a1d00` |
+| L'énergie (wattheure)         | `#4d9dff` | `deep`   | `#00184a` |
+| Continu et alternatif (hertz) | `#f55cff` | `deep`   | `#2b0530` |
+| Court-circuit et sécurité     | `#ffd21a` | `deep`   | `#231c00` |
+| Lire une étiquette            | `#ff5c5c` | `bright` | `#3d0000` |
+| Ouvrir un appareil            | `#45e35f` | `deep`   | `#032608` |
+| Les étages de l'électronique  | `#a07bff` | `bright` | `#170540` |
 
 Photos de l'essai (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Commons :
 
@@ -212,10 +217,10 @@ Des papiers découpés posés sur la nuit, tenus par un bout de scotch. Le dessi
 
 ### Dans l'appli
 
-- Les textures (bord découpé, grain, ombre courte, trait tremblé, trame) sont des filtres SVG partagés, dans `src/lib/blocks/diagrams/PaperDefs.svelte`. Un filtre se recalcule chaque fois que son SVG est repeint : sur téléphone, un schéma en un seul SVG dont une pièce bouge mettait une à deux secondes à suivre un changement d'étape.
-- D'où la règle : **un schéma est une pile de calques**, un SVG chacun, superposés. Ce qui change d'une étape à l'autre est dessiné d'avance, dans un calque par étape (fil écarté puis rejoint, ampoule éteinte puis allumée), et le changement d'étape ne fait que modifier l'**opacité** de calques déjà peints : aucun repeint, aucun filtre recalculé. Une pièce filtrée ne glisse jamais ; elle passe d'une position à l'autre, comme en stop motion.
-- Ce qui bouge en continu (le courant, les gouttes) a son propre calque, sans filtre.
-- Premier schéma refait ainsi : le circuit (`Circuit.svelte`). Mesuré dans Chrome sur deux changements d'étape : 11 ms de rastérisation, contre 98 ms pour le même dessin en un seul SVG. À confirmer sur un vrai Android milieu de gamme.
+- **Aucun filtre SVG** (`<filter>`). Le bord découpé, le grain, l'ombre courte et le trait tremblé du circuit étaient des filtres : WebKit, le moteur de tous les navigateurs de l'iPhone, figeait l'écran à chaque changement d'étape (0,7 à 1,9 s sur un simulateur iOS 26.4), même avec un calque par étape. Ils sont retirés le 20 décembre 2026. Ces textures reviendront, si elles reviennent, dans le tracé lui-même ou dans une image préparée d'avance ; un halo se fait en dégradé, une trame en motif (`<pattern>`).
+- **Un schéma est une pile de calques**, un SVG chacun, superposés. Ce qui change d'une étape à l'autre est dessiné d'avance, dans un calque par étape (fil écarté puis rejoint, ampoule éteinte puis allumée), et le changement d'étape ne fait que modifier l'**opacité** de ces calques.
+- Ce qui bouge en continu (le courant, les gouttes) a son propre calque.
+- Premier schéma refait ainsi : le circuit (`Circuit.svelte`). Mesuré dans Chrome sur deux changements d'étape, quand il avait encore ses filtres : 11 ms de rastérisation, contre 98 ms pour le même dessin en un seul SVG. À confirmer sur un vrai Android milieu de gamme.
 - Les étiquettes utilisent Special Elite (`font-typewriter`), embarquée comme les autres polices ; les papiers ont leurs jetons (`fill-cardboard`, `fill-paper-orange`…) dans `src/routes/layout.css`.
 - Le mouvement reste en `transform` et `opacity`. En mouvement réduit : l'image finale de chaque étape, fixe.
 

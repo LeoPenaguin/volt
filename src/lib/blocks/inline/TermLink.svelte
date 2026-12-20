@@ -18,7 +18,7 @@
       theme = event.currentTarget.closest('[data-flat]')?.getAttribute('style') ?? undefined
       feel('touch')
     }}
-    class="cursor-pointer font-[inherit] underline decoration-highlight decoration-4 underline-offset-4 hover:bg-highlight hover:text-accent-foreground"
+    class="cursor-pointer font-[inherit] whitespace-normal underline decoration-highlight decoration-4 underline-offset-4 hover:bg-highlight hover:text-accent-foreground"
   >
     {label}
   </Drawer.Trigger><Drawer.Content data-flat={theme && ''} style={theme}>

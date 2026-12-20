@@ -29,6 +29,11 @@
       "type": "string",
       "enum": ["bright", "deep"]
     },
+    "accent": {
+      "description": "La seconde couleur : l’encre en bright, le fond en deep. Sans elle, elle est calculée.",
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
     "cover": {
       "description": "Le schéma en image sur la carte de l’accueil. Sans lui, des points aux couleurs des sujets.",
       "type": "object",
@@ -39,10 +44,16 @@
             "bucket",
             "circuit",
             "direction",
+            "everyday-floors",
             "flow-rate",
+            "in-and-out",
             "layers",
             "narrowing",
+            "open-loop",
             "short-circuit",
+            "thin-wire",
+            "two-buckets",
+            "two-tanks",
             "water-pipe",
             "water-tower"
           ]
@@ -466,7 +477,7 @@
                                 },
                                 "unit": {
                                   "type": "string",
-                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                                 },
                                 "value": {
                                   "type": "number",
@@ -485,7 +496,7 @@
                                 },
                                 "unit": {
                                   "type": "string",
-                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                                 },
                                 "value": {
                                   "type": "number",
@@ -504,7 +515,7 @@
                                 },
                                 "unit": {
                                   "type": "string",
-                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                                 },
                                 "value": {
                                   "type": "number",
@@ -634,7 +645,7 @@
                       },
                       "unit": {
                         "type": "string",
-                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                       },
                       "value": {
                         "type": "number",
@@ -653,7 +664,7 @@
                       },
                       "unit": {
                         "type": "string",
-                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                       },
                       "value": {
                         "type": "number",
@@ -672,7 +683,7 @@
                       },
                       "unit": {
                         "type": "string",
-                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                       },
                       "value": {
                         "type": "number",
@@ -759,10 +770,16 @@
                   "bucket",
                   "circuit",
                   "direction",
+                  "everyday-floors",
                   "flow-rate",
+                  "in-and-out",
                   "layers",
                   "narrowing",
+                  "open-loop",
                   "short-circuit",
+                  "thin-wire",
+                  "two-buckets",
+                  "two-tanks",
                   "water-pipe",
                   "water-tower"
                 ],

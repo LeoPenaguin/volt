@@ -4,9 +4,9 @@ import { expectNoWcagViolation } from './a11y'
 test('opens a notion from its card and reads it to the end', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: /Introduction/ }).click()
-  await expect(page.getByText("L'électricité est partout. On la voit rarement.")).toBeVisible()
+  await expect(page.getByText("L'électricité est partout.")).toBeVisible()
 
-  await page.getByText('Les notions sont indépendantes.').scrollIntoViewIfNeeded()
+  await page.getByText('Les cours suivent un ordre conseillé').scrollIntoViewIfNeeded()
   await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
 })
 
@@ -34,16 +34,16 @@ test('names the next notion at the end, then scrolls into it', async ({ page }) 
   await page.locator('section#start-anywhere').evaluate((section) => {
     section.scrollIntoView({ block: 'start' })
   })
-  await expect(page.getByRole('link', { name: 'Cours suivant : Les étages de l’électronique' })).toBeInViewport()
-  await page.locator('[data-notion="etages"] > section').first().scrollIntoViewIfNeeded()
-  await expect(page).toHaveURL('/notion/etages')
-  await expect(page).toHaveTitle('Les étages de l’électronique · Volt')
-  await expect(page.getByRole('heading', { level: 1, name: 'Les étages de l’électronique' })).toBeAttached()
+  await expect(page.getByRole('link', { name: "Cours suivant : Qu'est-ce que l'électricité ?" })).toBeInViewport()
+  await page.locator('[data-notion="electricite"] > section').first().scrollIntoViewIfNeeded()
+  await expect(page).toHaveURL('/notion/electricite')
+  await expect(page).toHaveTitle("Qu'est-ce que l'électricité ? · Volt")
+  await expect(page.getByRole('heading', { level: 1, name: "Qu'est-ce que l'électricité ?" })).toBeAttached()
 })
 
 test('scrolls back up into the previous notion', async ({ page }) => {
-  await page.goto('/notion/etages')
-  await expect(page.locator('[data-notion="etages"] > section').first()).toBeInViewport({ ratio: 0.9 })
+  await page.goto('/notion/electricite')
+  await expect(page.locator('[data-notion="electricite"] > section').first()).toBeInViewport({ ratio: 0.9 })
   await page.locator('section#start-anywhere').scrollIntoViewIfNeeded()
   await expect(page).toHaveURL('/notion/introduction')
   await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '100')
@@ -61,23 +61,23 @@ test('has no WCAG 2.2 AA violation on a notion with a colour of its own', async 
 })
 
 test('advances a diagram step by step while scrolling', async ({ page }) => {
-  await page.goto('/notion/tension')
-  const drawing = page.getByRole('img', { name: /Un tuyau en boucle fermée/ })
+  await page.goto('/notion/circuit')
+  const drawing = page.getByRole('img', { name: /Une ampoule en haut/ })
   await expect(drawing).toHaveAttribute('data-step', '0')
   const progress = page.getByRole('progressbar', { name: 'Progression' })
   await expect(progress).toHaveAttribute('aria-valuenow', '0')
   // One screen per step, as a snapped swipe would land (WebKit does not snap after a scripted scroll).
   const scrollToStep = (index: number) =>
     page.locator('main').evaluate((main, step) => {
-      const diagram = main.querySelector<HTMLElement>('#water-loop')!
+      const diagram = main.querySelector<HTMLElement>('#closing-the-loop')!
       main.scrollTo(0, diagram.offsetTop + step * main.clientHeight)
     }, index)
   await scrollToStep(1)
   await expect(drawing).toHaveAttribute('data-step', '1')
-  await expect(progress).toHaveAttribute('aria-valuenow', '20')
+  await expect(progress).toHaveAttribute('aria-valuenow', '22')
   await scrollToStep(2)
   await expect(drawing).toHaveAttribute('data-step', '2')
-  await expect(progress).toHaveAttribute('aria-valuenow', '30')
+  await expect(progress).toHaveAttribute('aria-valuenow', '33')
 })
 
 test('opens the term card when a linked word is tapped, then goes back to its explanation', async ({ page }) => {
@@ -90,5 +90,5 @@ test('opens the term card when a linked word is tapped, then goes back to its ex
   await expectNoWcagViolation(page)
   await page.getByRole('link', { name: 'Revoir l’explication' }).click()
   await expect(page).toHaveURL('/notion/tension#push-is-voltage')
-  await expect(page.getByText('Cette poussée s’appelle la')).toBeInViewport()
+  await expect(page.getByText("Cette poussée s'appelle la")).toBeInViewport()
 })
