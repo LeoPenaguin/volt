@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-  <title>{COURSE_NAME}</title>
+  <title>{`Accueil · ${COURSE_NAME}`}</title>
 </svelte:head>
 
 <main
