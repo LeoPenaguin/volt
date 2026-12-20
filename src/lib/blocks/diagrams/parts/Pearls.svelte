@@ -8,7 +8,7 @@
 
   type Props = SVGAttributes<SVGPathElement> & { d: string; beads: number; moving: boolean; seconds?: number }
 
-  let { d, beads, moving, seconds = 0.25, ...rest }: Props = $props()
+  let { d, beads, moving, seconds = 0.25, class: className, ...rest }: Props = $props()
 
   const GAP = 34 // between two pearls, in the path's declared length; repeated in the keyframes
 </script>
@@ -22,7 +22,7 @@
   stroke-width="9"
   stroke-linecap="round"
   stroke-dasharray={`0.1 ${String(GAP - 0.1)}`}
-  class="pearls stroke-light transition-opacity duration-300 motion-reduce:transition-none"
+  class={['pearls transition-opacity duration-300 motion-reduce:transition-none', className ?? 'stroke-light']}
   style:animation-duration={`${String(seconds)}s`}
   style:animation-play-state={moving ? 'running' : 'paused'}
   {...rest}

@@ -1,6 +1,6 @@
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import WaterPipe from './WaterPipe.svelte'
 
 const LABEL = 'Un tuyau en boucle'
@@ -29,6 +29,17 @@ test('fills the pipe with still water at the second step', async () => {
 test('sets the water flowing at the third step', async () => {
   await renderAt(2)
   await expect.element(page.getByTestId('flow')).toHaveStyle({ opacity: '1', animationPlayState: 'running' })
+})
+
+test('moves the water along the pipe, dark on the pale water', async () => {
+  await renderAt(2)
+  const flow = page.getByTestId('flow').element()
+  const start = getComputedStyle(flow).strokeDashoffset
+  await vi.waitFor(() => {
+    expect(getComputedStyle(flow).strokeDashoffset).not.toBe(start)
+  })
+  expect(flow).toHaveClass('stroke-dark')
+  expect(flow).not.toHaveClass('stroke-light')
 })
 
 test('pauses the flow while the diagram is off screen', async () => {
