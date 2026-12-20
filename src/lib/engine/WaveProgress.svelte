@@ -2,7 +2,9 @@
 <script lang="ts">
   let { position, total }: { position: number; total: number } = $props()
 
-  const WAVE = 'M10,12 C50,2 80,22 120,12 S200,2 240,12 S310,22 332,12'
+  // A sine: seven equal half waves, 46 long and 10 high. The handles, 36 % of the length, are what makes it one.
+  const WAVE =
+    'M10,17 C26.75,17 39.25,7 56,7 S85.25,17 102,17 S131.25,7 148,7 S177.25,17 194,17 S223.25,7 240,7 S269.25,17 286,17 S315.25,7 332,7'
   const LENGTH = 1000 // of the wave, as pathLength declares it
   const GLIDE = 'duration-400 ease-in-out motion-reduce:transition-none'
 </script>

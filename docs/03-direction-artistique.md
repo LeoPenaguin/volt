@@ -81,7 +81,7 @@ Chaque cours a trois couleurs, et seulement celles-là, sur tous ses écrans :
 
 Référence : 390 × 844. Marges de 28 px en haut, 24 px sur les côtés, 32 px en bas, 20 px entre les blocs ; resserrées sur un écran de moins de 700 px de haut (`--screen-top` et `--screen-bottom` dans `layout.css`).
 
-1. **La barre ondulée** (`src/lib/engine/WaveProgress.svelte`) : un fil qui ondule, plein jusqu'à la scène en cours, où une perle est posée. La perle glisse le long du fil en 0,4 s.
+1. **La barre ondulée** (`src/lib/engine/WaveProgress.svelte`) : un fil qui ondule en sinusoïde régulière (des ondes toutes pareilles), plein jusqu'à la scène en cours, où une perle est posée. La perle glisse le long du fil en 0,4 s.
 2. **Le nom du cours et la position** : « La tension · 3 sur 9 », sans l'unité entre parenthèses. La croix de sortie est sur la même ligne. Ni bouton Retour ni bouton Suivant : on avance en faisant défiler.
 3. **La scène**, centrée dans la place qui reste.
 4. **La carte de texte** : un galet en couleur d'interface, aux rayons inégaux (classe `frame`, voir `[data-flat] .frame`), texte couleur du fond. À l'intérieur, fond et interface échangent leurs rôles, donc tout ce qu'on y pose s'adapte seul. Sous un schéma, les légendes sont une pile de cartes : celles qui restent dépassent dessous, deux au plus, de 8 px chacune, plus pâles et sans texte, et plus aucune sur la dernière étape ; un petit compte en haut à droite (« 2/3 ») dit où l'on en est ; la carte lue part sur la gauche en 0,5 s. Avec `prefers-reduced-motion`, le changement est immédiat.
