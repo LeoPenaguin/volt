@@ -149,6 +149,7 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 - Une scène = une idée = un écran (`100dvh`). Deux ou trois phrases au maximum, c'est l'image qui explique.
 - Chaque notion s'ouvre sur sa page de titre : son numéro dans l'ordre des cours (sauf pour un cours à part), son titre et son résumé. Elle est fabriquée par `notions.ts` à partir de `title`, `summary` et `notions.json`, donc jamais écrite dans le JSON. Elle compte comme un écran (« 1 sur 10 »). Un lien vers une scène précise ne passe pas par elle.
 - Vient ensuite une phrase (une scène titre), jamais directement un schéma, et la notion se termine par une phrase avec le lien « Voir les notions » (`home`). Vérifié par le test d'intégrité.
+- Une question posée par une scène s'écrit en titre (`heading`), sa réponse en carte dessous. Une note ne porte que du facultatif (formule, à-côté) : ce qui fait partie de l'explication a son propre écran.
 - Le scroll fait avancer la scène. Certaines scènes s'arrêtent pour une interaction, puis le scroll reprend.
 - Chaque scène a un identifiant stable, pour permettre les liens directs vers un passage précis.
 - Les blocs sont paramétrables et thémables, pour varier le rendu d'une notion à l'autre tout en partageant le code.

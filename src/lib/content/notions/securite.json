@@ -41,12 +41,28 @@
     },
     {
       "id": "why-huge",
-      "type": "title",
-      "text": "Pourquoi énorme ? Le courant dépend de ce qui pousse et de [ce qui freine](resistance#brake). Sans frein, plus rien ne le limite.",
-      "note": {
-        "label": "La formule",
-        "text": "Courant = tension ÷ résistance. Diviser par une résistance presque nulle donne un résultat gigantesque."
-      }
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Pourquoi énorme ?",
+          "size": "xl"
+        },
+        {
+          "kind": "card",
+          "pieces": [
+            {
+              "kind": "text",
+              "text": "Le courant dépend de ce qui pousse et de [ce qui freine](resistance#brake). Sans frein, plus rien ne le limite."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "label": "La formule",
+          "text": "Courant = tension ÷ résistance. Diviser par une résistance presque nulle donne un résultat gigantesque."
+        }
+      ]
     },
     {
       "id": "protections",
