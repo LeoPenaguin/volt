@@ -54,6 +54,17 @@
       "text": "Freiner le courant produit de la chaleur. Dans un grille-pain, un fil très résistant chauffe exprès : c'est l'[[element-chauffant|élément chauffant]]. Le câble, lui, résiste à peine."
     },
     {
+      "id": "thin-wire-glows",
+      "type": "diagram",
+      "diagram": "thin-wire",
+      "label": "Une pile et une boucle faite d'un gros fil et d'un fil fin. Quand le courant passe, seul le fil fin rougit.",
+      "steps": [
+        "Un gros fil et un fil fin, dans la même boucle. Rien ne passe encore.",
+        "Le courant passe. Le fil fin le freine beaucoup : il chauffe et rougit.",
+        "Le même courant traverse le gros fil, qui le freine à peine : il reste froid."
+      ]
+    },
+    {
       "id": "more-push-check",
       "type": "quiz",
       "question": "Un même fil chauffant, branché sur une pile de 3 V au lieu de 1,5 V. Que fait le courant ?",

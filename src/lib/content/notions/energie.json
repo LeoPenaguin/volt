@@ -29,6 +29,17 @@
       "text": "Allumée toute l'année, elle utilise autant qu'un sèche-cheveux de {2 kW} sept minutes par jour. Le temps compte autant que la puissance."
     },
     {
+      "id": "same-total",
+      "type": "diagram",
+      "diagram": "two-buckets",
+      "label": "Deux robinets au-dessus de deux seaux : un filet d'eau continu pour la box, un gros jet de temps en temps pour le sèche-cheveux. Les deux seaux se remplissent autant.",
+      "steps": [
+        "L'eau, c'est l'énergie. La box : un filet qui ne s'arrête jamais. Le sèche-cheveux : un gros jet, sept minutes par jour.",
+        "Six mois plus tard, les deux seaux en sont au même point.",
+        "Au bout d'un an, presque autant d'énergie des deux côtés."
+      ]
+    },
+    {
       "id": "total",
       "type": "title",
       "text": "La [[puissance]] dit à quel rythme un appareil utilise l'[[energie|énergie]]. L'énergie utilisée, c'est le total, une fois le temps passé."

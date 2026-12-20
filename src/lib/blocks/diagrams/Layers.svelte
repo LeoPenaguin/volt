@@ -1,11 +1,15 @@
 <!-- The five layers of electronics, stacked like floors from the ground up. Each step adds the next floor and
      highlights it. -->
+<script lang="ts" module>
+  // From the ground up.
+  export const FLOORS = ['Électrique', 'Électromécanique', 'Électronique', 'Numérique', 'Logiciel']
+</script>
+
 <script lang="ts">
   import type { DiagramProps } from './types.ts'
 
   let { step, label }: DiagramProps = $props()
 
-  const FLOORS = ['Électrique', 'Électromécanique', 'Électronique', 'Numérique', 'Logiciel']
   const FLOOR_HEIGHT = 52 // px in the viewBox, gap included
 </script>
 

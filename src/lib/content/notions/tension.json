@@ -56,6 +56,17 @@
       "text": "Une tension se mesure toujours ==entre deux points==, comme une différence de hauteur. Sur une pile, entre ses deux [[borne|bornes]] : le plus et le moins."
     },
     {
+      "id": "level-difference",
+      "type": "diagram",
+      "diagram": "two-tanks",
+      "label": "Deux réservoirs reliés par un tuyau, à la même hauteur, puis l'un plus haut que l'autre. Enfin, un oiseau posé sur un fil électrique.",
+      "steps": [
+        "Deux réservoirs à la même hauteur, reliés par un tuyau. L'eau ne va nulle part.",
+        "L'un monte : l'eau coule vers l'autre. C'est la différence de hauteur qui pousse.",
+        "Un oiseau posé sur un fil électrique a ses deux pattes au même niveau. Entre elles, presque rien ne pousse."
+      ]
+    },
+    {
       "id": "higher-pushes-harder",
       "type": "diagram",
       "diagram": "water-tower",

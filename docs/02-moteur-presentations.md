@@ -123,6 +123,7 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 - Une scène `quiz` : une question, de deux à six choix (`{ "text": "…", "correct": true }` pour chaque bonne réponse), une explication montrée après validation.
 - Une seule bonne réponse donne des boutons radio, plusieurs donnent des cases à cocher ; la consigne le dit (« Une seule réponse », « Plusieurs réponses possibles »).
 - Après « Valider », chaque choix porte une icône et un texte pour les lecteurs d'écran : bonne réponse, mauvaise réponse, réponse attendue. Le verdict et l'explication sont annoncés par une région `aria-live`. « Réessayer » remet tout à zéro.
+- Un schéma qui montre la réponse vient dans une scène `diagram` juste après : une question répondue remplit déjà un petit écran.
 - Le test d'intégrité vérifie que chaque question a au moins une bonne réponse.
 
 ## Trois étages

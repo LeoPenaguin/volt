@@ -26,6 +26,17 @@
       "text": "Poussés par [la tension](tension#push-is-voltage), les électrons circulent dans la boucle. Ce mouvement s'appelle le [[courant]]."
     },
     {
+      "id": "in-and-out",
+      "type": "diagram",
+      "diagram": "in-and-out",
+      "label": "Une ampoule sur un fil vertical. Des électrons y entrent par le haut et en ressortent par le bas, en nombre égal.",
+      "steps": [
+        "D'un côté, des électrons entrent dans l'ampoule.",
+        "De l'autre, des électrons en ressortent.",
+        "Pendant que cinq entrent, cinq sortent. L'ampoule n'en garde aucun."
+      ]
+    },
+    {
       "id": "counting",
       "type": "diagram",
       "diagram": "flow-rate",

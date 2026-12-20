@@ -63,8 +63,15 @@
     },
     {
       "id": "everyday-floors",
-      "type": "title",
-      "text": "Un vieux grille-pain reste en bas. Un ventilateur monte d'un étage. Une lampe de poche à [[led|LED]] atteint l'électronique. Un téléphone occupe tous les étages."
+      "type": "diagram",
+      "diagram": "everyday-floors",
+      "label": "Les cinq étages de l'électronique. Un grille-pain, un ventilateur, une lampe de poche et un téléphone y prennent place.",
+      "steps": [
+        "Un vieux grille-pain reste en bas.",
+        "Un ventilateur monte d'un étage.",
+        "Une lampe de poche à [[led|LED]] atteint l'électronique.",
+        "Un téléphone occupe tous les étages."
+      ]
     },
     {
       "id": "scope",

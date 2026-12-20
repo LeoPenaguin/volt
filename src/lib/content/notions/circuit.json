@@ -52,6 +52,16 @@
       "explanation": "Où que la boucle s'ouvre, tout s'arrête partout à la fois. Le courant ne va pas jusqu'à l'ampoule puis s'arrête : il fait le tour, ou rien."
     },
     {
+      "id": "opened-after-the-bulb",
+      "type": "diagram",
+      "diagram": "open-loop",
+      "label": "Une pile et une ampoule allumée dans une boucle fermée, puis la même boucle ouverte juste après l'ampoule, éteinte.",
+      "steps": [
+        "La boucle est fermée, l'ampoule est allumée.",
+        "On écarte le fil juste après l'ampoule. Tout s'arrête d'un coup, avant comme après l'ouverture."
+      ]
+    },
+    {
       "id": "switch",
       "type": "title",
       "text": "Couper le courant, c'est ouvrir la boucle. L'[[interrupteur]] d'une pièce fait exactement ça."
