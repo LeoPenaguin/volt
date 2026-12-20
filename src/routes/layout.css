@@ -4,6 +4,7 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/atkinson-hyperlegible-next';
 @import '@fontsource/special-elite';
+@import '@fontsource/anton';
 
 /* Volt tokens: the interface layer (sober and modern, with one bright accent). Source of truth, documented in
    docs/03-direction-artistique.md. Dark everywhere: paper is the dark ground, surface the cards lifted from it,
@@ -14,13 +15,36 @@
   --paper: #121110; /* near black, a touch warm */
   --surface: #1c1b19; /* cards, one step lighter than paper */
   --line: color-mix(in oklab, var(--ink) 16%, var(--paper));
+  --shade: oklch(0 0 0 / 0.7); /* shadows */
+  --shape: color-mix(in oklab, var(--ink) 25%, var(--paper)); /* flat shapes behind a cut-out photo */
   --highlight: #ffe600; /* highlighter yellow: paper-coloured text on it (accent-foreground), never yellow text */
   --info: #7aa2ff; /* status colours: borders, icons and text on paper, always with an icon */
   --warning: #f0a73c;
   --error: #ff6b6b;
   --border-width: 1px;
   --radius: 1rem;
+  --display: 'Bricolage Grotesque Variable', sans-serif; /* titles */
+}
 
+/* A notion with a flat colour of its own: paper, ink and lift come from src/lib/theme.ts, the rest follows. One colour
+   and its ink, nothing else: what stands out is written in reverse. */
+[data-flat] {
+  --surface: color-mix(in oklab, var(--lift) 25%, var(--paper));
+  --shape: color-mix(in oklab, var(--lift) 45%, var(--paper));
+  --line: transparent; /* no outlines: solid pieces, told apart by their colour */
+  --highlight: var(--ink);
+  --info: var(--ink);
+  --warning: var(--ink);
+  --error: var(--ink);
+  --shade: color-mix(in oklab, var(--ink) 55%, transparent);
+  --display: 'Anton', sans-serif;
+  font-synthesis-weight: none; /* Anton has one weight, heavy already: no fake bold on top */
+}
+
+/* Computed again where the colours change: a variable is resolved where it is declared. */
+:root,
+[data-flat] {
+  --headline: var(--ink); /* poster titles */
   /* shadcn-svelte names, so its components follow the tokens. */
   --background: var(--paper);
   --foreground: var(--ink);
@@ -44,7 +68,7 @@
 
 @theme inline {
   --font-sans: 'Atkinson Hyperlegible Next Variable', sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-display: var(--display);
   --font-typewriter: 'Special Elite', monospace;
   /* Decor layer: the cut papers and materials of the diagrams (docs/03-direction-artistique.md, « Les schémas »). */
   --color-cardboard: #8a7f72;
@@ -59,7 +83,9 @@
   --color-paper-blue: #8fa2ff;
   --color-paper-yellow: #f2d21b;
   --color-bulb-lit: #fff6c2;
-  --shadow-soft: 0 1px 0 0 color-mix(in oklab, var(--ink) 6%, transparent) inset, 0 16px 40px -16px oklch(0 0 0 / 0.7);
+  --shadow-soft: 0 1px 0 0 color-mix(in oklab, var(--ink) 6%, transparent) inset, 0 16px 40px -16px var(--shade);
+  --color-headline: var(--headline);
+  --color-shape: var(--shape);
   --color-highlight: var(--highlight);
   --color-info: var(--info);
   --color-warning: var(--warning);
@@ -89,6 +115,24 @@
   border-width: var(--border-width);
   border-style: solid;
   border-radius: var(--radius);
+}
+
+/* A scrap of paper cut by hand: straight cuts, none of them square. It clips, so focus outlines go inside. */
+@utility scrap {
+  clip-path: polygon(0 5px, 99% 0, 100% calc(100% - 3px), 1.2% 100%);
+}
+
+/* Cards of a coloured notion are scraps too, laid a little askew, flat on the page. Unlayered: wins over utilities. */
+[data-flat] .frame {
+  @apply scrap;
+  border-radius: 0;
+  box-shadow: none;
+  rotate: -0.8deg;
+}
+
+[data-flat] .frame summary:focus-visible,
+[data-flat] .frame [tabindex]:focus-visible {
+  outline-offset: -6px;
 }
 
 @layer base {

@@ -7,18 +7,21 @@
 
   let { term, label }: { term: string; label: string } = $props()
   let open = $state(false)
+  // The panel opens at the root of the page, out of the notion: it takes its colours along.
+  let theme: string | undefined = $state()
   const entry = $derived(TERMS[term])
 </script>
 
 <Drawer.Root bind:open>
   <Drawer.Trigger
-    onclick={() => {
+    onclick={(event: MouseEvent & { currentTarget: HTMLElement }) => {
+      theme = event.currentTarget.closest('[data-flat]')?.getAttribute('style') ?? undefined
       feel('touch')
     }}
     class="cursor-pointer font-[inherit] underline decoration-highlight decoration-4 underline-offset-4 hover:bg-highlight hover:text-accent-foreground"
   >
     {label}
-  </Drawer.Trigger><Drawer.Content>
+  </Drawer.Trigger><Drawer.Content data-flat={theme && ''} style={theme}>
     <div class="mx-auto w-full max-w-xl p-6 pb-[max(env(safe-area-inset-bottom),1.5rem)]">
       <Drawer.Title>{entry.label}</Drawer.Title>
       <Drawer.Description class="mt-2 text-lg text-foreground">{entry.definition}</Drawer.Description>
@@ -32,7 +35,7 @@
             Revoir l’explication
           </a>
         {/if}
-        <Drawer.Close class="cursor-pointer rounded-full border px-5 py-2 font-bold hover:border-foreground">
+        <Drawer.Close class="cursor-pointer rounded-full border bg-muted px-5 py-2 font-bold hover:border-foreground">
           Fermer
         </Drawer.Close>
       </div>

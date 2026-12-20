@@ -80,3 +80,8 @@ test('renders a slide scene piece by piece, with its link back to the notion gri
   await expect.element(page.getByText('Avant tout.')).toBeVisible()
   await expect.element(page.getByRole('link', { name: 'Voir les notions' })).toBeVisible()
 })
+
+test('shows a poster scene as a poster', async () => {
+  await render(SceneBlock, { scene: { id: 'poster', type: 'poster', lines: [{ text: 'Une ligne' }] } })
+  await expect.element(page.getByText('Une ligne')).toBeVisible()
+})

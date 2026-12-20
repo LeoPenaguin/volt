@@ -54,3 +54,12 @@ test('feels a light touch as the card opens', async () => {
   await page.getByRole('button', { name: 'la tension' }).click()
   expect(feel).toHaveBeenCalledWith('touch')
 })
+
+test('opens its card in the colours of the notion it is in', async () => {
+  const screen = await render(TermLink, { term: 'volt', label: 'volts' })
+  screen.container.setAttribute('data-flat', '')
+  screen.container.setAttribute('style', '--paper: #ffe600; --ink: #121110; --lift: #f2efe8')
+  await page.getByRole('button', { name: 'volts' }).click()
+  const card = page.getByRole('dialog', { name: 'Volt' })
+  await expect.element(card).toHaveStyle({ color: 'rgb(18, 17, 16)' })
+})

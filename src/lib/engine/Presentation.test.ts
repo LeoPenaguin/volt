@@ -5,6 +5,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { SUBJECT_COLORS } from '#lib/content/course.ts'
 import { feel } from '#lib/haptics.ts'
 import { lookOf, parseColor, type Backdrop } from '#lib/dotField.ts'
+import { themeOf } from '#lib/theme.ts'
 import Presentation from './Presentation.svelte'
 
 // The real feels, watched: on the web they do nothing.
@@ -84,6 +85,19 @@ test('draws the bar as wide as the progress', async () => {
   await vi.waitFor(() => {
     expect(bar.getBoundingClientRect().width).toBeCloseTo(track.clientWidth / 2, 0)
   })
+})
+
+test('spreads the colour of a notion over its scenes and the bar above, and over no other notion', async () => {
+  const colored = [{ ...NOTIONS[0], color: '#ffe600' }, NOTIONS[1]]
+  const ink = /--ink: (#\w+)/.exec(themeOf({ color: '#ffe600' })!)![1]
+  const { container } = await render(Presentation, {
+    props: { notions: colored, start: 'one', scene, onnotion: vi.fn(), subjectColors: SUBJECT_COLORS },
+  })
+  await expect.element(page.getByText('fourth scene')).toBeInTheDocument()
+  const notion = (slug: string) => container.querySelector(`[data-notion="${slug}"]`)
+  expect(notion('one')).toHaveStyle({ backgroundColor: 'rgb(255, 230, 0)', color: ink })
+  expect(container.querySelector('header')).toHaveStyle({ color: ink })
+  expect(notion('two')).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)', color: 'rgb(242, 239, 232)' })
 })
 
 test('offers a way out to the home page', async () => {

@@ -4,7 +4,7 @@
      of dots takes the backdrop of the scene on screen, and ripples where the reader taps. -->
 <script
   lang="ts"
-  generics="TScene extends { id: string; backdrop?: Backdrop }, TNotion extends { slug: string; title: string; scenes: TScene[] }"
+  generics="TScene extends { id: string; backdrop?: Backdrop }, TNotion extends { slug: string; title: string; color?: string; tone?: 'bright' | 'deep'; scenes: TScene[] }"
 >
   import ArrowUpIcon from '@lucide/svelte/icons/arrow-up'
   import XIcon from '@lucide/svelte/icons/x'
@@ -14,6 +14,7 @@
   import type { Backdrop, Burst } from '#lib/dotField.ts'
   import { feel } from '#lib/haptics.ts'
   import { observeMiddle } from '#lib/observeMiddle.ts'
+  import { themeOf } from '#lib/theme.ts'
   import DotField from './DotField.svelte'
 
   // start: the notion the address names; onnotion: another notion now fills the screen; subjectColors: the colours of
@@ -144,7 +145,9 @@
   </p>
 
   <header
-    class="absolute inset-x-0 top-0 z-10 flex items-center gap-3 pt-[max(env(safe-area-inset-top),0.75rem)] pr-[max(env(safe-area-inset-right),1rem)] pl-[max(env(safe-area-inset-left),1rem)]"
+    data-flat={current.notion.color}
+    style={themeOf(current.notion)}
+    class="absolute inset-x-0 top-0 z-10 flex text-foreground items-center gap-3 pt-[max(env(safe-area-inset-top),0.75rem)] pr-[max(env(safe-area-inset-right),1rem)] pl-[max(env(safe-area-inset-left),1rem)]"
   >
     <div
       bind:this={track}
@@ -173,7 +176,13 @@
   <main bind:this={container} class="relative h-dvh snap-y snap-mandatory overflow-y-auto">
     {#each shown as notion, position (notion.slug)}
       {@const next = nextOf(notion)}
-      <div data-notion={notion.slug}>
+      <!-- A notion with a colour of its own covers the dots with it. -->
+      <div
+        data-notion={notion.slug}
+        data-flat={notion.color}
+        style={themeOf(notion)}
+        class="text-foreground data-flat:bg-background"
+      >
         {#each notion.scenes as item, index (item.id)}
           <!-- One screen exactly, the line naming the next notion included: the scene gets the room left.
                A scene with snap points of its own (diagram steps) is as tall as they make it, and not a snap point
