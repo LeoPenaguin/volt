@@ -130,6 +130,12 @@
   rotate: -0.8deg;
 }
 
+/* Anton's letters sit in a box much taller than its lines: a highlight filling it would cover the lines around. */
+[data-flat] mark {
+  border-radius: 0;
+  background: linear-gradient(var(--highlight), var(--highlight)) center / 100% 1.1em no-repeat;
+}
+
 [data-flat] .frame summary:focus-visible,
 [data-flat] .frame [tabindex]:focus-visible {
   outline-offset: -6px;
