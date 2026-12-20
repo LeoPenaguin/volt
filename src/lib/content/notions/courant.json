@@ -62,11 +62,21 @@
           "correct": true
         }
       ],
-      "explanation": "Dans une boucle simple, le courant est le même partout. Autant d'électrons entrent dans l'ampoule qu'il en sort : elle ne les « mange » pas.",
-      "note": {
-        "label": "Dans quel sens ?",
-        "text": "Sur les schémas, le courant va du plus vers le moins. Les électrons, eux, vont dans l'autre sens : une convention fixée avant leur découverte, sans effet sur le reste."
-      }
+      "explanation": "Dans une boucle simple, le courant est le même partout. Autant d'électrons entrent dans l'ampoule qu'il en sort : elle ne les « mange » pas."
+    },
+    {
+      "id": "which-way",
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Dans quel sens ?"
+        },
+        {
+          "kind": "text",
+          "text": "Sur les schémas, le courant va du plus vers le moins. Les électrons, eux, vont dans l'autre sens : une convention fixée avant leur découverte, sans effet sur le reste."
+        }
+      ]
     },
     {
       "id": "same-everywhere",

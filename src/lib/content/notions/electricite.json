@@ -107,11 +107,21 @@
           "correct": true
         }
       ],
-      "explanation": "Le fil était déjà plein. La poussée met en marche tous les électrons à la fois, mais chacun avance très lentement : moins d'un millimètre par seconde.",
-      "note": {
-        "label": "Et dans une prise ?",
-        "text": "Le courant y change de sens sans arrêt : les électrons vont et viennent presque sur place. [Continu et alternatif](continu-alternatif#direction) l'explique."
-      }
+      "explanation": "Le fil était déjà plein. La poussée met en marche tous les électrons à la fois, mais chacun avance très lentement : moins d'un millimètre par seconde."
+    },
+    {
+      "id": "in-a-socket",
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Et dans une prise ?"
+        },
+        {
+          "kind": "text",
+          "text": "Le courant y change de sens sans arrêt : les électrons vont et viennent presque sur place. [Continu et alternatif](continu-alternatif#direction) l'explique."
+        }
+      ]
     },
     {
       "id": "energy-carrier",
