@@ -28,7 +28,7 @@ Six types de scène existent : `title` (texte, note en marge facultative, fond d
 
 ### La carte de l'accueil
 
-- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre des points aux couleurs des sujets de la notion (`src/lib/blocks/Cover.svelte`).
+- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre des points de la couleur de la notion (`color`) ou, si elle n'en a pas, aux couleurs de ses sujets (`src/lib/blocks/Cover.svelte`).
 - Nombre d'écrans et temps moyen : calculés depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrits à la main. Le temps compte 200 mots par minute, notes comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
 
 ### Le schéma

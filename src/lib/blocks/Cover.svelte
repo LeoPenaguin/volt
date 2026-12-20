@@ -1,5 +1,5 @@
 <!-- The small picture on a notion's card: one of its diagrams held still at its most telling step or, without one, dots
-     in the colours of its subjects. Decorative: the card says the same in words. -->
+     in its own colour, or else in those of its subjects. Decorative: the card says the same in words. -->
 <script lang="ts">
   import { SUBJECT_COLORS } from '#lib/content/course.ts'
   import type { Notion } from '#lib/content/schema.ts'
@@ -13,11 +13,12 @@
       notion.scenes.flatMap((scene) => ('backdrop' in scene && scene.backdrop ? scene.backdrop.subjects : [])),
     ),
   ])
+  const colors = $derived(notion.color ? [notion.color] : subjects.map((subject) => SUBJECT_COLORS[subject]))
   // Darkened like the backdrops, a little less since the picture is small. Doubled: a gradient needs two stops.
   const stops = $derived(
-    subjects.flatMap((subject) => {
-      const color = `color-mix(in oklab, ${SUBJECT_COLORS[subject]} 60%, var(--paper))`
-      return [color, color]
+    colors.flatMap((color) => {
+      const stop = `color-mix(in oklab, ${color} 60%, var(--paper))`
+      return [stop, stop]
     }),
   )
 </script>
