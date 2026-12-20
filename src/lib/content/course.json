@@ -21,6 +21,7 @@
     "Wh": ["wattheure", "wattheures"],
     "kWh": ["kilowattheure", "kilowattheures"],
     "Hz": ["hertz", "hertz"],
-    "Ω": ["ohm", "ohms"]
+    "Ω": ["ohm", "ohms"],
+    "mAh": ["milliampère-heure", "milliampères-heures"]
   }
 }

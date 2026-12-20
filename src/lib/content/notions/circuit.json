@@ -3,18 +3,26 @@
   "slug": "circuit",
   "title": "Le circuit",
   "summary": "Une boucle fermée : sans elle, rien ne circule.",
-  "cover": { "diagram": "circuit", "step": 1 },
+  "color": "#b8f03c",
+  "tone": "bright",
+  "cover": {
+    "diagram": "circuit",
+    "step": 1
+  },
   "scenes": [
     {
-      "id": "a-loop",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["neutral"],
-        "effects": {
-          "flow": 0.6
+      "id": "torch-question",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Une pile, une ampoule,",
+          "strip": true
+        },
+        {
+          "text": "un seul fil."
         }
-      },
-      "text": "L’électricité ne sert que si elle fait le tour. Ce tour s’appelle un [[circuit]]."
+      ],
+      "text": "L'ampoule reste éteinte. Il manque quelque chose."
     },
     {
       "id": "closing-the-loop",
@@ -22,35 +30,53 @@
       "diagram": "circuit",
       "label": "Une ampoule en haut, une pile en bas, reliées par deux fils qui forment une boucle, avec un interrupteur sur le fil de droite.",
       "steps": [
-        "Une pile, une ampoule, des fils. Tant que la boucle reste ouverte, rien ne se passe.",
-        "La boucle se ferme. Le [[courant]] sort de la pile, traverse l’ampoule et y revient : l’ampoule s’allume.",
-        "Un [[interrupteur]] ouvre la boucle. Le courant s’arrête partout à la fois, et l’ampoule s’éteint."
+        "Une pile, une ampoule, deux fils. Ce tour s'appelle un [[circuit]]. Tant qu'il reste ouvert, rien ne se passe.",
+        "La boucle se ferme. Le [[courant]], ce qui circule, part de la pile, traverse l'ampoule et y revient : elle s'allume.",
+        "Un [[interrupteur]] ouvre la boucle. Le courant s'arrête partout à la fois, et l'ampoule s'éteint."
       ]
+    },
+    {
+      "id": "open-loop-check",
+      "type": "quiz",
+      "question": "On ouvre la boucle juste après l'ampoule. Que se passe-t-il ?",
+      "choices": [
+        {
+          "text": "Elle reste allumée : le courant l'a déjà traversée."
+        },
+        {
+          "text": "L'ampoule s'éteint.",
+          "correct": true
+        }
+      ],
+      "explanation": "Où que la boucle s'ouvre, tout s'arrête partout à la fois. Le courant ne va pas jusqu'à l'ampoule puis s'arrête : il fait le tour, ou rien."
     },
     {
       "id": "switch",
       "type": "title",
-      "backdrop": {
-        "subjects": ["neutral"],
-        "effects": {
-          "breathe": 0.5
-        }
-      },
-      "text": "Un interrupteur ne « coupe » pas l’électricité : il ouvre la boucle. Celui d’une pièce fait exactement ça."
+      "text": "Couper le courant, c'est ouvrir la boucle. L'[[interrupteur]] d'une pièce fait exactement ça."
     },
     {
       "id": "nothing-lost",
       "type": "title",
-      "text": "Comme l’eau dans un tuyau fermé : rien ne se perd, tout fait le tour. Ce qui sort de la pile y revient.",
+      "text": "Comme l'eau dans un tuyau fermé, ==rien ne se perd== : ce qui sort de la pile y revient.",
       "note": {
         "label": "Et la pile, alors ?",
-        "text": "Elle ne se vide pas de courant : elle perd peu à peu sa capacité à le pousser. Cette poussée, c’est [la tension](tension#push-is-voltage)."
+        "text": "Elle ne se vide pas de charges : elle épuise peu à peu une réserve chimique, et pousse de moins en moins. Cette poussée, c'est [la tension](tension#push-is-voltage)."
       }
     },
     {
       "id": "two-wires",
-      "type": "title",
-      "text": "C’est pour ça qu’un câble d’appareil contient au moins deux fils : un pour l’aller, un pour le retour.",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Dans chaque câble,",
+          "strip": true
+        },
+        {
+          "text": "deux fils."
+        }
+      ],
+      "text": "Au moins : un pour l'aller, un pour le retour. Sans retour, pas de boucle.",
       "home": "Voir les notions"
     }
   ]

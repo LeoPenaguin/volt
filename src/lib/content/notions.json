@@ -1,12 +1,15 @@
 [
   "introduction",
-  "etages",
+  "electricite",
   "circuit",
-  "courant",
   "tension",
+  "courant",
   "resistance",
   "puissance",
   "energie",
   "continu-alternatif",
-  "securite"
+  "securite",
+  "etiquette",
+  "pieces",
+  "etages"
 ]

@@ -3,41 +3,44 @@
   "slug": "securite",
   "title": "Court-circuit et sécurité",
   "summary": "Le raccourci qui fait chauffer les fils, et ce qui protège les maisons et les corps.",
-  "cover": { "diagram": "short-circuit", "step": 1 },
+  "color": "#ffd21a",
+  "tone": "deep",
+  "cover": {
+    "diagram": "short-circuit",
+    "step": 1
+  },
   "scenes": [
     {
       "id": "shortcut",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["danger"],
-        "effects": {
-          "flow": 1.5
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Un fil de trop,",
+          "strip": true
         },
-        "burst": "surge",
-        "restart": true
-      },
-      "text": "Un [[court-circuit]], c’est un raccourci. Le [[courant]] trouve un chemin qui ne le freine presque pas, et il s’y précipite."
+        {
+          "text": "tout"
+        },
+        {
+          "text": "chauffe."
+        }
+      ],
+      "text": "Un [[court-circuit]], c'est un raccourci : le [[courant]] trouve un chemin qui ne le freine presque pas, et s'y précipite."
     },
     {
       "id": "short",
       "type": "diagram",
       "diagram": "short-circuit",
-      "label": "Une pile, une ampoule et des fils en boucle, avec un fusible sur le fil de gauche. Puis un fil qui contourne l’ampoule.",
+      "label": "Une pile, une ampoule et des fils en boucle, avec un fusible sur le fil de gauche. Puis un fil qui contourne l'ampoule.",
       "steps": [
-        "Un circuit normal : le courant traverse l’ampoule, qui le freine. Elle s’allume.",
-        "Un fil relie les deux côtés de l’ampoule. Le courant prend ce raccourci sans frein : il devient énorme, et les fils chauffent.",
-        "Un [[fusible]] fond et ouvre la boucle. Tout s’arrête avant que les fils ne prennent feu."
+        "Un circuit normal : le courant traverse l'ampoule, qui le freine. Elle s'allume.",
+        "Un fil relie les deux côtés de l'ampoule. Le courant prend ce raccourci sans frein : il devient énorme, et les fils chauffent.",
+        "Un [[fusible]] fond et ouvre la boucle. Tout s'arrête avant que les fils ne prennent feu."
       ]
     },
     {
       "id": "why-huge",
       "type": "title",
-      "backdrop": {
-        "subjects": ["danger", "current"],
-        "effects": {
-          "flow": 1.5
-        }
-      },
       "text": "Pourquoi énorme ? Le courant dépend de ce qui pousse et de [ce qui freine](resistance#brake). Sans frein, plus rien ne le limite.",
       "note": {
         "label": "La formule",
@@ -47,16 +50,37 @@
     {
       "id": "protections",
       "type": "title",
-      "text": "Les maisons sont protégées. Un [[disjoncteur]] coupe tout en cas de court-circuit. Un [[differentiel|différentiel]] coupe dès que du courant s’échappe, par exemple à travers un corps."
+      "text": "Au tableau électrique, chaque [[disjoncteur]] surveille une ligne. Il la coupe en cas de court-circuit, ou de [[surcharge]] : trop d'appareils qui tirent ensemble sur la même ligne."
+    },
+    {
+      "id": "power-strip-check",
+      "type": "quiz",
+      "question": "Sur une multiprise de 16 A, deux radiateurs de 2 000 W. Est-ce trop ?",
+      "choices": [
+        {
+          "text": "Oui : ensemble, ils dépassent ce qu'elle supporte.",
+          "correct": true
+        },
+        {
+          "text": "Non : chacun reste sous la limite."
+        }
+      ],
+      "explanation": "Elle supporte 16 × 230 = {3 680 W}. Les deux radiateurs demandent 2 × 2 000 = {4 000 W} : elle chauffe, et ce n'est pas le rôle du disjoncteur de la surveiller."
+    },
+    {
+      "id": "earth",
+      "type": "title",
+      "text": "Le fil vert et jaune, c'est la [[terre]] : il emmène vers le sol le courant qui s'échapperait par la carcasse d'un appareil. Le [[differentiel|différentiel]] coupe alors, dès {30 mA} de fuite."
     },
     {
       "id": "body",
       "type": "title",
-      "text": "Le corps conduit le courant : mal, mais il conduit. Un courant de {30 mA} qui le traverse peut déjà être dangereux."
+      "text": "Le corps conduit le courant, mal mais il conduit. Dès {30 mA}, un courant qui le traverse peut être dangereux. S'il blesse, c'est une [[electrisation|électrisation]] ; s'il tue, une électrocution."
     },
     {
       "id": "rules",
       "type": "slide",
+      "home": "Voir les notions",
       "pieces": [
         {
           "kind": "heading",
@@ -72,7 +96,7 @@
           "pieces": [
             {
               "kind": "text",
-              "text": "==Débrancher== avant d’ouvrir un appareil.",
+              "text": "==Débrancher== avant d'ouvrir un appareil.",
               "size": "l"
             },
             {
@@ -82,7 +106,7 @@
             },
             {
               "kind": "text",
-              "text": "==Garder l’eau loin== des prises.",
+              "text": "==Garder l'eau loin== des prises.",
               "size": "l"
             }
           ]
@@ -92,8 +116,7 @@
           "label": "Et les piles ?",
           "text": "Une pile de {1,5 V} ne pousse pas assez fort pour traverser la peau : elle se manipule sans risque. Mais une batterie en court-circuit chauffe très fort, et peut prendre feu."
         }
-      ],
-      "home": "Voir les notions"
+      ]
     }
   ]
 }

@@ -1,0 +1,139 @@
+{
+  "$schema": "../notion.schema.json",
+  "slug": "electricite",
+  "title": "Qu'est-ce que l'électricité ?",
+  "summary": "Des charges minuscules, déjà présentes dans chaque fil, et l'énergie qu'elles transportent.",
+  "color": "#b48cff",
+  "tone": "deep",
+  "cover": {
+    "diagram": "water-pipe",
+    "step": 1
+  },
+  "scenes": [
+    {
+      "id": "door-spark",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Une poignée de porte,",
+          "strip": true
+        },
+        {
+          "text": "clac."
+        }
+      ],
+      "text": "Une petite étincelle, un picotement au bout du doigt. C'est de l'électricité, la même que dans une lampe ou une perceuse."
+    },
+    {
+      "id": "tiny-charges",
+      "type": "title",
+      "text": "Toute matière contient des grains minuscules qui portent une [[charge|charge électrique]]. Bien trop petits pour être vus, même au microscope ordinaire."
+    },
+    {
+      "id": "two-kinds",
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Deux sortes de charges"
+        },
+        {
+          "kind": "text",
+          "text": "Les **positives** et les **négatives**, qui s'attirent. D'habitude, il y en a autant des deux : elles s'équilibrent."
+        },
+        {
+          "kind": "card",
+          "pieces": [
+            {
+              "kind": "heading",
+              "text": "L'étincelle",
+              "size": "m"
+            },
+            {
+              "kind": "text",
+              "text": "Sur un tapis, le corps se charge un peu. Près de la poignée, le surplus saute d'un coup."
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "label": "Électricité statique",
+          "text": "Des charges qui s'accumulent au lieu de circuler. La suite du parcours parle de charges qui circulent."
+        }
+      ]
+    },
+    {
+      "id": "free-electrons",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Un fil de cuivre",
+          "strip": true
+        },
+        {
+          "text": "est déjà"
+        },
+        {
+          "text": "plein."
+        }
+      ],
+      "text": "Dans un métal, certaines charges négatives se déplacent librement : les [[electron|électrons]]. Il y en a d'un bout à l'autre du fil, même débranché."
+    },
+    {
+      "id": "full-pipe",
+      "type": "diagram",
+      "diagram": "water-pipe",
+      "label": "Un tuyau en boucle fermée, avec une pompe sur le côté gauche : vide, puis plein d'eau immobile, puis l'eau circule.",
+      "steps": [
+        "Un fil ressemble à un tuyau. Mais pas à un tuyau vide, qu'il faudrait d'abord remplir.",
+        "À un tuyau déjà plein : d'eau pour le tuyau, d'électrons pour le fil. Rien ne bouge encore.",
+        "Quelque chose pousse, et tout avance à la fois, partout dans la boucle. Cette poussée, c'est [la tension](tension#push-is-voltage)."
+      ]
+    },
+    {
+      "id": "where-from",
+      "type": "quiz",
+      "question": "On appuie sur l'interrupteur, la lampe s'allume. D'où viennent les électrons qui la traversent ?",
+      "choices": [
+        {
+          "text": "De la centrale électrique, arrivés à toute vitesse."
+        },
+        {
+          "text": "De l'interrupteur, qui les envoie."
+        },
+        {
+          "text": "Du fil lui-même : ils y étaient déjà.",
+          "correct": true
+        }
+      ],
+      "explanation": "Le fil était déjà plein. La poussée met en marche tous les électrons à la fois, mais chacun avance très lentement : moins d'un millimètre par seconde.",
+      "note": {
+        "label": "Et dans une prise ?",
+        "text": "Le courant y change de sens sans arrêt : les électrons vont et viennent presque sur place. [Continu et alternatif](continu-alternatif#direction) l'explique."
+      }
+    },
+    {
+      "id": "energy-carrier",
+      "type": "title",
+      "text": "Ce que les électrons apportent, c'est de l'[[energie|énergie]] : de quoi chauffer, éclairer, faire tourner. La lampe ==prend l'énergie au passage== et laisse les électrons continuer leur chemin."
+    },
+    {
+      "id": "charges-that-move",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "L'électricité,",
+          "strip": true
+        },
+        {
+          "text": "des charges"
+        },
+        {
+          "text": "qui bougent."
+        }
+      ],
+      "text": "Elles sont déjà dans chaque fil. L'interrupteur n'envoie rien : il les laisse avancer, à condition que la boucle soit fermée. C'est [le circuit](circuit#closing-the-loop).",
+      "home": "Voir les notions"
+    }
+  ]
+}

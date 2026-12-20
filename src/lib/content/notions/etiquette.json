@@ -1,0 +1,143 @@
+{
+  "$schema": "../notion.schema.json",
+  "slug": "etiquette",
+  "title": "Lire une étiquette",
+  "summary": "Les quelques lignes sous un chargeur disent ce qu'il accepte et ce qu'il fournit.",
+  "color": "#ff5c5c",
+  "tone": "bright",
+  "scenes": [
+    {
+      "id": "label-intro",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Sous chaque chargeur,",
+          "strip": true
+        },
+        {
+          "text": "une petite"
+        },
+        {
+          "text": "notice."
+        }
+      ],
+      "text": "Quelques lignes en tout petit, souvent en anglais. Elles disent ce que l'appareil accepte et ce qu'il fournit."
+    },
+    {
+      "id": "label-input",
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "INPUT : ce qui entre"
+        },
+        {
+          "kind": "text",
+          "text": "« INPUT 100-240V~ 50/60Hz 0.5A » : il accepte le [[secteur]] de presque tous les pays, de 100 à 240 volts, en alternatif, à 50 ou 60 hertz."
+        },
+        {
+          "kind": "card",
+          "pieces": [
+            {
+              "kind": "text",
+              "text": "{0,5 A} : un maximum, pas sa consommation habituelle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label-output",
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "OUTPUT : ce qui sort"
+        },
+        {
+          "kind": "text",
+          "text": "« OUTPUT 5V 3A », avec le symbole du continu. Il fournit {5 V} en continu, et jusqu'à {3 A}."
+        },
+        {
+          "kind": "card",
+          "pieces": [
+            {
+              "kind": "text",
+              "text": "5 × 3 = {15 W} : sa puissance, parfois écrite à côté."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charger-check",
+      "type": "quiz",
+      "question": "Un appareil demande 5 V et 2 A. Un chargeur fournit 5 V et jusqu'à 3 A. Convient-il ?",
+      "choices": [
+        {
+          "text": "Oui : même tension, et assez de courant.",
+          "correct": true
+        },
+        {
+          "text": "Non : 3 A, c'est trop, l'appareil va griller."
+        },
+        {
+          "text": "Non : il faut exactement 2 A."
+        }
+      ],
+      "explanation": "La tension doit correspondre. Le courant, l'appareil le tire selon ses besoins : un chargeur qui peut en fournir plus ne le force pas."
+    },
+    {
+      "id": "mah",
+      "type": "title",
+      "text": "Sur une batterie : {5 000 mAh}, des [[milliampere-heure|milliampères-heures]]. C'est une quantité de charges, pas une énergie : il faut aussi la tension.",
+      "note": {
+        "label": "Pour retrouver des wattheures",
+        "text": "mAh × tension ÷ 1 000. Pour {5 000 mAh} à {3,7 V} : 5 000 × 3,7 ÷ 1 000 = {18,5 Wh}."
+      }
+    },
+    {
+      "id": "label-symbols",
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Trois symboles"
+        },
+        {
+          "kind": "text",
+          "text": "**Un carré dans un carré** : [[double-isolation|double isolation]], pas besoin de terre.",
+          "size": "s"
+        },
+        {
+          "kind": "text",
+          "text": "**Une poubelle barrée** : il se répare, ou se dépose en point de collecte.",
+          "size": "s"
+        },
+        {
+          "kind": "text",
+          "text": "**CE** : le fabricant déclare suivre les règles européennes. Pas un label de qualité.",
+          "size": "s"
+        }
+      ]
+    },
+    {
+      "id": "label-close",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Avant d'en racheter un,",
+          "strip": true
+        },
+        {
+          "text": "retourner"
+        },
+        {
+          "text": "le chargeur."
+        }
+      ],
+      "text": "Tension, courant, puissance : l'étiquette dit presque tout. Un chargeur qui dort dans un tiroir convient souvent.",
+      "home": "Voir les notions"
+    }
+  ]
+}

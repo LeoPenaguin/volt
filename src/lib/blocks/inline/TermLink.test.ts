@@ -1,6 +1,7 @@
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { expect, test, vi } from 'vitest'
+import { expect, onTestFinished, test, vi } from 'vitest'
+import { TERMS } from '#lib/content/glossary.ts'
 import { feel } from '#lib/haptics.ts'
 import TermLink from './TermLink.svelte'
 
@@ -28,9 +29,13 @@ test('links the card to the scene that explains the term, and closes it on the w
 })
 
 test('offers no way back for a term no scene explains yet', async () => {
-  await render(TermLink, { props: { term: 'led', label: 'LED' } })
-  await page.getByRole('button', { name: 'LED' }).click()
-  await expect.element(page.getByRole('dialog', { name: 'LED' })).toBeVisible()
+  onTestFinished(() => {
+    delete TERMS.unexplained
+  })
+  TERMS.unexplained = { label: 'Inexpliqué', definition: 'Un mot sans scène.' }
+  await render(TermLink, { props: { term: 'unexplained', label: 'mot' } })
+  await page.getByRole('button', { name: 'mot' }).click()
+  await expect.element(page.getByRole('dialog', { name: 'Inexpliqué' })).toBeVisible()
   await expect.element(page.getByRole('link', { name: 'Revoir l’explication' })).not.toBeInTheDocument()
 })
 

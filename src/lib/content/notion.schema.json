@@ -466,7 +466,7 @@
                                 },
                                 "unit": {
                                   "type": "string",
-                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                                 },
                                 "value": {
                                   "type": "number",
@@ -485,7 +485,7 @@
                                 },
                                 "unit": {
                                   "type": "string",
-                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                                 },
                                 "value": {
                                   "type": "number",
@@ -504,7 +504,7 @@
                                 },
                                 "unit": {
                                   "type": "string",
-                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                                  "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                                 },
                                 "value": {
                                   "type": "number",
@@ -634,7 +634,7 @@
                       },
                       "unit": {
                         "type": "string",
-                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                       },
                       "value": {
                         "type": "number",
@@ -653,7 +653,7 @@
                       },
                       "unit": {
                         "type": "string",
-                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                       },
                       "value": {
                         "type": "number",
@@ -672,7 +672,7 @@
                       },
                       "unit": {
                         "type": "string",
-                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω"]
+                        "enum": ["V", "A", "mA", "W", "kW", "h", "Wh", "kWh", "Hz", "Ω", "mAh"]
                       },
                       "value": {
                         "type": "number",

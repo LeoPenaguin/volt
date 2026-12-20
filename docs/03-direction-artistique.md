@@ -20,7 +20,7 @@ Les textes de l'appli sont en français.
 >
 > Deux opérations suffisent pour tout comprendre ici : multiplier et diviser.
 >
-> Les notions sont indépendantes. Commencez par celle qui vous intrigue.
+> Les cours suivent un ordre conseillé, jamais imposé : chacun peut s'ouvrir en premier.
 
 ## Un domaine qui n'appartient à personne
 
@@ -46,7 +46,7 @@ L'électronique passe pour un milieu masculin, sans aucune raison. Volt ne doit 
 
 ## Direction à l'essai : un aplat par cours
 
-Depuis le 20 décembre 2026, sur une seule notion pilote, la tension. Si l'essai est validé, cette direction remplace le fond sombre et la trame de points dans toutes les présentations ; le reste de ce document sera alors réécrit. En attendant, les autres notions suivent les règles ci-dessous.
+Depuis le 20 décembre 2026, d'abord sur la tension, puis sur tous les cours : chacun a sa couleur et aucun n'utilise plus la trame de points. Si l'essai est validé, le reste de ce document sera réécrit. Une notion sans `color` suit encore les règles ci-dessous.
 
 - **Une couleur vive par cours, une seule**, en aplat du premier au dernier écran (`color` dans le JSON de la notion). Pas de changement de couleur d'une scène à l'autre, pas de trame de points.
 - **Tout ce qui est posé dessus s'y adapte** : texte, barre de progression, boutons, cartes, schémas, fiches du glossaire. L'encre n'est ni noire ni blanche : c'est une nuance de la couleur du cours, foncée sur une couleur vive, claire sur une couleur profonde, la plus proche du fond qui reste lisible (calculée dans `src/lib/theme.ts`, au plus près du contraste AA de 4,5:1, jamais en dessous, vérifié par un test) ; le reste en découle (`[data-flat]` dans `layout.css`). La mise en évidence se fait en négatif : texte couleur du cours sur encre.
@@ -60,18 +60,23 @@ Depuis le 20 décembre 2026, sur une seule notion pilote, la tension. Si l'essai
 
 ### Un cours, une couleur
 
-Chaque cours a sa couleur, et une seule : elle devient son repère, de l'accueil à la dernière scène. Une fois l'essai validé, chaque notion reçoit la sienne dans `color`. Point de départ, à choisir et ajuster ensemble ; seule la tension est en place.
+Chaque cours a sa couleur, et une seule : elle devient son repère, de l'accueil à la dernière scène. La seconde couleur (le fond en `deep`, l'encre en `bright`) est calculée par `src/lib/theme.ts`.
 
-| Cours                         | Couleur de départ | État                    |
-| ----------------------------- | ----------------- | ----------------------- |
-| La tension                    | `#ff5a1f`         | à l'essai               |
-| Le courant                    | `#2340ff`         | proposition             |
-| La résistance                 | `#7b2ff7`         | proposition             |
-| La puissance                  | `#ff3d9a`         | proposition             |
-| L'énergie                     | `#3ddc84`         | proposition             |
-| Continu et alternatif         | `#00c2c7`         | proposition             |
-| Court-circuit et sécurité     | `#e4003a`         | proposition             |
-| Introduction, étages, circuit | à choisir         | trois teintes à trouver |
+| Cours                         | `color`   | `tone`   |
+| ----------------------------- | --------- | -------- |
+| Introduction                  | `#4cc3ff` | `bright` |
+| Qu'est-ce que l'électricité ? | `#b48cff` | `deep`   |
+| Le circuit                    | `#b8f03c` | `bright` |
+| La tension (volt)             | `#ff5a1f` | `deep`   |
+| Le courant (ampère)           | `#2bd9c8` | `deep`   |
+| La résistance (ohm)           | `#ff3b5c` | `deep`   |
+| La puissance (watt)           | `#ffa62b` | `bright` |
+| L'énergie (wattheure)         | `#4d9dff` | `deep`   |
+| Continu et alternatif (hertz) | `#f55cff` | `deep`   |
+| Court-circuit et sécurité     | `#ffd21a` | `deep`   |
+| Lire une étiquette            | `#ff5c5c` | `bright` |
+| Ouvrir un appareil            | `#45e35f` | `deep`   |
+| Les étages de l'électronique  | `#a07bff` | `bright` |
 
 Photos de l'essai (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Commons :
 

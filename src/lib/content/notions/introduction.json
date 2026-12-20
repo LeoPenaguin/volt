@@ -3,22 +3,38 @@
   "slug": "introduction",
   "title": "Introduction",
   "summary": "Quatre mots sur chaque étiquette, deux opérations pour les comprendre.",
+  "color": "#4cc3ff",
+  "tone": "bright",
   "scenes": [
     {
       "id": "everywhere",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["neutral"],
-        "effects": {
-          "breathe": 1
+      "type": "poster",
+      "lines": [
+        {
+          "text": "L'électricité est partout.",
+          "strip": true
+        },
+        {
+          "text": "On la voit"
+        },
+        {
+          "text": "rarement."
         }
-      },
-      "text": "L'électricité est partout. On la voit rarement."
+      ],
+      "text": "Elle allume une lampe, fait tourner une perceuse, chauffe une bouilloire. Ce qui se passe entre l'interrupteur et la lampe reste caché."
     },
     {
       "id": "four-words",
-      "type": "title",
-      "text": "[[volt|Volt]], [[ampere|ampère]], [[watt]], [[hertz]]. Quatre mots sur chaque étiquette, rarement expliqués."
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Volt, ampère,"
+        },
+        {
+          "text": "watt, hertz."
+        }
+      ],
+      "text": "[[volt|Volt]], [[ampere|ampère]], [[watt]], [[hertz]] : quatre mots sur chaque étiquette, rarement expliqués. Chacun a son cours."
     },
     {
       "id": "two-operations",
@@ -32,17 +48,17 @@
     {
       "id": "everyday-math",
       "type": "title",
-      "text": "10 % de batterie par heure × 5 heures = 50 %\n==On multiplie.==\n\n100 % ÷ 10 % par heure = 10 heures\n==On divise.=="
+      "text": "10 % de batterie par heure × 5 heures = 50 %\n==On multiplie.==\n\n100 % ÷ 10 % par heure = 10 heures\n==On divise.=="
     },
     {
       "id": "start-anywhere",
       "type": "title",
-      "text": "Les notions sont indépendantes. Commencez par celle qui vous intrigue.",
-      "home": "Voir les notions",
+      "text": "Les cours suivent un ordre conseillé, jamais imposé : chacun peut s'ouvrir en premier. Un mot vu ailleurs y est rappelé en quelques mots.",
       "note": {
         "label": "Par où commencer ?",
-        "text": "Par exemple par [la tension](tension#what-pushes), avec un circuit d'eau."
-      }
+        "text": "Par exemple par [ce qui passe dans un fil](electricite#door-spark)."
+      },
+      "home": "Voir les notions"
     }
   ]
 }

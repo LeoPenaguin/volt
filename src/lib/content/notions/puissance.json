@@ -2,57 +2,71 @@
   "$schema": "../notion.schema.json",
   "slug": "puissance",
   "title": "La puissance (watt)",
-  "summary": "L’énergie utilisée à chaque seconde : la tension multipliée par le courant.",
+  "summary": "L'énergie utilisée à chaque seconde : la tension multipliée par le courant.",
+  "color": "#ffa62b",
+  "tone": "bright",
   "scenes": [
+    {
+      "id": "same-socket",
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Même prise,",
+          "strip": true
+        },
+        {
+          "text": "cent fois"
+        },
+        {
+          "text": "plus."
+        }
+      ],
+      "text": "Un sèche-cheveux et un chargeur de téléphone se branchent au même endroit. L'un utilise cent fois plus que l'autre."
+    },
     {
       "id": "each-second",
       "type": "title",
-      "backdrop": {
-        "subjects": ["power"],
-        "effects": {
-          "breathe": 1
-        }
-      },
-      "text": "La [[puissance]], c’est l’énergie qu’un appareil utilise à chaque seconde. Elle se mesure en [[watt|watts]]."
+      "text": "L'[[energie|énergie]] qu'un appareil utilise à chaque seconde, c'est sa [[puissance]]. Elle se mesure en [[watt|watts]], notés W."
     },
     {
       "id": "on-labels",
       "type": "title",
-      "text": "Elle est écrite presque partout. Une ampoule LED : {8 W}. Un chargeur de téléphone : {20 W}. Un sèche-cheveux : {2 kW}, soit 2 000 watts."
+      "text": "Elle est écrite presque partout. Une ampoule LED : {8 W}. Un chargeur de téléphone : {20 W}. Un sèche-cheveux : {2 kW}, deux [[kilowatt|kilowatts]], soit 2 000 watts."
     },
     {
-      "id": "push-and-flow",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["voltage", "current"],
-        "effects": {
-          "slope": 1,
-          "flow": 1
+      "id": "rank-check",
+      "type": "quiz",
+      "question": "Lequel utilise le plus de puissance ?",
+      "choices": [
+        {
+          "text": "Une perceuse"
+        },
+        {
+          "text": "Une machine à coudre"
+        },
+        {
+          "text": "Une bouilloire",
+          "correct": true
+        },
+        {
+          "text": "Une lampe"
         }
-      },
-      "text": "Ce chiffre vient de deux choses : [la poussée](tension#push-is-voltage) et [le débit](courant#counting). Une forte poussée et un gros débit donnent beaucoup de puissance."
+      ],
+      "explanation": "La bouilloire, environ {2 200 W}. Puis la perceuse, environ {700 W}, la machine à coudre, environ {100 W}, la lampe, environ {8 W}. Ce qui chauffe demande le plus."
     },
     {
       "id": "multiply",
       "type": "title",
-      "backdrop": {
-        "subjects": ["voltage", "current", "power"],
-        "effects": {
-          "slope": 1,
-          "flow": 1
-        },
-        "size": 1.2
-      },
-      "text": "La puissance, c’est la tension multipliée par le courant. Une bouilloire sur une prise :\n{230 V} × {10 A} = {2 300 W}",
+      "text": "Une forte [poussée](tension#push-is-voltage) et un gros [débit](courant#counting) donnent beaucoup de puissance : la tension multipliée par le courant. Une bouilloire :\n{230 V} × {10 A} = {2 300 W}",
       "note": {
         "label": "La formule",
-        "text": "Puissance = tension × courant. En symboles : P = U × I."
+        "text": "Puissance = tension × courant. En symboles : P = U × I. Exacte pour ce qui chauffe ; pour un moteur ou un chargeur branché sur la prise, une bonne approximation."
       }
     },
     {
       "id": "try",
       "type": "calculator",
-      "text": "Essayez : choisissez la valeur à calculer, puis changez les deux autres.",
+      "text": "Choisissez la valeur à calculer, puis changez les deux autres.",
       "quantities": [
         {
           "label": "Tension",
@@ -72,14 +86,14 @@
       ]
     },
     {
-      "id": "divide",
+      "id": "power-strip",
       "type": "title",
-      "text": "Dans l’autre sens, on divise. Un chargeur de {20 W} sur une prise de {230 V} :\n20 ÷ 230 = moins d’un dixième d’ampère."
+      "text": "Une multiprise est faite pour {16 A} au plus. Sur une prise : 16 × 230 = {3 680 W}. Deux radiateurs de {2 000 W} la dépassent déjà."
     },
     {
       "id": "not-better",
       "type": "title",
-      "text": "Plus de watts ne veut pas dire « meilleur », seulement « plus gourmand ». Une ampoule LED de {8 W} éclaire autant qu’une ancienne ampoule de {60 W}.",
+      "text": "Plus de watts ne veut pas dire « meilleur », seulement ==« plus gourmand »==. Une ampoule LED de {8 W} éclaire autant qu'une ancienne ampoule de {60 W}.",
       "home": "Voir les notions"
     }
   ]
