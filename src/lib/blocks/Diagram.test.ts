@@ -35,6 +35,12 @@ test('lists one caption per step, in order', async () => {
     .toBeInTheDocument()
 })
 
+test('stops at every step, however strong the swipe', async () => {
+  const screen = await renderDiagram()
+  const steps = [...screen.container.querySelectorAll('ol[aria-hidden="true"] > li')]
+  expect(steps.map((step) => getComputedStyle(step).scrollSnapStop)).toEqual(['always', 'always', 'always'])
+})
+
 test('moves to the step whose screen is scrolled to', async () => {
   const screen = await renderDiagram()
   const drawing = page.getByRole('img', { name: 'Un tuyau en boucle' })

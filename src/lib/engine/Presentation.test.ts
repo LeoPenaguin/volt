@@ -124,6 +124,11 @@ test('names the next notion at the bottom of the last scene, within its screen, 
   expect(sectionOf(screen.container, 'fifth').textContent).not.toContain('Cours suivant')
 })
 
+test('stops at every scene, however strong the swipe', async () => {
+  const { screen } = await renderPresentation()
+  expect(getComputedStyle(sectionOf(screen.container, 'first')).scrollSnapStop).toBe('always')
+})
+
 test('leaves snapping to the steps of a scene that has its own snap points', async () => {
   const steps = createRawSnippet((item: () => { id: string }) => ({
     render: () =>

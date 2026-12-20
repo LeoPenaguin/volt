@@ -85,7 +85,7 @@
   <!-- One empty screen per step, to scroll through; screen readers get the captions above. -->
   <ol class="mt-[-100dvh]" aria-hidden="true">
     {#each steps, index (index)}
-      <li bind:this={stepScreens[index]} class="h-dvh snap-start"></li>
+      <li bind:this={stepScreens[index]} class="h-dvh snap-start snap-always"></li>
     {/each}
   </ol>
 </div>

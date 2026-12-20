@@ -55,7 +55,7 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 
 ## Ce que fait le moteur aujourd'hui
 
-- `src/lib/engine/Presentation.svelte` affiche les scènes l'une sous l'autre, chacune de la hauteur de l'écran, avec un défilement qui s'arrête à chaque scène (`scroll-snap`).
+- `src/lib/engine/Presentation.svelte` affiche les scènes l'une sous l'autre, chacune de la hauteur de l'écran, avec un défilement qui s'arrête à chaque scène (`scroll-snap`). Un geste, même fort, n'avance que d'un écran (`scroll-snap-stop: always`), étapes d'un schéma comprises.
 - Toutes les notions se suivent dans ce même défilement, dans l'ordre de la grille : passer à la notion suivante ou revenir à la précédente, c'est un scroll de plus, comme entre deux scènes. `/notion/tension` ouvre la bande sur la notion tension ; la page prérendue ne contient qu'elle, les autres s'ajoutent autour une fois la page chargée, sans déplacer ce qui est à l'écran. L'adresse, le titre de l'onglet et le titre lu par les lecteurs d'écran suivent la notion à l'écran (sans navigation : un rechargement rouvre la notion en cours).
 - Une scène peut être plus haute que l'écran (un schéma à trois étapes en fait trois). La scène courante est celle qui traverse le milieu de l'écran (`IntersectionObserver`, `src/lib/observeMiddle.ts`) : elle donne l'annonce « Scène X sur N » aux lecteurs d'écran.
 - La barre de progression (`WaveProgress.svelte`) montre la place de la scène en cours dans la notion : « scène 3 sur 9 » la remplit aux trois neuvièmes. Les étapes d'un schéma ne la font pas avancer.

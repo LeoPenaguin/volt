@@ -160,11 +160,12 @@
           <!-- One screen exactly, the line naming the next notion included: the scene gets the room left.
                A scene with snap points of its own (diagram steps) is as tall as they make it, and not a snap point
                itself: WebKit lets a snap area taller than the screen stop anywhere inside it, between the steps. -->
+          <!-- snap-always: one swipe, however strong, moves one screen. -->
           {@const last = next && index === notion.scenes.length - 1}
           <section
             id={item.id}
             bind:this={sections[offsets[position] + index]}
-            class="flex h-dvh snap-start flex-col has-[.snap-start]:h-auto has-[.snap-start]:snap-align-none"
+            class="flex h-dvh snap-start snap-always flex-col has-[.snap-start]:h-auto has-[.snap-start]:snap-align-none"
           >
             <div class="min-h-0 flex-1">{@render scene(item)}</div>
             {#if last}
