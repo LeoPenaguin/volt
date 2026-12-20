@@ -5,4 +5,3 @@ if [ "$branch" != main ] && ! echo "$branch" | grep -Eq '^(feat|fix|refactor|per
   exit 1
 fi
 pnpm test
-pnpm test:e2e

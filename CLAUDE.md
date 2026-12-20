@@ -46,7 +46,7 @@ Garder la séparation : logique pure dans `lib/`, moteur indépendant des blocs,
 | Schémas JSON du contenu, après un changement de `content/schema.ts`            | `pnpm content:schema`                                        |
 | Apps mobiles : build + synchro, build + synchro + Xcode, ouvrir Android Studio | `pnpm mobile:sync`, `pnpm mobile:ios`, `pnpm mobile:android` |
 
-Hooks (Husky) : **pre-commit** = lint + types ; **commit-msg** = commitlint ; **pre-push** = nom de branche + tests unitaires (100 %) + e2e. Ne jamais les contourner (`--no-verify`) : corriger la cause.
+Hooks (Husky) : **pre-commit** = lint + types ; **commit-msg** = commitlint ; **pre-push** = nom de branche + tests unitaires (100 %). Les e2e tournent dans la CI, sur chaque PR : ne pas fusionner avant qu'elle soit verte. Ne jamais les contourner (`--no-verify`) : corriger la cause.
 
 ## Langues
 
