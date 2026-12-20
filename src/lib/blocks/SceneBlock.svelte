@@ -2,6 +2,7 @@
 <script lang="ts">
   import Calculator from './Calculator.svelte'
   import Diagram from './Diagram.svelte'
+  import Opening from './Opening.svelte'
   import Piece from './Piece.svelte'
   import Poster from './Poster.svelte'
   import Quiz from './Quiz.svelte'
@@ -12,7 +13,9 @@
   let { scene }: { scene: Scene } = $props()
 </script>
 
-{#if scene.type === 'title'}
+{#if scene.type === 'opening'}
+  <Opening number={scene.number} title={scene.title} summary={scene.summary} />
+{:else if scene.type === 'title'}
   <Title text={scene.text} note={scene.note} home={scene.home} framed={scene.backdrop !== undefined} />
 {:else if scene.type === 'poster'}
   <Poster lines={scene.lines} text={scene.text} image={scene.image} note={scene.note} home={scene.home} />

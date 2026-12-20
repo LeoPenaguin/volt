@@ -6,6 +6,7 @@
   "color": "#ff5a1f",
   "tone": "deep",
   "accent": "#2d0c00",
+  "light": "#ffd9c4",
   "cover": {
     "diagram": "water-tower",
     "step": 1

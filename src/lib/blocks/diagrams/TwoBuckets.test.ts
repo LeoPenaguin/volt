@@ -16,9 +16,10 @@ test('describes the drawing to screen readers', async () => {
 
 test('fills both buckets to the same level after a year', async () => {
   await renderAt(2)
-  await expect.element(page.getByTestId('time')).toHaveTextContent('1 an')
-  await expect.element(page.getByTestId('water').first()).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 0, 0)' })
-  await expect.element(page.getByTestId('water').last()).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 0, 0)' })
+  await expect.element(page.getByTestId('time')).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 300, 0)' })
+  await expect.element(page.getByTestId('same')).toHaveStyle({ opacity: '1' })
+  await expect.element(page.getByTestId('water').first()).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 0, -150)' })
+  await expect.element(page.getByTestId('water').last()).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 0, -150)' })
 })
 
 test('runs the jet now and then, and pauses it off screen', async () => {

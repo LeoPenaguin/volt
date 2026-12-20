@@ -3,6 +3,22 @@ import { render } from 'vitest-browser-svelte'
 import { expect, test } from 'vitest'
 import SceneBlock from './SceneBlock.svelte'
 
+test('renders the title page of a notion with its number, title and summary', async () => {
+  await render(SceneBlock, {
+    props: { scene: { id: 'one-opening', type: 'opening', number: 4, title: 'La tension', summary: 'Ce qui pousse.' } },
+  })
+  await expect.element(page.getByRole('img', { name: 'Cours 4' })).toBeVisible()
+  await expect.element(page.getByText('La tension')).toBeVisible()
+  await expect.element(page.getByText('Ce qui pousse.')).toBeVisible()
+})
+
+test('renders the title page of a notion that stands apart without a number', async () => {
+  const scene = { id: 'one-opening', type: 'opening', title: 'Pourquoi ?', summary: 'Une raison.' } as const
+  const { container } = await render(SceneBlock, { props: { scene } })
+  await expect.element(page.getByText('Pourquoi ?')).toBeVisible()
+  expect(container.querySelector('svg[aria-hidden="true"]')).toHaveTextContent('?')
+})
+
 test('renders a title scene as text', async () => {
   await render(SceneBlock, { props: { scene: { id: 'idea', type: 'title', text: 'Une idée.' } } })
   await expect.element(page.getByText('Une idée.')).toBeVisible()
@@ -15,7 +31,7 @@ test('renders a diagram scene as a drawing with captions', async () => {
     },
   })
   await expect.element(page.getByRole('img', { name: 'Un tuyau' })).toBeInTheDocument()
-  await expect.element(page.getByText('Vide.')).toBeInTheDocument()
+  await expect.element(page.getByText(/Vide\./)).toBeInTheDocument()
 })
 
 test('renders a calculator scene as text with a calculator under it', async () => {

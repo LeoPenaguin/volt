@@ -55,6 +55,10 @@ test('reads the question, explanation, choices and note of a quiz', () => {
   expect(textsOf({ ...quiz, note: { label: 'Note', text: 'n' } })).toEqual(['q', 'e', 'oui', 'non', 'n'])
 })
 
+test('reads the title and summary of a title page', () => {
+  expect(textsOf({ id: 'opening', type: 'opening', number: 1, title: 't', summary: 's' })).toEqual(['t', 's'])
+})
+
 test('reads the lines, text and note of a poster', () => {
   const poster: Scene = { id: 'poster', type: 'poster', lines: [{ text: 'a' }, { text: 'b', strip: true }] }
   expect(textsOf(poster)).toEqual(['a', 'b', '', ''])

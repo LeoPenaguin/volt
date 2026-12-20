@@ -108,9 +108,23 @@ test('gives every question at least one right answer', () => {
   expect(unanswered).toEqual([])
 })
 
-test('opens every notion with a sentence and ends it with a sentence that leads back to the notions', () => {
+test('opens every notion with its title page, numbered unless it stands apart', () => {
+  const [about, ...numbered] = NOTIONS
+  expect(about.scenes[0]).toMatchObject({ type: 'opening', number: undefined, title: about.title })
+  expect(numbered.map(({ scenes }) => scenes[0])).toEqual(
+    numbered.map(({ slug, title, summary }, index) => ({
+      id: `${slug}-opening`,
+      type: 'opening',
+      number: index + 1,
+      title,
+      summary,
+    })),
+  )
+})
+
+test('starts every notion with a sentence and ends it with a sentence that leads back to the notions', () => {
   const sentences = new Set(['title', 'poster', 'slide'])
-  const openings = NOTIONS.filter(({ scenes }) => !sentences.has(scenes[0].type)).map(({ slug }) => slug)
+  const openings = NOTIONS.filter(({ scenes }) => !sentences.has(scenes[1].type)).map(({ slug }) => slug)
   const endings = NOTIONS.filter(({ scenes }) => {
     const last = scenes.at(-1)
     return last === undefined || !('home' in last) || last.home === undefined
@@ -119,13 +133,9 @@ test('opens every notion with a sentence and ends it with a sentence that leads 
   expect(endings).toEqual([])
 })
 
-test('gives every card a picture: an existing step of a diagram, its own colour, or those of a backdrop', () => {
-  const bare = NOTIONS.filter(({ cover, color, scenes }) =>
-    cover
-      ? cover.step > STEP_FEELS[cover.diagram].length
-      : !color && !scenes.some((scene) => 'backdrop' in scene && scene.backdrop),
-  )
-  expect(bare.map(({ slug }) => slug)).toEqual([])
+test('pictures cards with an existing step of a diagram', () => {
+  const wrong = NOTIONS.filter(({ cover }) => cover && cover.step > STEP_FEELS[cover.diagram].length)
+  expect(wrong.map(({ slug }) => slug)).toEqual([])
 })
 
 test('shows only existing photos', () => {
@@ -133,14 +143,6 @@ test('shows only existing photos', () => {
     scenes.flatMap((scene) => (scene.type === 'poster' && scene.image ? [scene.image.name] : [])),
   )
   expect(names.filter((name) => !(name in IMAGES))).toEqual([])
-})
-
-test('colours notions so that text reads on them', () => {
-  const unreadable = NOTIONS.filter((notion) => {
-    const [, paper, ink] = /--paper: (#\w+); --ink: (#\w+)/.exec(themeOf(notion) ?? '') ?? []
-    return paper && contrast(paper, ink) < 4.5
-  })
-  expect(unreadable.map(({ slug }) => slug)).toEqual([])
 })
 
 test('gives every scene its own id, across notions: they all share one page', () => {
@@ -151,4 +153,12 @@ test('gives every scene its own id, across notions: they all share one page', ()
 test('sorts the lexicon in French alphabetical order, accents ignored', () => {
   const labels = sortedTerms().map(([, { label }]) => label)
   expect(labels).toEqual([...labels].sort((first, second) => first.localeCompare(second, 'fr')))
+})
+
+test('keeps the three colours of every notion readable: text on its ground, dark writing on the pale tint', () => {
+  const weak = NOTIONS.filter((notion) => {
+    const [ground, ui, light, dark] = themeOf(notion)!.match(/#\w+/g)!
+    return contrast(ground, ui) < 4.5 || contrast(light, dark) < 7
+  })
+  expect(weak.map(({ slug }) => slug)).toEqual([])
 })

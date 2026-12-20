@@ -1,7 +1,8 @@
-<!-- A photo cut out with scissors, over a flat shape in the colour of the notion. on: the shape pops in, then the photo; off, they wait out of sight. Takes the room left on the screen. -->
+<!-- A photo cut out, over a flat round shape in the colour of the interface. on: the shape pops in, then the photo; off, they wait out of sight. Takes the room left on the screen. -->
 <script lang="ts">
   import { IMAGES } from '#lib/content/images.ts'
   import type { PosterImage } from '#lib/content/schema.ts'
+  import { FLOWER } from './flower.ts'
 
   let { image, on }: { image: PosterImage; on: boolean } = $props()
 </script>
@@ -9,11 +10,11 @@
 <div class="relative min-h-24 flex-1" class:on>
   <svg viewBox="0 0 200 200" aria-hidden="true" class="pop absolute inset-0 size-full fill-shape">
     {#if image.shape === 'burst'}
-      <path
-        d="M100 4 L116 52 L158 24 L146 74 L196 78 L154 106 L188 146 L138 140 L134 192 L102 152 L64 190 L64 140 L12 148 L48 108 L4 76 L56 72 L44 22 L86 54 Z"
-      />
+      <path d={FLOWER} />
     {:else if image.shape === 'slab'}
-      <path d="M34 2 L182 12 L168 198 L18 188 Z" />
+      <path
+        d="M52 14 H140 C176 12 190 34 186 68 L182 140 C182 176 162 190 128 188 H60 C26 190 12 166 14 132 L18 56 C20 28 30 14 52 14 Z"
+      />
     {:else}
       <circle cx="100" cy="100" r="92" />
     {/if}
@@ -32,7 +33,7 @@
   }
 
   .on .pop {
-    animation: pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    animation: pop 420ms ease-in-out both;
   }
 
   .on .photo {
@@ -42,7 +43,7 @@
   @keyframes pop {
     from {
       opacity: 0;
-      transform: translateY(18%) rotate(-14deg) scale(0.6);
+      transform: translateY(12%) scale(0.8);
     }
     40% {
       opacity: 1;

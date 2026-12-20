@@ -1,5 +1,5 @@
-// The flat colour of a notion and its ink, always a shade of that same colour: dark on a bright one, light on a deep one.
-// Everything else (cards, lines, buttons) derives from these in routes/layout.css, under [data-flat].
+// The three colours of a notion: the ground, the interface laid on it, and a very pale tint for what glows or flows.
+// Everything else (cards, buttons, drawings) derives from these in routes/layout.css, under [data-flat].
 import { mix, parseColor, type Color } from './dotField.ts'
 
 const BLACK: Color = [0, 0, 0]
@@ -9,7 +9,7 @@ const WHITE: Color = [255, 255, 255]
 const INK_CONTRAST = 4.55
 const SHADES = 100
 const DEEP_BLACK_SHARE = 0.8
-const DEEP_INK_CONTRAST = 10 // plain text on the dark paper, and still comfortable on its cards
+const LIGHT_WHITE_SHARE = 0.8
 
 const hexOf = (color: Color) => `#${color.map((channel) => Math.round(channel).toString(16).padStart(2, '0')).join('')}`
 
@@ -40,32 +40,32 @@ function vividOf(color: Color): Color {
 }
 
 export const TONES = ['bright', 'deep'] as const
-type Colors = { color?: string; tone?: (typeof TONES)[number]; accent?: string }
+type Colors = { color?: string; tone?: (typeof TONES)[number]; accent?: string; light?: string }
 
-// The style to set on an element that wears data-flat. lift: what cards are tinted with, away from the ink, so that
-// text reads even better on them. accent: the other colour of the pair, the ink when bright, the paper when deep;
-// without it, worked out from the first.
-export function themeOf({ color, tone, accent }: Colors): string | undefined {
+// The style to set on an element that wears data-flat. accent: the other colour of the pair, the interface when bright,
+// the ground when deep; light: the pale tint. Without them, worked out from the colour. --dark is the darker of the
+// pair: what is drawn over the pale tint.
+export function themeOf({ color, tone, accent, light }: Colors): string | undefined {
   if (color === undefined) return undefined
-  return tone === 'deep' ? deep(color, accent) : bright(color, accent)
+  const { ground, ui } = tone === 'deep' ? deep(color, accent) : bright(color, accent)
+  const dark = luminance(ground) < luminance(ui) ? ground : ui
+  const pale = light ?? hexOf(mix(parseColor(color), WHITE, LIGHT_WHITE_SHARE))
+  return `--ground: ${ground}; --ui: ${ui}; --light: ${pale}; --dark: ${dark}`
 }
 
-// The colour itself as the paper.
-function bright(color: string, accent?: string): string {
+// The colour itself as the ground.
+function bright(color: string, accent?: string) {
   const dark = contrast(color, hexOf(BLACK)) >= contrast(color, hexOf(WHITE))
-  const ink =
+  const ui =
     accent ??
     (dark
       ? shadeOn(color, vividOf(parseColor(color)), BLACK, INK_CONTRAST)
       : shadeOn(color, parseColor(color), WHITE, INK_CONTRAST))
-  return `--paper: ${color}; --ink: ${ink}; --lift: ${hexOf(dark ? WHITE : BLACK)}`
+  return { ground: color, ui }
 }
 
-// The other way round: a very dark shade as the paper, a light tint to read, and the colour itself where it strikes
-// (titles, buttons, shapes), lightened only if it does not read.
-function deep(color: string, accent?: string): string {
-  const paper = accent ?? hexOf(mix(vividOf(parseColor(color)), BLACK, DEEP_BLACK_SHARE))
-  const ink = shadeOn(paper, parseColor(color), WHITE, DEEP_INK_CONTRAST)
-  const strong = shadeOn(paper, parseColor(color), WHITE, INK_CONTRAST)
-  return `--paper: ${paper}; --ink: ${ink}; --lift: ${color}; --headline: ${strong}; --highlight: ${strong}; --shape: ${strong}`
+// The other way round: a very dark shade as the ground, the colour itself on it, lightened only if it does not read.
+function deep(color: string, accent?: string) {
+  const ground = accent ?? hexOf(mix(vividOf(parseColor(color)), BLACK, DEEP_BLACK_SHARE))
+  return { ground, ui: shadeOn(ground, parseColor(color), WHITE, INK_CONTRAST) }
 }

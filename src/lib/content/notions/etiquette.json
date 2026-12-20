@@ -22,6 +22,11 @@
           "text": "notice."
         }
       ],
+      "image": {
+        "name": "charger",
+        "alt": "Le dessous d'un chargeur blanc. On y lit INPUT 100-240VAC 50/60HZ 1.2A Max, puis OUTPUT 5V 8.0A Max.",
+        "shape": "slab"
+      },
       "text": "Quelques lignes en tout petit, souvent en anglais. Elles disent ce que l'appareil accepte et ce qu'il fournit."
     },
     {

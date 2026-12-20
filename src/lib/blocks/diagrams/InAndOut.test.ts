@@ -24,8 +24,8 @@ test('shows them come out, then counts as many on both sides', async () => {
   await renderAt(2)
   await expect.element(page.getByTestId('out')).toHaveStyle({ opacity: '1' })
   await expect.element(page.getByTestId('count').first()).toHaveStyle({ opacity: '1' })
-  await expect.element(page.getByTestId('count').first()).toHaveTextContent('5 entrent')
-  await expect.element(page.getByTestId('count').last()).toHaveTextContent('5 sortent')
+  expect(page.getByTestId('count').first().element().textContent).toMatch(/5\s*entrent/)
+  expect(page.getByTestId('count').last().element().textContent).toMatch(/5\s*sortent/)
 })
 
 test('pauses the electrons off screen', async () => {

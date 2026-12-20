@@ -15,7 +15,7 @@
 <Screen {home}>
   <p
     class={[
-      'font-display text-[calc(var(--text-4xl)*var(--fit,1))] leading-(--text-4xl--line-height) font-extrabold text-balance whitespace-pre-line',
+      'font-display text-[calc(2rem*var(--fit,1))] leading-[1.2] font-extrabold text-balance whitespace-pre-line',
       framed && 'frame bg-card p-5 shadow-soft',
     ]}
   >

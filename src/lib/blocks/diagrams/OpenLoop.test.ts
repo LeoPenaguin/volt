@@ -21,7 +21,8 @@ test('starts with the bulb lit and the current flowing', async () => {
 })
 
 test('stops everything once opened after the bulb', async () => {
-  await renderAt(1)
+  const { container } = await renderAt(1)
+  expect(container.querySelector('[data-opening="after"]')).not.toBeNull()
   await expect.element(page.getByTestId('lit')).toHaveStyle({ opacity: '0' })
   await expect.element(page.getByTestId('flow')).toHaveStyle({ opacity: '0' })
 })

@@ -8,11 +8,10 @@
   let { home, full = false, children }: { home?: string; full?: boolean; children: Snippet } = $props()
 </script>
 
-<!-- The top padding keeps clear of the progress bar and exit button. -->
 <div
-  class="mx-auto flex size-full max-w-xl flex-col justify-center pt-[calc(max(env(safe-area-inset-top),0.75rem)+3.75rem)] pr-[max(env(safe-area-inset-right),1.5rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)] pl-[max(env(safe-area-inset-left),1.5rem)]"
+  class="mx-auto flex size-full max-w-xl flex-col justify-center pt-(--screen-top) pr-[max(env(safe-area-inset-right),1.5rem)] pb-(--screen-bottom) pl-[max(env(safe-area-inset-left),1.5rem)]"
 >
-  <div {@attach fit} class={['flex flex-col gap-6', full && 'h-full']}>
+  <div {@attach fit} class={['flex flex-col gap-[calc(1.25rem*var(--fit,1))]', full && 'h-full']}>
     {@render children()}
     {#if home}
       <a

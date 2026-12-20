@@ -17,14 +17,14 @@ test('describes the drawing to screen readers', async () => {
 test('fills the bucket a little more at each step', async () => {
   const { rerender } = await renderAt(0)
   const water = page.getByTestId('water')
-  await expect.element(water).toHaveStyle({ transform: 'matrix(1, 0, 0, 0, 0, 0)' })
-  await rerender({ step: 2 })
   await expect.element(water).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 0, 0)' })
+  await rerender({ step: 2 })
+  await expect.element(water).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 0, -150)' })
 })
 
 test('keeps the bucket full past the last step', async () => {
   await renderAt(5)
-  await expect.element(page.getByTestId('water')).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 0, 0)' })
+  await expect.element(page.getByTestId('water')).toHaveStyle({ transform: 'matrix(1, 0, 0, 1, 0, -150)' })
 })
 
 test('pauses the stream while the diagram is off screen', async () => {

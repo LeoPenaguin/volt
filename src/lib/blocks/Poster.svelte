@@ -1,7 +1,6 @@
-<!-- A poster: a title whose every line fills the width of the screen, whatever its length, with typed strips in between,
-     and a cut-out photo. It plays its entrance each time it comes on screen. -->
+<!-- A poster: a large title in a few lines, with smaller ones in pills in between, a cut-out photo, and its text on a
+     card. It plays its entrance each time it comes on screen. -->
 <script lang="ts">
-  import { estimatedWidth, fillWidth } from '#lib/fillWidth.ts'
   import type { PosterImage, PosterLine, SideNoteContent } from '#lib/content/schema.ts'
   import Collage from './Collage.svelte'
   import RichText from './inline/RichText.svelte'
@@ -25,32 +24,26 @@
 </script>
 
 <Screen {home} full={image !== undefined}>
-  <p {@attach watch} class="lines flex flex-col items-start" class:on>
+  <p {@attach watch} class="flex flex-col items-start" class:on>
     {#each lines as line, index (index)}
-      {#if line.strip}
-        <span
-          class="line my-[0.35em] -rotate-2 bg-foreground px-3 pt-1.5 pb-1 font-typewriter text-[calc(var(--text-xl)*var(--fit,1))] leading-tight text-background"
-          style:animation-delay={`${String(index * 70)}ms`}
-        >
-          {line.text}
-        </span>
-      {:else}
-        <span
-          {@attach fillWidth}
-          class="line wide font-display text-headline font-extrabold whitespace-nowrap uppercase"
-          style:--wide={estimatedWidth(line.text)}
-          style:animation-delay={`${String(index * 70)}ms`}
-        >
-          {line.text}
-        </span>
-      {/if}
+      <span
+        class={[
+          'line font-display font-bold',
+          line.strip
+            ? 'my-2 rounded-3xl bg-foreground px-4 py-1.5 text-[calc(var(--text-xl)*var(--fit,1))] leading-tight text-background'
+            : 'text-[calc(2.5rem*var(--fit,1))] leading-[1.1] text-balance',
+        ]}
+        style:animation-delay={`${String(index * 70)}ms`}
+      >
+        {line.text}
+      </span>
     {/each}
   </p>
   {#if image}
     <Collage {image} {on} />
   {/if}
   {#if text}
-    <p class="text-[calc(var(--text-xl)*var(--fit,1))] leading-snug font-medium"><RichText {text} /></p>
+    <p class="frame bg-card px-5.5 py-5 text-[calc(1.1875rem*var(--fit,1))] leading-[1.4]"><RichText {text} /></p>
   {/if}
   {#if note}
     <SideNote {...note} />
@@ -58,24 +51,14 @@
 </Screen>
 
 <style>
-  .lines {
-    container-type: inline-size;
-  }
-
-  /* Capped, or a short word would take the whole screen. */
-  .wide {
-    font-size: calc(min(var(--wide) * 1cqi, 19dvh) * var(--fit, 1));
-    line-height: 1.12; /* room for the accents of capitals */
-  }
-
   .on .line {
-    animation: slide 380ms cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+    animation: slide 380ms ease-in-out backwards;
   }
 
   /* Only moves, never hides: the text can be read from the first frame. */
   @keyframes slide {
     from {
-      transform: translateX(-12%);
+      transform: translateX(-1rem);
     }
   }
 

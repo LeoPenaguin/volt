@@ -1,75 +1,51 @@
-<!-- One loop, a thick wire and a thin one. Step 0: no current, both grey. Step 1: the current flows, the thin wire holds
+<!-- One loop, a thick wire and a thin one. Step 0: no current, both alike. Step 1: the current flows, the thin wire holds
      it back and glows. Step 2: the same current in the thick wire, which stays cold. -->
 <script lang="ts">
+  import Battery from './parts/Battery.svelte'
+  import Pearls from './parts/Pearls.svelte'
   import type { DiagramProps } from './types.ts'
 
   let { step, playing, label }: DiagramProps = $props()
 
-  const PARTICLE_COUNT = 10
-  const LOOP_SECONDS = 5
+  const id = $props.id()
+  const THICK =
+    'M130,80 H110 A60,60 0 0 0 50,140 V320 A60,60 0 0 0 110,380 H290 A60,60 0 0 0 350,320 V140 A60,60 0 0 0 290,80 H270'
+  const THIN = `M270,80 q-7,-32 -14,0 ${'t-14,0 '.repeat(9)}`
   const flowing = $derived(step >= 1)
-  const FADING = 'transition-opacity duration-700 motion-reduce:transition-none'
-  const TEXT = `fill-foreground font-display text-[20px] font-extrabold ${FADING}`
+  const shown = $derived(`opacity: ${flowing ? '1' : '0'}`)
+  const moving = $derived(playing && flowing)
 </script>
 
-<svg viewBox="0 0 240 280" role="img" aria-label={label} class="size-full" data-step={step}>
-  <path d="M60 80 H40 V230 H200 V80 H180" fill="none" stroke-width="16" stroke-linejoin="round" class="stroke-metal" />
-  <line x1="60" y1="80" x2="180" y2="80" stroke-width="5" class="stroke-metal" />
-  <g data-testid="glow" class={FADING} style:opacity={flowing ? 1 : 0}>
-    <line x1="60" y1="80" x2="180" y2="80" stroke-width="26" stroke-linecap="round" class="stroke-paper-orange/40" />
-    <line x1="60" y1="80" x2="180" y2="80" stroke-width="7" class="stroke-paper-orange" />
-  </g>
+<svg viewBox="0 0 400 440" role="img" aria-label={label} class="size-full" data-step={step} fill="none">
+  <path d={THICK} stroke-width="18" class="stroke-foreground" />
+  <path d={THIN} stroke-width="6" stroke-linecap="round" class="stroke-foreground" />
   <g
-    data-testid="current"
-    class={FADING}
+    data-testid="glow"
+    class="transition-opacity duration-1000 ease-in-out motion-reduce:transition-none"
     style:opacity={flowing ? 1 : 0}
-    style:animation-play-state={playing && flowing ? 'running' : 'paused'}
   >
-    {#each Array.from({ length: PARTICLE_COUNT }, (_, index) => index) as index (index)}
-      <circle
-        r="4.5"
-        class="fill-sky-700"
-        style:animation-duration={`${String(LOOP_SECONDS)}s`}
-        style:animation-delay={`${String((-index * LOOP_SECONDS) / PARTICLE_COUNT)}s`}
-      />
-    {/each}
+    <radialGradient id={`${id}-heat`}>
+      <stop offset="0" stop-color="var(--light)" stop-opacity="0.8" />
+      <stop offset="1" stop-color="var(--light)" stop-opacity="0" />
+    </radialGradient>
+    <ellipse cx="200" cy="80" rx="130" ry="70" fill={`url(#${id}-heat)`} />
+    <path d={THIN} stroke-width="10" stroke-linecap="round" class="stroke-light" />
   </g>
-  <rect x="84" y="208" width="72" height="44" stroke-width="6" class="fill-card stroke-foreground" />
-  <text x="102" y="237" text-anchor="middle" class="fill-foreground font-display text-[22px] font-extrabold">−</text>
-  <text x="138" y="237" text-anchor="middle" class="fill-foreground font-display text-[22px] font-extrabold">+</text>
-  <text x="120" y="50" text-anchor="middle" class={TEXT}>{flowing ? 'fil fin : chaud' : 'fil fin'}</text>
-  <text x="120" y="150" text-anchor="middle" class={TEXT}>{step >= 2 ? 'gros fil : froid' : 'gros fil'}</text>
+  <Pearls d={THICK} beads={28} {moving} data-testid="current" style={shown} />
+  <!-- Dark on the glowing wire. -->
+  <Pearls d={THIN} beads={8} {moving} stroke-width="7" class="stroke-dark" style={shown} />
+  <circle cx="130" cy="80" r="13" class="fill-foreground" />
+  <circle cx="270" cy="80" r="13" class="fill-foreground" />
+  <Battery />
+  <g text-anchor="middle" class="fill-foreground font-display text-[20px] font-bold">
+    <text x="200" y="172">{flowing ? 'fil fin : chaud' : 'fil fin'}</text>
+    <text x="200" y="256">{step >= 2 ? 'gros fil : froid' : 'gros fil'}</text>
+  </g>
+  <path
+    d="M104,249 H70 M296,249 H330"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-dasharray="0.1 11"
+    class="stroke-foreground"
+  />
 </svg>
-
-<style>
-  circle {
-    animation: round linear infinite;
-    animation-play-state: inherit;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    circle {
-      animation-play-state: paused;
-    }
-  }
-
-  /* Out of the + end, up the right, along the thin wire, down the left, back in. Transform only; the shares of time
-     follow the lengths, so the current keeps one speed. */
-  @keyframes round {
-    0% {
-      transform: translate(200px, 230px);
-    }
-    24% {
-      transform: translate(200px, 80px);
-    }
-    50% {
-      transform: translate(40px, 80px);
-    }
-    74% {
-      transform: translate(40px, 230px);
-    }
-    100% {
-      transform: translate(200px, 230px);
-    }
-  }
-</style>

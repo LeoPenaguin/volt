@@ -12,9 +12,9 @@
 
   const HEADING_SIZES: Record<TextSize, string> = {
     s: 'text-[calc(var(--text-xl)*var(--fit,1))] leading-(--text-xl--line-height)',
-    m: 'text-[calc(var(--text-2xl)*var(--fit,1))] leading-(--text-2xl--line-height)',
-    l: 'text-[calc(var(--text-4xl)*var(--fit,1))] leading-(--text-4xl--line-height)',
-    xl: 'text-[calc(var(--text-6xl)*var(--fit,1))] leading-(--text-6xl--line-height)',
+    m: 'text-[calc(1.75rem*var(--fit,1))] leading-[1.2]',
+    l: 'text-[calc(var(--text-4xl)*var(--fit,1))] leading-[1.2]',
+    xl: 'text-[calc(2.5rem*var(--fit,1))] leading-[1.2]',
   }
   const TEXT_SIZES: Record<TextSize, string> = {
     s: 'text-[calc(var(--text-base)*var(--fit,1))] leading-(--text-base--line-height)',

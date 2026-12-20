@@ -59,37 +59,46 @@ test('names the notion on screen with a heading', async () => {
   await expect.element(page.getByRole('heading', { level: 1, name: 'Notion one' })).toBeInTheDocument()
 })
 
-test('starts on the first scene with an empty progress bar', async () => {
+test('starts on the first scene of the notion', async () => {
   await renderPresentation()
-  await expect.element(progress()).toHaveAttribute('aria-valuenow', '0')
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '1')
+  await expect.element(progress()).toHaveAttribute('aria-valuemax', '3')
+  await expect.element(progress()).toHaveAttribute('aria-valuetext', 'Scène 1 sur 3')
   await expect.element(page.getByText('Scène 1 sur 3')).toBeInTheDocument()
 })
 
-test('fills the progress bar with the scroll, up to the last scene of the notion', async () => {
+test('moves the bead along the wave, scene by scene up to the last', async () => {
   const { screen } = await renderPresentation()
+  const beadAt = () => {
+    const bead = page.getByTestId('bead').element().getBoundingClientRect()
+    const wave = progress().element().getBoundingClientRect()
+    return (bead.left + bead.width / 2 - wave.left) / wave.width
+  }
+  await expect.poll(beadAt).toBeCloseTo(1 / 3, 1)
   sectionOf(screen.container, 'second').scrollIntoView()
-  await expect.element(progress()).toHaveAttribute('aria-valuenow', '50')
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '2')
+  await expect.poll(beadAt).toBeCloseTo(2 / 3, 1)
   sectionOf(screen.container, 'third').scrollIntoView()
-  await expect.element(progress()).toHaveAttribute('aria-valuenow', '100')
   await expect.element(page.getByText('Scène 3 sur 3')).toBeInTheDocument()
+  await expect.poll(beadAt).toBeCloseTo(332 / 342, 2)
 })
 
-test('draws the bar as wide as the progress', async () => {
-  const { screen } = await renderPresentation()
-  const track = progress().element()
-  const bar = track.firstElementChild!
-  expect(bar.getBoundingClientRect().width).toBe(0)
-  sectionOf(screen.container, 'second').scrollIntoView()
-  await expect.element(track).toHaveAttribute('aria-valuenow', '50')
-  // The bar glides to its width.
-  await vi.waitFor(() => {
-    expect(bar.getBoundingClientRect().width).toBeCloseTo(track.clientWidth / 2, 0)
+test('writes the name of the notion without its unit, and the scene on screen', async () => {
+  await render(Presentation, {
+    props: {
+      notions: [{ ...NOTIONS[0], title: 'La tension (volt)' }],
+      start: 'one',
+      scene,
+      onnotion: vi.fn(),
+      subjectColors: SUBJECT_COLORS,
+    },
   })
+  await expect.element(page.getByText('La tension · 1 sur 3')).toBeInTheDocument()
 })
 
 test('spreads the colour of a notion over its scenes and the bar above, and over no other notion', async () => {
   const colored = [{ ...NOTIONS[0], color: '#ffe600' }, NOTIONS[1]]
-  const ink = /--ink: (#\w+)/.exec(themeOf({ color: '#ffe600' })!)![1]
+  const ink = /--ui: (#\w+)/.exec(themeOf({ color: '#ffe600' })!)![1]
   const { container } = await render(Presentation, {
     props: { notions: colored, start: 'one', scene, onnotion: vi.fn(), subjectColors: SUBJECT_COLORS },
   })
@@ -132,7 +141,7 @@ test('opens on the notion it starts from, below the ones before it', async () =>
     expect(main.scrollTop).toBe(sectionOf(screen.container, 'fourth').offsetTop)
   })
   await expect.element(page.getByRole('heading', { level: 1, name: 'Notion two' })).toBeInTheDocument()
-  await expect.element(progress()).toHaveAttribute('aria-valuenow', '0')
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '1')
 })
 
 test('moves into the next notion with one more scroll', async () => {
@@ -143,7 +152,7 @@ test('moves into the next notion with one more scroll', async () => {
   })
   await expect.element(page.getByRole('heading', { level: 1, name: 'Notion two' })).toBeInTheDocument()
   await expect.element(page.getByText('Scène 1 sur 2')).toBeInTheDocument()
-  await expect.element(progress()).toHaveAttribute('aria-valuenow', '0')
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '1')
 })
 
 test('goes back into the previous notion by scrolling up', async () => {
@@ -153,7 +162,7 @@ test('goes back into the previous notion by scrolling up', async () => {
   await vi.waitFor(() => {
     expect(onnotion).toHaveBeenCalledWith(NOTIONS[0])
   })
-  await expect.element(progress()).toHaveAttribute('aria-valuenow', '100')
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '3')
 })
 
 test('brings up the first scene of another notion when the address names it', async () => {
@@ -224,7 +233,7 @@ test('feels the end of a notion once, until it is left', async () => {
   sectionOf(screen.container, 'third').scrollIntoView()
   await expect.poll(doneCount).toBe(1)
   sectionOf(screen.container, 'second').scrollIntoView()
-  await expect.element(progress()).toHaveAttribute('aria-valuenow', '50')
+  await expect.element(progress()).toHaveAttribute('aria-valuenow', '2')
   sectionOf(screen.container, 'third').scrollIntoView()
   await expect.poll(doneCount).toBe(2)
 })

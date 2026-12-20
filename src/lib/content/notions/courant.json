@@ -6,6 +6,7 @@
   "color": "#2bd9c8",
   "tone": "deep",
   "accent": "#002a2e",
+  "light": "#d4fff9",
   "cover": {
     "diagram": "flow-rate",
     "step": 2

@@ -8,4 +8,4 @@
 </script>
 
 <!-- Circuit tells the story the other way round: its step 0 is the open loop, its step 1 the lit one. -->
-<Circuit step={step === 0 ? 1 : 0} {playing} {label} />
+<Circuit step={step === 0 ? 1 : 0} {playing} {label} opening="after" />

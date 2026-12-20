@@ -208,6 +208,10 @@ export const notionSchema = z
     slug: id('L’adresse de la notion (/notion/slug), en français, et le nom de son fichier.'),
     title: z.string().min(1),
     summary: z.string().min(1).describe('Une phrase, sous le titre sur la carte de l’accueil.'),
+    apart: z
+      .boolean()
+      .optional()
+      .describe('Vrai : un cours hors de la suite, sans numéro, dont la carte prend toute la largeur de la grille.'),
     color: z
       .string()
       .regex(/^#[0-9a-f]{6}$/i)
@@ -219,20 +223,25 @@ export const notionSchema = z
       .enum(TONES)
       .optional()
       .describe(
-        'bright (par défaut) : la couleur en fond ; deep : un fond très sombre de sa teinte, la couleur en titre.',
+        'bright (par défaut) : la couleur en fond ; deep : un fond très sombre de sa teinte, la couleur pour le texte et l’interface.',
       ),
     accent: z
       .string()
       .regex(/^#[0-9a-f]{6}$/i)
       .optional()
-      .describe('La seconde couleur : l’encre en bright, le fond en deep. Sans elle, elle est calculée.'),
+      .describe('La seconde couleur : l’interface en bright, le fond en deep. Sans elle, elle est calculée.'),
+    light: z
+      .string()
+      .regex(/^#[0-9a-f]{6}$/i)
+      .optional()
+      .describe('La teinte claire : perles du courant, eau, lumière. Sans elle, la couleur mêlée de 80 % de blanc.'),
     cover: z
       .strictObject({
         diagram: z.enum(DIAGRAM_NAMES),
         step: z.int().min(0).describe('L’étape montrée, à partir de 0 : la plus parlante.'),
       })
       .optional()
-      .describe('Le schéma en image sur la carte de l’accueil. Sans lui, des points aux couleurs des sujets.'),
+      .describe('Le schéma en image sur la carte de l’accueil. Sans lui, le numéro du cours dans une fleur.'),
     scenes: z
       .array(sceneSchema)
       .min(1)
@@ -277,13 +286,15 @@ export const courseSchema = z
   })
   .describe('Le cours : ce qui le rend propre à son sujet. Le moteur et les blocs n’en savent rien.')
 
-export type Scene = z.infer<typeof sceneSchema>
+// The title page of a notion, without a number when it stands apart. Made by notions.ts from the notion itself, so never written in its file.
+export type Opening = { id: string; type: 'opening'; number?: number; title: string; summary: string }
+export type Scene = z.infer<typeof sceneSchema> | Opening
 export type SideNoteContent = z.infer<typeof noteSchema>
 export type PosterImage = z.infer<typeof posterImageSchema>
 export type PosterLine = z.infer<typeof posterLineSchema>
 export type Choice = z.infer<typeof choiceSchema>
 export type Piece = z.infer<typeof pieceSchema>
 export type TextSize = (typeof TEXT_SIZES)[number]
-export type Notion = z.infer<typeof notionSchema>
+export type Notion = Omit<z.infer<typeof notionSchema>, 'scenes'> & { number?: number; scenes: Scene[] }
 export type Term = z.infer<typeof termSchema>
 export type Backdrop = z.infer<typeof backdropSchema>
