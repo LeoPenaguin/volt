@@ -1,10 +1,9 @@
 <!-- A battery, a bulb and two copper wires, cut from paper. Step 0: one wire still apart, nothing happens. Step 1: the
      loop is closed, the bulb lights up and the current goes round. Step 2: a switch opens the loop, everything stops.
      Drawn as a stack of layers, one SVG each, so that a step change only fades whole layers in and out: the browser
-     paints each layer and its paper filters once, then the step change costs no repaint. What a step changes is drawn
-     in a layer of its own for each step, as a stop motion would. -->
+     paints each layer once, then the step change costs no repaint. What a step changes is drawn in a layer of its own
+     for each step, as a stop motion would. No SVG filter: they froze WebKit, hence iPhones, for seconds. -->
 <script lang="ts">
-  import PaperDefs from './PaperDefs.svelte'
   import type { DiagramProps } from './types.ts'
 
   let { step, playing, label }: DiagramProps = $props()
@@ -16,8 +15,6 @@
   // The timing applies between keyframes, one per side of the loop.
   const STEPS_PER_SIDE = (LOOP_SECONDS * FRAMES_PER_SECOND) / 4
   const flowing = $derived(step === 1)
-  const cut = `url(#${id}-cut)`
-  const hand = `url(#${id}-hand)`
   // ponytail: one GPU layer per state, about 1.5 MB each on a phone; draw states into fewer layers if memory bites.
   const LAYER = 'pointer-events-none absolute inset-0 size-full'
   const FADING = `${LAYER} transition-opacity duration-300 will-change-[opacity] motion-reduce:transition-none`
@@ -53,14 +50,13 @@
 
 <!-- The bulb's glass, its filament and a reflection, unlit or lit. -->
 {#snippet bulb(glass: string)}
-  <circle cx="120" cy="60" r="21" filter={cut} class={glass} />
+  <circle cx="120" cy="60" r="21" class={glass} />
   <path
     d="M111 66 L115.5 53 L120 66 L124.5 53 L129 66"
     fill="none"
     stroke-width="2"
     stroke-linecap="round"
     stroke-linejoin="round"
-    filter={hand}
     class="stroke-copper-dark"
   />
   <ellipse cx="112" cy="51" rx="5" ry="3" transform="rotate(-35 112 51)" class="fill-cream" opacity="0.7" />
@@ -68,12 +64,17 @@
 
 <div role="img" aria-label={label} class="relative size-full" data-step={step}>
   <svg viewBox="0 0 240 280" aria-hidden="true" data-testid="glow" class={FADING} style:opacity={flowing ? 1 : 0}>
-    <PaperDefs {id} />
-    <circle cx="120" cy="62" r="40" filter={`url(#${id}-glow)`} class="fill-paper-yellow" opacity="0.6" />
+    <defs>
+      <radialGradient id={`${id}-glow`}>
+        <stop offset="0.3" stop-color="var(--color-paper-yellow)" stop-opacity="0.6" />
+        <stop offset="1" stop-color="var(--color-paper-yellow)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle cx="120" cy="62" r="60" fill={`url(#${id}-glow)`} />
   </svg>
   <!-- The wires that never change: top, right down to the switch, right from the switch to the battery, bottom. -->
   <svg viewBox="0 0 240 280" aria-hidden="true" class={LAYER}>
-    <g filter={hand}>{@render copper('M102 60 H40 M138 60 H200 V122 M200 170 V230 H160 M86 230 H40')}</g>
+    {@render copper('M102 60 H40 M138 60 H200 V122 M200 170 V230 H160 M86 230 H40')}
   </svg>
   {#each STATES as state, index (index)}
     <svg
@@ -84,8 +85,8 @@
       class={FADING}
       style:opacity={index === step ? 1 : 0}
     >
-      <g filter={hand}>{@render copper(`${state.wire} ${state.lever}`)}</g>
-      <circle cx="200" cy="170" r="5" filter={cut} class="fill-metal" />
+      {@render copper(`${state.wire} ${state.lever}`)}
+      <circle cx="200" cy="170" r="5" class="fill-metal" />
     </svg>
   {/each}
   <svg
@@ -109,29 +110,26 @@
   </svg>
   <!-- On top of the current: the bulb unlit with its screw base, the battery, and the labels. -->
   <svg viewBox="0 0 240 280" aria-hidden="true" class={LAYER}>
-    <g filter={cut}>
-      <rect x="110" y="80" width="20" height="16" class="fill-metal" />
-      <path d="M110 84 H130 M110 88 H130 M110 92 H130" stroke-width="1.5" class="stroke-kraft" />
-    </g>
+    <pattern id={`${id}-dots`} width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" class="fill-background" opacity="0.6" />
+    </pattern>
+    <rect x="110" y="80" width="20" height="16" class="fill-metal" />
+    <path d="M110 84 H130 M110 88 H130 M110 92 H130" stroke-width="1.5" class="stroke-kraft" />
     {@render bulb('fill-kraft')}
     <g transform="rotate(-2 122 230)">
-      <g filter={cut}>
-        <rect x="86" y="216" width="72" height="28" class="fill-paper-orange" />
-        <rect x="86" y="216" width="18" height="28" class="fill-kraft" />
-        <rect x="158" y="224" width="5" height="12" class="fill-metal" />
-      </g>
+      <rect x="86" y="216" width="72" height="28" class="fill-paper-orange" />
+      <rect x="86" y="216" width="18" height="28" class="fill-kraft" />
+      <rect x="158" y="224" width="5" height="12" class="fill-metal" />
       <rect x="128" y="216" width="30" height="28" fill={`url(#${id}-dots)`} />
       <text x="95" y="235" text-anchor="middle" class="fill-cream font-display text-[15px] font-bold">−</text>
       <text x="146" y="235" text-anchor="middle" class="fill-kraft font-display text-[15px] font-bold">+</text>
     </g>
-    <g filter={cut}>
-      {@render tag(120, 20, 'ampoule', -2)}
-      {@render tag(122, 264, 'pile', 3)}
-    </g>
+    {@render tag(120, 20, 'ampoule', -2)}
+    {@render tag(122, 264, 'pile', 3)}
   </svg>
   <svg viewBox="0 0 240 280" aria-hidden="true" data-testid="lit" class={FADING} style:opacity={flowing ? 1 : 0}>
     {@render bulb('fill-bulb-lit')}
-    <g filter={cut}>{@render tag(166, 150, 'courant', -4)}</g>
+    {@render tag(166, 150, 'courant', -4)}
   </svg>
 </div>
 

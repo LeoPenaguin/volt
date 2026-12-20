@@ -217,10 +217,10 @@ Des papiers découpés posés sur la nuit, tenus par un bout de scotch. Le dessi
 
 ### Dans l'appli
 
-- Les textures (bord découpé, grain, ombre courte, trait tremblé, trame) sont des filtres SVG partagés, dans `src/lib/blocks/diagrams/PaperDefs.svelte`. Un filtre se recalcule chaque fois que son SVG est repeint : sur téléphone, un schéma en un seul SVG dont une pièce bouge mettait une à deux secondes à suivre un changement d'étape.
-- D'où la règle : **un schéma est une pile de calques**, un SVG chacun, superposés. Ce qui change d'une étape à l'autre est dessiné d'avance, dans un calque par étape (fil écarté puis rejoint, ampoule éteinte puis allumée), et le changement d'étape ne fait que modifier l'**opacité** de calques déjà peints : aucun repeint, aucun filtre recalculé. Une pièce filtrée ne glisse jamais ; elle passe d'une position à l'autre, comme en stop motion.
-- Ce qui bouge en continu (le courant, les gouttes) a son propre calque, sans filtre.
-- Premier schéma refait ainsi : le circuit (`Circuit.svelte`). Mesuré dans Chrome sur deux changements d'étape : 11 ms de rastérisation, contre 98 ms pour le même dessin en un seul SVG. À confirmer sur un vrai Android milieu de gamme.
+- **Aucun filtre SVG** (`<filter>`). Le bord découpé, le grain, l'ombre courte et le trait tremblé du circuit étaient des filtres : WebKit, le moteur de tous les navigateurs de l'iPhone, figeait l'écran à chaque changement d'étape (0,7 à 1,9 s sur un simulateur iOS 26.4), même avec un calque par étape. Ils sont retirés le 20 décembre 2026. Ces textures reviendront, si elles reviennent, dans le tracé lui-même ou dans une image préparée d'avance ; un halo se fait en dégradé, une trame en motif (`<pattern>`).
+- **Un schéma est une pile de calques**, un SVG chacun, superposés. Ce qui change d'une étape à l'autre est dessiné d'avance, dans un calque par étape (fil écarté puis rejoint, ampoule éteinte puis allumée), et le changement d'étape ne fait que modifier l'**opacité** de ces calques.
+- Ce qui bouge en continu (le courant, les gouttes) a son propre calque.
+- Premier schéma refait ainsi : le circuit (`Circuit.svelte`). Mesuré dans Chrome sur deux changements d'étape, quand il avait encore ses filtres : 11 ms de rastérisation, contre 98 ms pour le même dessin en un seul SVG. À confirmer sur un vrai Android milieu de gamme.
 - Les étiquettes utilisent Special Elite (`font-typewriter`), embarquée comme les autres polices ; les papiers ont leurs jetons (`fill-cardboard`, `fill-paper-orange`…) dans `src/routes/layout.css`.
 - Le mouvement reste en `transform` et `opacity`. En mouvement réduit : l'image finale de chaque étape, fixe.
 
