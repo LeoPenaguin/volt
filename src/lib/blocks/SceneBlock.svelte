@@ -3,6 +3,7 @@
   import Calculator from './Calculator.svelte'
   import Diagram from './Diagram.svelte'
   import Piece from './Piece.svelte'
+  import Poster from './Poster.svelte'
   import Quiz from './Quiz.svelte'
   import Screen from './Screen.svelte'
   import Title from './Title.svelte'
@@ -13,6 +14,8 @@
 
 {#if scene.type === 'title'}
   <Title text={scene.text} note={scene.note} home={scene.home} framed={scene.backdrop !== undefined} />
+{:else if scene.type === 'poster'}
+  <Poster lines={scene.lines} text={scene.text} image={scene.image} note={scene.note} home={scene.home} />
 {:else if scene.type === 'slide'}
   <Screen home={scene.home}>
     {#each scene.pieces as piece, index (index)}

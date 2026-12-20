@@ -23,6 +23,9 @@ function textsOfPiece(piece: Piece): string[] {
 export function textsOf(scene: Scene): string[] {
   if (scene.type === 'slide') return piecesOf(scene).flatMap(textsOfPiece)
   if (scene.type === 'diagram') return scene.steps
+  if (scene.type === 'poster') {
+    return [...scene.lines.map(({ text }) => text), scene.text ?? '', scene.note?.text ?? '']
+  }
   if (scene.type === 'quiz') {
     return [scene.question, scene.explanation, ...scene.choices.map(({ text }) => text), scene.note?.text ?? '']
   }

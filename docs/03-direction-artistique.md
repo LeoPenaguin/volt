@@ -44,6 +44,42 @@ L'électronique passe pour un milieu masculin, sans aucune raison. Volt ne doit 
 - Éviter les codes visuels « tech virile » : noir et bleu néon façon gaming, fibre de carbone, métal brossé, pochoirs militaires, signalétique de chantier comme décor.
 - Ne pas compenser par l'inverse : pas de rose « pour attirer les filles ». Les couleurs des sujets suffisent, sans code genré.
 
+## Direction à l'essai : un aplat par cours
+
+Depuis le 20 décembre 2026, sur une seule notion pilote, la tension. Si l'essai est validé, cette direction remplace le fond sombre et la trame de points dans toutes les présentations ; le reste de ce document sera alors réécrit. En attendant, les autres notions suivent les règles ci-dessous.
+
+- **Une couleur vive par cours, une seule**, en aplat du premier au dernier écran (`color` dans le JSON de la notion). Pas de changement de couleur d'une scène à l'autre, pas de trame de points.
+- **Tout ce qui est posé dessus s'y adapte** : texte, barre de progression, boutons, cartes, schémas, fiches du glossaire. L'encre n'est ni noire ni blanche : c'est une nuance de la couleur du cours, foncée sur une couleur vive, claire sur une couleur profonde, la plus proche du fond qui reste lisible (calculée dans `src/lib/theme.ts`, au plus près du contraste AA de 4,5:1, jamais en dessous, vérifié par un test) ; le reste en découle (`[data-flat]` dans `layout.css`). La mise en évidence se fait en négatif : texte couleur du cours sur encre.
+- **Deux tons à comparer** (`tone`) : `bright`, la couleur en fond et un texte foncé de la même teinte ; `deep`, l'inverse, un fond très sombre de cette teinte, un texte clair, et la couleur vive pour les grands titres, les boutons et les formes.
+- **Des titres en montage** (scène `poster`) : chaque ligne, en capitales, remplit la largeur de l'écran, donc une ligne courte s'écrit en très grand ; entre elles, de petites bandes tapées à la machine.
+- **Une police de titre compacte et brute**, Anton, très condensée et très grasse, façon affiche. Elle remplace Bricolage Grotesque dans les notions en couleur (`--display` dans `layout.css`) ; le texte courant ne change pas.
+- **Aucun contour, aucune ombre** sur l'interface : des aplats pleins. Les cartes, les légendes et les réponses d'un questionnaire sont des bouts de papier coupés de travers (`scrap` dans `layout.css`), posés un peu penchés ; la réponse choisie se redresse et prend la couleur vive. Seules les actions et les valeurs (« 50 V ») sont en pastille arrondie, pleine, avec de l'air autour du texte.
+- **Des photos découpées** aux ciseaux, posées sur une seule forme simple (cercle, étoile ou bande), sans petit élément décoratif autour, et qui surgissent à l'arrivée de la scène. Elles montrent un objet utile au propos.
+- **Un rendu de vieux tirage pour toutes les photos**, même d'un objet récent : couleurs délavées, noirs adoucis, voile chaud, grain, marge crème. Le traitement est fait d'avance dans le fichier, jamais par un filtre à l'affichage.
+- En mouvement réduit, tout est en place dès le départ.
+
+### Un cours, une couleur
+
+Chaque cours a sa couleur, et une seule : elle devient son repère, de l'accueil à la dernière scène. Une fois l'essai validé, chaque notion reçoit la sienne dans `color`. Point de départ, à choisir et ajuster ensemble ; seule la tension est en place.
+
+| Cours                         | Couleur de départ | État                    |
+| ----------------------------- | ----------------- | ----------------------- |
+| La tension                    | `#ff5a1f`         | à l'essai               |
+| Le courant                    | `#2340ff`         | proposition             |
+| La résistance                 | `#7b2ff7`         | proposition             |
+| La puissance                  | `#ff3d9a`         | proposition             |
+| L'énergie                     | `#3ddc84`         | proposition             |
+| Continu et alternatif         | `#00c2c7`         | proposition             |
+| Court-circuit et sécurité     | `#e4003a`         | proposition             |
+| Introduction, étages, circuit | à choisir         | trois teintes à trouver |
+
+Photos de l'essai (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Commons :
+
+- `pump` : <https://commons.wikimedia.org/wiki/File:Old_hand-cranked_water_pump_in_Govik.jpg>
+- `voltmeter` : <https://commons.wikimedia.org/wiki/File:Vintage_voltmeter_(Unsplash).jpg>
+- `batteries` : <https://commons.wikimedia.org/wiki/File:IKEA_LADDA_rechargeable_AA-batteries.jpg>
+- `gamepad` : <https://commons.wikimedia.org/wiki/File:DualSense_Wireless_Controller_Cobalt_Blue.jpg>
+
 ## Le style visuel
 
 Élégant, sobre et minimaliste, avec de temps en temps une touche d'originalité, voire d'extravagance. Sombre partout. L'appli s'efface derrière ce qu'elle explique ; ce qui la rend singulière, ce sont quelques éclats placés avec soin : la trame de points qui bouge, le jaune surligneur, une typographie expressive, un titre très grand.

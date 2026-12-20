@@ -54,6 +54,12 @@ test('has no WCAG 2.2 AA violation in a presentation', async ({ page }) => {
   await expectNoWcagViolation(page)
 })
 
+test('has no WCAG 2.2 AA violation on a notion with a colour of its own', async ({ page }) => {
+  await page.goto('/notion/tension')
+  await expect(page.getByRole('img', { name: /pompe à eau/ })).toHaveCSS('opacity', '1')
+  await expectNoWcagViolation(page)
+})
+
 test('advances a diagram step by step while scrolling', async ({ page }) => {
   await page.goto('/notion/tension')
   const drawing = page.getByRole('img', { name: /Un tuyau en boucle fermée/ })
@@ -84,5 +90,5 @@ test('opens the term card when a linked word is tapped, then goes back to its ex
   await expectNoWcagViolation(page)
   await page.getByRole('link', { name: 'Revoir l’explication' }).click()
   await expect(page).toHaveURL('/notion/tension#push-is-voltage')
-  await expect(page.getByText("Cette poussée s'appelle la")).toBeInViewport()
+  await expect(page.getByText('Cette poussée s’appelle la')).toBeInViewport()
 })

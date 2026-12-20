@@ -40,32 +40,40 @@
     result = undefined
   }
 
-  const markOf = (i: number): Mark => result?.marks[i]
+  // Picked or right: the strong colour; right but missed: in reverse; the rest stays quiet.
+  function tintOf(index: number): string {
+    const mark = markOf(index)
+    if (mark === 'missed') return 'bg-foreground text-background'
+    const strong = mark === 'right' || (result === undefined && picked[index])
+    return strong ? 'bg-highlight text-accent-foreground' : 'bg-card text-foreground'
+  }
+
+  const markOf = (index: number): Mark => result?.marks[index]
 </script>
 
-<form class="frame flex flex-col gap-4 bg-card p-4 shadow-soft" onsubmit={check}>
-  <fieldset class="flex flex-col gap-2" disabled={result !== undefined}>
-    <legend class="mb-2 font-display text-lg font-bold">
+<form class="flex flex-col gap-4" onsubmit={check}>
+  <fieldset class="flex flex-col gap-3" disabled={result !== undefined}>
+    <legend class="mb-3 font-typewriter text-lg">
       {multiple ? 'Plusieurs réponses possibles' : 'Une seule réponse'}
     </legend>
-    {#each choices as choice, i (i)}
-      {@const mark = markOf(i)}
+    {#each choices as choice, index (index)}
+      {@const mark = markOf(index)}
       <label
         class={[
-          'flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 motion-reduce:transition-none',
-          result === undefined && 'hover:border-foreground has-checked:border-highlight has-checked:bg-highlight/10',
-          mark === 'right' && 'border-highlight bg-highlight/10',
-          mark === 'wrong' && 'border-error bg-error/10',
-          mark === 'missed' && 'border-dashed border-foreground',
+          'scrap flex cursor-pointer items-center gap-3 px-4 py-3 text-lg/snug font-semibold transition-transform duration-200 ease-[cubic-bezier(0.2,1.8,0.4,1)] has-focus-visible:outline-3 has-focus-visible:-outline-offset-6 has-focus-visible:outline-current motion-reduce:transition-none',
+          index % 2 === 0 ? '-rotate-1' : 'rotate-1',
+          result === undefined && 'has-checked:scale-[1.03] has-checked:rotate-0 active:scale-[0.97]',
+          tintOf(index),
+          mark === 'wrong' && 'line-through decoration-2',
         ]}
       >
         <input
           type={multiple ? 'checkbox' : 'radio'}
           name={id}
           class="sr-only"
-          checked={picked[i]}
+          checked={picked[index]}
           onchange={(event) => {
-            pick(i, event.currentTarget.checked)
+            pick(index, event.currentTarget.checked)
           }}
         />
         <span class="flex-1"><RichText text={choice.text} /></span>
@@ -77,14 +85,14 @@
       </label>
     {/each}
   </fieldset>
-  <p aria-live="polite" class="font-display text-xl font-extrabold empty:hidden">
+  <p aria-live="polite" class="font-display text-3xl font-extrabold empty:hidden">
     {#if result}{result.passed ? 'Bonne réponse.' : 'Pas tout à fait.'}{/if}
   </p>
   {#if result}
     <p><RichText text={explanation} /></p>
     <button
       type="button"
-      class="self-start rounded-full border px-5 py-2 font-bold hover:border-foreground"
+      class="self-start rounded-full border bg-card px-6 py-3 font-display text-xl font-bold hover:border-foreground"
       onclick={retry}
     >
       Réessayer
@@ -92,7 +100,7 @@
   {:else}
     <button
       type="submit"
-      class="self-start rounded-full bg-highlight px-5 py-2 font-bold text-accent-foreground transition-transform active:scale-[0.98] disabled:bg-muted disabled:text-muted-foreground motion-reduce:transition-none"
+      class="self-start rounded-full bg-highlight px-6 py-3 font-display text-xl font-bold text-accent-foreground transition-transform active:scale-[0.98] disabled:bg-card disabled:text-muted-foreground motion-reduce:transition-none"
       disabled={!picked.some(Boolean)}
     >
       Valider

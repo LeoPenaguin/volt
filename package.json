@@ -70,6 +70,7 @@
     "@capacitor/core": "^9.2.0",
     "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.2.0",
+    "@fontsource/anton": "^5.3.1",
     "@fontsource/special-elite": "^5.3.1"
   }
 }

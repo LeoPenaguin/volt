@@ -7,11 +7,13 @@ import { sortedTerms, TERMS } from './glossary.ts'
 import GLOSSARY from './glossary.json'
 import GLOSSARY_JSON_SCHEMA from './glossary.schema.json'
 import NOTION_JSON_SCHEMA from './notion.schema.json'
+import { IMAGES } from './images.ts'
 import { findNotion, NOTIONS } from './notions.ts'
 import ORDER from './notions.json'
 import { piecesOf, textsOf } from './readingTime.ts'
 import COURSE from './course.json'
 import COURSE_JSON_SCHEMA from './course.schema.json'
+import { contrast, themeOf } from '#lib/theme.ts'
 import { courseSchema, glossarySchema, notionSchema } from './schema.ts'
 
 const FILES = import.meta.glob('./notions/*.json', { eager: true, import: 'default' })
@@ -107,7 +109,7 @@ test('gives every question at least one right answer', () => {
 })
 
 test('opens every notion with a sentence and ends it with a sentence that leads back to the notions', () => {
-  const sentences = new Set(['title', 'slide'])
+  const sentences = new Set(['title', 'poster', 'slide'])
   const openings = NOTIONS.filter(({ scenes }) => !sentences.has(scenes[0].type)).map(({ slug }) => slug)
   const endings = NOTIONS.filter(({ scenes }) => {
     const last = scenes.at(-1)
@@ -124,6 +126,21 @@ test('gives every card a picture: an existing step of a diagram, or the colours 
       : !scenes.some((scene) => 'backdrop' in scene && scene.backdrop),
   )
   expect(bare.map(({ slug }) => slug)).toEqual([])
+})
+
+test('shows only existing photos', () => {
+  const names = NOTIONS.flatMap(({ scenes }) =>
+    scenes.flatMap((scene) => (scene.type === 'poster' && scene.image ? [scene.image.name] : [])),
+  )
+  expect(names.filter((name) => !(name in IMAGES))).toEqual([])
+})
+
+test('colours notions so that text reads on them', () => {
+  const unreadable = NOTIONS.filter((notion) => {
+    const [, paper, ink] = /--paper: (#\w+); --ink: (#\w+)/.exec(themeOf(notion) ?? '') ?? []
+    return paper && contrast(paper, ink) < 4.5
+  })
+  expect(unreadable.map(({ slug }) => slug)).toEqual([])
 })
 
 test('gives every scene its own id, across notions: they all share one page', () => {

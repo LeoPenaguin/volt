@@ -4,6 +4,7 @@
 import { z } from 'zod'
 import { DIAGRAM_NAMES } from '#lib/blocks/diagrams/names.ts'
 import { BURSTS, EFFECTS, MAX_INTENSITY, SIZE_RANGE } from '#lib/dotField.ts'
+import { TONES } from '#lib/theme.ts'
 import { SUBJECTS, UNIT_NAMES } from './course.ts'
 
 export const TEXT_SIZES = ['s', 'm', 'l', 'xl'] as const
@@ -119,6 +120,37 @@ const quizSchema = z.strictObject({
   backdrop: backdropSchema.optional(),
 })
 
+export const SHAPES = ['circle', 'burst', 'slab'] as const
+
+const posterImageSchema = z
+  .strictObject({
+    name: id('Nom du fichier dans content/images, sans extension.'),
+    alt: z.string().min(1).describe('Ce que montre la photo, pour les lecteurs d’écran.'),
+    shape: z.enum(SHAPES).optional().describe('L’aplat derrière la photo : circle (par défaut), burst ou slab.'),
+  })
+  .describe('Une photo découpée, au rendu de vieux tirage.')
+
+const posterLineSchema = z.strictObject({
+  text: z.string().min(1).describe('Quelques mots, sans balise.'),
+  strip: z.boolean().optional().describe('Vrai : petite bande tapée à la machine. Sinon, la ligne remplit la largeur.'),
+})
+
+const posterSchema = z
+  .strictObject({
+    id: sceneId,
+    type: z.literal('poster'),
+    lines: z
+      .array(posterLineSchema)
+      .min(1)
+      .max(5)
+      .describe('Le titre, ligne par ligne. Une ligne courte s’écrit en grand.'),
+    text: richText('Une ou deux phrases sous le titre.').optional(),
+    image: posterImageSchema.optional(),
+    note: noteSchema.optional(),
+    home: homeSchema,
+  })
+  .describe('Une affiche : un titre en montage et une photo découpée, pour les moments forts.')
+
 const size = (fallback: string) =>
   z.enum(TEXT_SIZES).optional().describe(`Taille, de s (petit) à xl (très grand). ${fallback} par défaut.`)
 
@@ -163,6 +195,7 @@ const slideSchema = z
 
 export const sceneSchema = z.discriminatedUnion('type', [
   titleSchema,
+  posterSchema,
   slideSchema,
   calculatorSchema,
   diagramSchema,
@@ -175,6 +208,19 @@ export const notionSchema = z
     slug: id('L’adresse de la notion (/notion/slug), en français, et le nom de son fichier.'),
     title: z.string().min(1),
     summary: z.string().min(1).describe('Une phrase, sous le titre sur la carte de l’accueil.'),
+    color: z
+      .string()
+      .regex(/^#[0-9a-f]{6}$/i)
+      .optional()
+      .describe(
+        'L’aplat de couleur de toute la notion ; le texte et l’interface s’y adaptent. Sans lui, le fond sombre.',
+      ),
+    tone: z
+      .enum(TONES)
+      .optional()
+      .describe(
+        'bright (par défaut) : la couleur en fond ; deep : un fond très sombre de sa teinte, la couleur en titre.',
+      ),
     cover: z
       .strictObject({
         diagram: z.enum(DIAGRAM_NAMES),
@@ -186,7 +232,7 @@ export const notionSchema = z
       .array(sceneSchema)
       .min(1)
       .describe(
-        'Dans l’ordre de lecture. La première et la dernière sont des scènes title ou slide ; la dernière a home.',
+        'Dans l’ordre de lecture. La première et la dernière sont des scènes title, poster ou slide ; la dernière a home.',
       ),
   })
   .describe('Une notion : une carte de l’accueil et la présentation qu’elle ouvre.')
@@ -228,6 +274,8 @@ export const courseSchema = z
 
 export type Scene = z.infer<typeof sceneSchema>
 export type SideNoteContent = z.infer<typeof noteSchema>
+export type PosterImage = z.infer<typeof posterImageSchema>
+export type PosterLine = z.infer<typeof posterLineSchema>
 export type Choice = z.infer<typeof choiceSchema>
 export type Piece = z.infer<typeof pieceSchema>
 export type TextSize = (typeof TEXT_SIZES)[number]

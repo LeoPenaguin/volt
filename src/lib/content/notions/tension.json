@@ -3,18 +3,32 @@
   "slug": "tension",
   "title": "La tension (volt)",
   "summary": "Ce qui pousse le courant, vu à travers un circuit d'eau.",
-  "cover": { "diagram": "water-tower", "step": 1 },
+  "color": "#ff5a1f",
+  "tone": "deep",
+  "cover": {
+    "diagram": "water-tower",
+    "step": 1
+  },
   "scenes": [
     {
       "id": "what-pushes",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["voltage"],
-        "effects": {
-          "breathe": 1
+      "type": "poster",
+      "lines": [
+        {
+          "text": "L’électricité"
+        },
+        {
+          "text": "ne bouge pas"
+        },
+        {
+          "text": "toute seule."
         }
+      ],
+      "image": {
+        "name": "pump",
+        "alt": "Une vieille pompe à eau en fonte, avec son levier."
       },
-      "text": "L'électricité ne bouge pas toute seule : il faut quelque chose qui la pousse. Pour le voir, un détour par l'eau."
+      "text": "Il faut quelque chose qui la pousse. Pour le voir, un détour par l’eau."
     },
     {
       "id": "water-loop",
@@ -29,14 +43,22 @@
     },
     {
       "id": "push-is-voltage",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["voltage"],
-        "effects": {
-          "slope": 1
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Cette poussée s’appelle la",
+          "strip": true
+        },
+        {
+          "text": "tension."
         }
+      ],
+      "image": {
+        "name": "voltmeter",
+        "alt": "Un ancien voltmètre à aiguille, gradué de 0 à 450 volts.",
+        "shape": "slab"
       },
-      "text": "Cette poussée s'appelle la [[tension]]. Elle se mesure en [[volt|volts]]."
+      "text": "La [[tension]] se mesure en [[volt|volts]]."
     },
     {
       "id": "higher-pushes-harder",
@@ -51,12 +73,6 @@
     {
       "id": "higher-check",
       "type": "quiz",
-      "backdrop": {
-        "subjects": ["voltage"],
-        "effects": {
-          "slope": 0.5
-        }
-      },
       "question": "Le même réservoir, perché plus haut. Qu’est-ce qui change ?",
       "choices": [
         {
@@ -74,30 +90,63 @@
     },
     {
       "id": "everyday-voltages",
-      "type": "title",
-      "text": "Une pile pousse avec {1,5 V}. Une prise de courant, avec {230 V}."
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Une pile pousse avec",
+          "strip": true
+        },
+        {
+          "text": "1,5 volt,"
+        },
+        {
+          "text": "une prise avec",
+          "strip": true
+        },
+        {
+          "text": "230 volts."
+        }
+      ],
+      "image": {
+        "name": "gamepad",
+        "alt": "Une manette de jeu récente, photographiée comme un vieil objet.",
+        "shape": "burst"
+      },
+      "text": "La batterie d’une manette : environ {3,7 V}."
     },
     {
       "id": "push-without-flow",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["voltage"],
-        "effects": {
-          "slope": 1
+      "type": "poster",
+      "lines": [
+        {
+          "text": "La pile pousse,"
+        },
+        {
+          "text": "rien ne bouge."
         }
+      ],
+      "image": {
+        "name": "batteries",
+        "alt": "Quatre piles rondes, deux debout et deux couchées."
       },
-      "text": "Une tension peut exister sans que rien ne circule. Une pile posée sur une table pousse, mais tant que [la boucle](circuit#closing-the-loop) reste ouverte, rien ne bouge."
+      "text": "Une pile posée sur une table a déjà une tension. Tant que [la boucle](circuit#closing-the-loop) reste ouverte, rien ne circule."
     },
     {
       "id": "danger",
-      "type": "title",
-      "backdrop": {
-        "subjects": ["voltage", "danger"],
-        "effects": {
-          "slope": 1.5
+      "type": "poster",
+      "lines": [
+        {
+          "text": "Plus la tension est forte,",
+          "strip": true
+        },
+        {
+          "text": "plus elle"
+        },
+        {
+          "text": "pousse fort."
         }
-      },
-      "text": "Plus la tension est forte, plus elle pousse fort, y compris à travers le corps. Au-delà de {50 V} environ, elle devient dangereuse.",
+      ],
+      "text": "Y compris à travers le corps. Au-delà de {50 V} environ, elle devient dangereuse.",
       "note": {
         "label": "Et une prise ?",
         "text": "Elle fournit {230 V}, bien au-delà du seuil. On ne touche jamais ses contacts, ni un fil dénudé qui y est branché."

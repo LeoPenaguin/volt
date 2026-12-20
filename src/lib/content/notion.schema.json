@@ -19,6 +19,16 @@
       "minLength": 1,
       "description": "Une phrase, sous le titre sur la carte de l’accueil."
     },
+    "color": {
+      "description": "L’aplat de couleur de toute la notion ; le texte et l’interface s’y adaptent. Sans lui, le fond sombre.",
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "tone": {
+      "description": "bright (par défaut) : la couleur en fond ; deep : un fond très sombre de sa teinte, la couleur en titre.",
+      "type": "string",
+      "enum": ["bright", "deep"]
+    },
     "cover": {
       "description": "Le schéma en image sur la carte de l’accueil. Sans lui, des points aux couleurs des sujets.",
       "type": "object",
@@ -143,6 +153,95 @@
             },
             "required": ["id", "type", "text"],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                "description": "Identifiant de la scène, en anglais, unique sur toutes les notions. Minuscules sans accents et tirets."
+              },
+              "type": {
+                "type": "string",
+                "const": "poster"
+              },
+              "lines": {
+                "minItems": 1,
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Quelques mots, sans balise."
+                    },
+                    "strip": {
+                      "description": "Vrai : petite bande tapée à la machine. Sinon, la ligne remplit la largeur.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": ["text"],
+                  "additionalProperties": false
+                },
+                "description": "Le titre, ligne par ligne. Une ligne courte s’écrit en grand."
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Une ou deux phrases sous le titre. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
+              },
+              "image": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                    "description": "Nom du fichier dans content/images, sans extension. Minuscules sans accents et tirets."
+                  },
+                  "alt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Ce que montre la photo, pour les lecteurs d’écran."
+                  },
+                  "shape": {
+                    "description": "L’aplat derrière la photo : circle (par défaut), burst ou slab.",
+                    "type": "string",
+                    "enum": ["circle", "burst", "slab"]
+                  }
+                },
+                "required": ["name", "alt"],
+                "additionalProperties": false,
+                "description": "Une photo découpée, au rendu de vieux tirage."
+              },
+              "note": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
+                  }
+                },
+                "required": ["label", "text"],
+                "additionalProperties": false,
+                "description": "Une note repliable en marge, par exemple pour une formule."
+              },
+              "home": {
+                "description": "Libellé d’un lien vers la grille des notions (dernière scène).",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": ["id", "type", "lines"],
+            "additionalProperties": false,
+            "description": "Une affiche : un titre en montage et une photo découpée, pour les moments forts."
           },
           {
             "type": "object",
@@ -804,7 +903,7 @@
           }
         ]
       },
-      "description": "Dans l’ordre de lecture. La première et la dernière sont des scènes title ou slide ; la dernière a home."
+      "description": "Dans l’ordre de lecture. La première et la dernière sont des scènes title, poster ou slide ; la dernière a home."
     }
   },
   "required": ["slug", "title", "summary", "scenes"],

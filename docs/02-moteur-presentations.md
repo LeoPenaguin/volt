@@ -11,7 +11,7 @@ Le contenu est écrit en JSON, sans toucher au code, dans `src/lib/content/`. Le
 - `notions.json` : l'ordre des cartes de l'accueil, une liste de slugs ;
 - `glossary.json` : les termes du glossaire.
 
-Cinq types de scène existent : `title` (texte, note en marge facultative, fond de points), `slide` (scène composée librement, voir plus bas), `calculator` (calculette), `quiz` (questionnaire) et `diagram` (schéma animé par étapes, cité par son nom : `"diagram": "water-pipe"`). Les schémas restent des composants Svelte ; le JSON ne fait que les nommer.
+Six types de scène existent : `title` (texte, note en marge facultative, fond de points), `poster` (affiche, voir plus bas), `slide` (scène composée librement, voir plus bas), `calculator` (calculette), `quiz` (questionnaire) et `diagram` (schéma animé par étapes, cité par son nom : `"diagram": "water-pipe"`). Les schémas restent des composants Svelte ; le JSON ne fait que les nommer.
 
 ```json
 {
@@ -90,6 +90,15 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 - Les champs acceptent la virgule et les espaces entre milliers. Sans résultat possible (champ vide, division par zéro), un message le dit.
 - Le test d'intégrité vérifie les unités et que les valeurs de départ tombent juste.
 - La scène tient dans un écran de téléphone : les deux champs sont côte à côte.
+
+## L'affiche
+
+Une scène `poster`, pour les moments forts. À l'essai sur la notion tension, voir [la direction artistique](03-direction-artistique.md#direction-à-lessai--un-aplat-par-cours).
+
+- `lines` : une à cinq lignes de quelques mots, sans balise. Chacune remplit la largeur ; avec `"strip": true`, c'est une petite bande tapée à la machine.
+- `image`, facultative : `name` (un fichier de `src/lib/content/images/`, sans extension), `alt`, et `shape`, la forme derrière elle (`circle`, `burst` ou `slab`). Elle prend la place laissée par le texte.
+- `text`, `note` et `home`, facultatifs.
+- Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat.
 
 ## La slide
 
