@@ -5,6 +5,7 @@
   "summary": "Quatre mots sur chaque étiquette, deux opérations pour les comprendre.",
   "color": "#4cc3ff",
   "tone": "bright",
+  "accent": "#002a40",
   "scenes": [
     {
       "id": "everywhere",

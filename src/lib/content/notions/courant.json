@@ -5,6 +5,7 @@
   "summary": "Ce qui circule dans le circuit, compté comme le débit d'un tuyau.",
   "color": "#2bd9c8",
   "tone": "deep",
+  "accent": "#002a2e",
   "cover": {
     "diagram": "flow-rate",
     "step": 2

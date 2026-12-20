@@ -5,6 +5,7 @@
   "summary": "Des charges minuscules, déjà présentes dans chaque fil, et l'énergie qu'elles transportent.",
   "color": "#b48cff",
   "tone": "deep",
+  "accent": "#1d0b36",
   "cover": {
     "diagram": "water-pipe",
     "step": 1

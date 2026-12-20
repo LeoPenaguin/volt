@@ -5,6 +5,7 @@
   "summary": "Ce qui pousse le courant, vu à travers un circuit d'eau.",
   "color": "#ff5a1f",
   "tone": "deep",
+  "accent": "#2d0c00",
   "cover": {
     "diagram": "water-tower",
     "step": 1

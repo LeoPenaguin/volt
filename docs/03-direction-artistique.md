@@ -60,23 +60,23 @@ Depuis le 20 décembre 2026, d'abord sur la tension, puis sur tous les cours : c
 
 ### Un cours, une couleur
 
-Chaque cours a sa couleur, et une seule : elle devient son repère, de l'accueil à la dernière scène. La seconde couleur (le fond en `deep`, l'encre en `bright`) est calculée par `src/lib/theme.ts`.
+Chaque cours a sa couleur, et une seule : elle devient son repère, de l'accueil à la dernière scène. La seconde couleur est `accent` : le fond en `deep`, l'encre en `bright`. Sans `accent`, `src/lib/theme.ts` la calcule.
 
-| Cours                         | `color`   | `tone`   |
-| ----------------------------- | --------- | -------- |
-| Introduction                  | `#4cc3ff` | `bright` |
-| Qu'est-ce que l'électricité ? | `#b48cff` | `deep`   |
-| Le circuit                    | `#b8f03c` | `bright` |
-| La tension (volt)             | `#ff5a1f` | `deep`   |
-| Le courant (ampère)           | `#2bd9c8` | `deep`   |
-| La résistance (ohm)           | `#ff3b5c` | `deep`   |
-| La puissance (watt)           | `#ffa62b` | `bright` |
-| L'énergie (wattheure)         | `#4d9dff` | `deep`   |
-| Continu et alternatif (hertz) | `#f55cff` | `deep`   |
-| Court-circuit et sécurité     | `#ffd21a` | `deep`   |
-| Lire une étiquette            | `#ff5c5c` | `bright` |
-| Ouvrir un appareil            | `#45e35f` | `deep`   |
-| Les étages de l'électronique  | `#a07bff` | `bright` |
+| Cours                         | `color`   | `tone`   | `accent`  |
+| ----------------------------- | --------- | -------- | --------- |
+| Introduction                  | `#4cc3ff` | `bright` | `#002a40` |
+| Qu'est-ce que l'électricité ? | `#b48cff` | `deep`   | `#1d0b36` |
+| Le circuit                    | `#b8f03c` | `bright` | `#1f3000` |
+| La tension (volt)             | `#ff5a1f` | `deep`   | `#2d0c00` |
+| Le courant (ampère)           | `#2bd9c8` | `deep`   | `#002a2e` |
+| La résistance (ohm)           | `#ff3b5c` | `deep`   | `#2e0009` |
+| La puissance (watt)           | `#ffa62b` | `bright` | `#3a1d00` |
+| L'énergie (wattheure)         | `#4d9dff` | `deep`   | `#00184a` |
+| Continu et alternatif (hertz) | `#f55cff` | `deep`   | `#2b0530` |
+| Court-circuit et sécurité     | `#ffd21a` | `deep`   | `#231c00` |
+| Lire une étiquette            | `#ff5c5c` | `bright` | `#3d0000` |
+| Ouvrir un appareil            | `#45e35f` | `deep`   | `#032608` |
+| Les étages de l'électronique  | `#a07bff` | `bright` | `#170540` |
 
 Photos de l'essai (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Commons :
 

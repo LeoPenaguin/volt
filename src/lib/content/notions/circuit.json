@@ -5,6 +5,7 @@
   "summary": "Une boucle fermée : sans elle, rien ne circule.",
   "color": "#b8f03c",
   "tone": "bright",
+  "accent": "#1f3000",
   "cover": {
     "diagram": "circuit",
     "step": 1

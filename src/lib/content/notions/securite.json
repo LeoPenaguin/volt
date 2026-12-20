@@ -5,6 +5,7 @@
   "summary": "Le raccourci qui fait chauffer les fils, et ce qui protège les maisons et les corps.",
   "color": "#ffd21a",
   "tone": "deep",
+  "accent": "#231c00",
   "cover": {
     "diagram": "short-circuit",
     "step": 1

@@ -5,6 +5,7 @@
   "summary": "L'énergie utilisée à chaque seconde : la tension multipliée par le courant.",
   "color": "#ffa62b",
   "tone": "bright",
+  "accent": "#3a1d00",
   "scenes": [
     {
       "id": "same-socket",

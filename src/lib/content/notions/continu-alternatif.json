@@ -5,6 +5,7 @@
   "summary": "Un courant qui va toujours dans le même sens, ou qui va et vient cinquante fois par seconde.",
   "color": "#f55cff",
   "tone": "deep",
+  "accent": "#2b0530",
   "cover": {
     "diagram": "direction",
     "step": 1

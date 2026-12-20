@@ -29,6 +29,11 @@
       "type": "string",
       "enum": ["bright", "deep"]
     },
+    "accent": {
+      "description": "La seconde couleur : l’encre en bright, le fond en deep. Sans elle, elle est calculée.",
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
     "cover": {
       "description": "Le schéma en image sur la carte de l’accueil. Sans lui, des points aux couleurs des sujets.",
       "type": "object",

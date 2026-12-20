@@ -5,6 +5,7 @@
   "summary": "Sous la coque, presque toujours les mêmes familles de pièces.",
   "color": "#45e35f",
   "tone": "deep",
+  "accent": "#032608",
   "scenes": [
     {
       "id": "inside-intro",

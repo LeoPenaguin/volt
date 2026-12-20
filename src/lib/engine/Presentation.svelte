@@ -4,7 +4,7 @@
      of dots takes the backdrop of the scene on screen, and ripples where the reader taps. -->
 <script
   lang="ts"
-  generics="TScene extends { id: string; backdrop?: Backdrop }, TNotion extends { slug: string; title: string; color?: string; tone?: 'bright' | 'deep'; scenes: TScene[] }"
+  generics="TScene extends { id: string; backdrop?: Backdrop }, TNotion extends { slug: string; title: string; color?: string; tone?: 'bright' | 'deep'; accent?: string; scenes: TScene[] }"
 >
   import ArrowUpIcon from '@lucide/svelte/icons/arrow-up'
   import XIcon from '@lucide/svelte/icons/x'

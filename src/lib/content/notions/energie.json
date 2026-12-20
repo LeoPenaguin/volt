@@ -5,6 +5,7 @@
   "summary": "La puissance multipliée par le temps : ce que comptent la facture et les batteries.",
   "color": "#4d9dff",
   "tone": "deep",
+  "accent": "#00184a",
   "cover": {
     "diagram": "bucket",
     "step": 2

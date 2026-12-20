@@ -5,6 +5,7 @@
   "summary": "Les quelques lignes sous un chargeur disent ce qu'il accepte et ce qu'il fournit.",
   "color": "#ff5c5c",
   "tone": "bright",
+  "accent": "#3d0000",
   "scenes": [
     {
       "id": "label-intro",

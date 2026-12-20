@@ -98,7 +98,7 @@ Une scène `poster`, pour les moments forts. À l'essai sur la notion tension, v
 - `lines` : une à cinq lignes de quelques mots, sans balise. Chacune remplit la largeur ; avec `"strip": true`, c'est une petite bande tapée à la machine.
 - `image`, facultative : `name` (un fichier de `src/lib/content/images/`, sans extension), `alt`, et `shape`, la forme derrière elle (`circle`, `burst` ou `slab`). Elle prend la place laissée par le texte.
 - `text`, `note` et `home`, facultatifs.
-- Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat.
+- Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat. `tone` dit si elle sert de fond (`bright`) ou de couleur vive sur un fond sombre (`deep`), et `accent`, facultatif, fixe la seconde couleur : l'encre en `bright`, le fond en `deep`.
 
 ## La slide
 
@@ -167,7 +167,7 @@ Les textes des scènes (titres, notes, légendes de schéma) acceptent six balis
 | `{1,5 V}`                          | valeur avec unité, lue en toutes lettres (« 1,5 volt ») ; milliers séparés par une espace fine insécable (`\u202f`) |
 | `[la tension](tension#water-loop)` | lien vers une scène d'une notion                                                                                    |
 
-Un retour à la ligne (`\n`) dans le texte d'une scène titre passe à la ligne à l'écran ; une espace insécable (`\u00a0`) garde un calcul d'un seul tenant.
+Un retour à la ligne (`\n`) dans le texte d'une scène titre passe à la ligne à l'écran ; une espace insécable (`\u00a0`) garde un calcul d'un seul tenant. Les espaces de la ponctuation française, des milliers et des unités sont rendues insécables à l'affichage : les écrire normalement.
 
 Un test d'intégrité (`src/lib/content/notions.test.ts`) vérifie que chaque terme, unité et lien cité existe.
 

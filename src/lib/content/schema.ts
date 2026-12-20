@@ -221,6 +221,11 @@ export const notionSchema = z
       .describe(
         'bright (par défaut) : la couleur en fond ; deep : un fond très sombre de sa teinte, la couleur en titre.',
       ),
+    accent: z
+      .string()
+      .regex(/^#[0-9a-f]{6}$/i)
+      .optional()
+      .describe('La seconde couleur : l’encre en bright, le fond en deep. Sans elle, elle est calculée.'),
     cover: z
       .strictObject({
         diagram: z.enum(DIAGRAM_NAMES),

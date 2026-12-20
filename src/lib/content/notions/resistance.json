@@ -5,6 +5,7 @@
   "summary": "Ce qui freine le courant, comme un tuyau plus ou moins étroit.",
   "color": "#ff3b5c",
   "tone": "deep",
+  "accent": "#2e0009",
   "cover": {
     "diagram": "narrowing",
     "step": 1
