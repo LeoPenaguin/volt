@@ -206,7 +206,7 @@
           </section>
         {/each}
         {#if !next}
-          <section class="h-(--scene-height) snap-start snap-always">{@render end()}</section>
+          <section data-end class="h-(--scene-height) snap-start snap-always">{@render end()}</section>
         {/if}
       </div>
     {/each}
