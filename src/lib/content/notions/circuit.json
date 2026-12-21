@@ -73,7 +73,7 @@
       "text": "Comme l'eau dans un tuyau fermé, ==rien ne se perd== : ce qui sort de la pile y revient.",
       "note": {
         "label": "Et la pile, alors ?",
-        "text": "Elle ne se vide pas de charges : elle épuise peu à peu une réserve chimique, et pousse de moins en moins. Cette poussée, c'est [la tension](tension#push-is-voltage)."
+        "text": "Elle ne se vide pas de charges : elle épuise peu à peu une réserve chimique, et pousse de moins en moins. Cette poussée, c'est la tension."
       }
     },
     {
@@ -88,8 +88,7 @@
           "text": "deux fils."
         }
       ],
-      "text": "Au moins : un pour l'aller, un pour le retour. Sans retour, pas de boucle.",
-      "home": "Voir les notions"
+      "text": "Au moins : un pour l'aller, un pour le retour. Sans retour, pas de boucle."
     }
   ]
 }

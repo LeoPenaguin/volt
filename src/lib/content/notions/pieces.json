@@ -68,22 +68,20 @@
     {
       "id": "hairdryer-check",
       "type": "quiz",
-      "question": "Un sèche-cheveux souffle de l'air chaud. Quelles pièces contient-il ?",
+      "question": "Un sèche-cheveux souffle de l'air chaud. Quelle pièce n'y trouve-t-on pas ?",
       "choices": [
         {
-          "text": "Un élément chauffant",
-          "correct": true
+          "text": "Un élément chauffant"
         },
         {
-          "text": "Un moteur",
-          "correct": true
+          "text": "Un moteur"
         },
         {
-          "text": "Une sécurité contre la surchauffe",
-          "correct": true
+          "text": "Une sécurité contre la surchauffe"
         },
         {
-          "text": "Un transformateur"
+          "text": "Un transformateur",
+          "correct": true
         }
       ],
       "explanation": "Un élément chauffant, un moteur qui fait tourner l'hélice, une sécurité qui coupe s'il chauffe trop. Pas de transformateur : il marche directement sur le secteur."
@@ -103,8 +101,7 @@
           "text": "minuscules."
         }
       ],
-      "text": "C'est une [[carte-electronique|carte électronique]] : elle dose et commande le courant. Ses pièces ont leur étage, dans [les étages](etages#five-floors).",
-      "home": "Voir les notions"
+      "text": "C'est une [[carte-electronique|carte électronique]] : elle dose et commande le courant. Ses pièces se rangent par étages, chacune à sa place."
     }
   ]
 }

@@ -84,7 +84,7 @@
       "explanation": "Plus de poussée pour le même frein : plus de courant. Pour un frein qui ne change pas, deux fois plus de tension donnent deux fois plus de courant.",
       "note": {
         "label": "La formule",
-        "text": "Résistance = tension ÷ courant. En symboles : R = U ÷ I. La même que pour [le courant](courant#what-sets-it), retournée."
+        "text": "Résistance = tension ÷ courant. En symboles : R = U ÷ I. La même que pour le courant, retournée."
       }
     },
     {
@@ -107,8 +107,7 @@
           "text": "dans du plastique."
         }
       ],
-      "text": "Le cuivre laisse passer, le plastique protège. « Une résistance » désigne aussi une pièce qui freine, et l'élément chauffant d'un chauffe-eau.",
-      "home": "Voir les notions"
+      "text": "Le cuivre laisse passer, le plastique protège. « Une résistance » désigne aussi une pièce qui freine, et l'élément chauffant d'un chauffe-eau."
     }
   ]
 }

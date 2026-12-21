@@ -119,7 +119,7 @@
         "alt": "Une manette de jeu sans fil.",
         "shape": "burst"
       },
-      "text": "La batterie d'une manette : environ {3,7 V}. La prise pousse d'une façon particulière, vue dans [continu et alternatif](continu-alternatif#direction)."
+      "text": "La batterie d'une manette : environ {3,7 V}. La prise pousse d'une façon particulière, vue plus loin."
     },
     {
       "id": "push-without-flow",
@@ -136,7 +136,7 @@
         "name": "batteries",
         "alt": "Quatre piles rondes, deux debout et deux couchées."
       },
-      "text": "Une pile posée sur une table a déjà une tension. Tant que [la boucle](circuit#closing-the-loop) reste ouverte, rien ne circule."
+      "text": "Une pile posée sur une table a déjà une tension. Tant que la boucle reste ouverte, rien ne circule."
     },
     {
       "id": "danger",
@@ -157,8 +157,7 @@
       "note": {
         "label": "Et une prise ?",
         "text": "Elle fournit {230 V}, bien au-delà. On ne touche jamais ses contacts, ni un fil dénudé qui y est branché."
-      },
-      "home": "Voir les notions"
+      }
     }
   ]
 }

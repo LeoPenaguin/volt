@@ -35,13 +35,6 @@ test('reads a value with its unit in full', async () => {
   await expect.element(page.getByText('1,5 volt', { exact: true })).toBeInTheDocument()
 })
 
-test('links to a scene of another notion', async () => {
-  await renderText('Voir [le circuit](tension#water-loop).')
-  await expect
-    .element(page.getByRole('link', { name: 'le circuit' }))
-    .toHaveAttribute('href', '/notion/tension#water-loop')
-})
-
 test('leaves no stray space around inline components', async () => {
   const screen = await renderText('[[volt|Volt]], [[watt]].')
   expect(screen.container.textContent).toBe('Volt, watt.')

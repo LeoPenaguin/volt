@@ -65,18 +65,11 @@ const quantitiesSchema = z
   .tuple([quantitySchema, quantitySchema, quantitySchema])
   .describe('Trois grandeurs : la première × la deuxième = la troisième.')
 
-const homeSchema = z
-  .string()
-  .min(1)
-  .optional()
-  .describe('Libellé d’un lien vers la grille des notions (dernière scène).')
-
 const titleSchema = z.strictObject({
   id: sceneId,
   type: z.literal('title'),
   text: richText('Le texte de la scène. \\n passe à la ligne.'),
   note: noteSchema.optional(),
-  home: homeSchema,
   backdrop: backdropSchema.optional(),
 })
 
@@ -99,15 +92,11 @@ const diagramSchema = z.strictObject({
 
 const choiceSchema = z.strictObject({
   text: richText('Une réponse proposée.'),
-  correct: z.boolean().optional().describe('Vrai pour une bonne réponse.'),
+  correct: z.boolean().optional().describe('Vrai pour la bonne réponse.'),
 })
 
 const answersSchema = {
-  choices: z
-    .array(choiceSchema)
-    .min(2)
-    .max(6)
-    .describe('Les réponses proposées. Une seule bonne : choix unique ; plusieurs : choix multiple.'),
+  choices: z.array(choiceSchema).min(2).max(6).describe('Les réponses proposées, dont une seule bonne.'),
   explanation: richText('L’explication, montrée une fois la réponse donnée, bonne ou non.'),
 }
 
@@ -147,7 +136,6 @@ const posterSchema = z
     text: richText('Une ou deux phrases sous le titre.').optional(),
     image: posterImageSchema.optional(),
     note: noteSchema.optional(),
-    home: homeSchema,
   })
   .describe('Une affiche : un titre en montage et une photo découpée, pour les moments forts.')
 
@@ -188,7 +176,6 @@ const slideSchema = z
       .array(pieceSchema)
       .min(1)
       .describe('De haut en bas. Hors d’un encadré, titres et paragraphes sont posés sur le fond.'),
-    home: homeSchema,
     backdrop: backdropSchema.optional(),
   })
   .describe('Une scène composée librement. Le tout tient dans un écran : le texte rapetisse s’il le faut.')
@@ -245,9 +232,7 @@ export const notionSchema = z
     scenes: z
       .array(sceneSchema)
       .min(1)
-      .describe(
-        'Dans l’ordre de lecture. La première et la dernière sont des scènes title, poster ou slide ; la dernière a home.',
-      ),
+      .describe('Dans l’ordre de lecture. La première et la dernière sont des scènes title, poster ou slide.'),
   })
   .describe('Une notion : une carte de l’accueil et la présentation qu’elle ouvre.')
 

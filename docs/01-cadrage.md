@@ -44,7 +44,7 @@ Chaque carte ouvre une présentation animée au scroll, dans une feuille qui mon
 
 ### Liens dans les présentations
 
-- **Mot cliquable** : chaque terme technique ouvre une petite fiche (définition en une phrase, image de l'analogie, lien « revoir l'explication »).
+- **Mot cliquable** : chaque terme technique ouvre une petite fiche (définition en une phrase, image de l'analogie), sans lien qui fasse quitter le cours.
 - **Lien vers un passage précis** : renvoie à la bonne scène de la bonne présentation.
 - **Note en marge** : encart repliable pour les à-côtés (formule, anecdote, point de sécurité).
 

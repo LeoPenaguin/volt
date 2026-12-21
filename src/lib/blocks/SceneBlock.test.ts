@@ -67,7 +67,6 @@ test('renders a quiz scene as its question with the choices under it', async () 
   })
   await expect.element(page.getByText('Que change la hauteur ?')).toBeVisible()
   await page.getByText('Rien.').click()
-  await page.getByRole('button', { name: 'Valider' }).click()
   await expect.element(page.getByText('Plus haut, plus de force.')).toBeVisible()
 })
 
@@ -78,7 +77,7 @@ test('sets the text of a scene with a backdrop on paper', async () => {
   await expect.element(page.getByText('Une idée.')).toHaveClass('frame')
 })
 
-test('renders a slide scene piece by piece, with its link back to the notion grid', async () => {
+test('renders a slide scene piece by piece', async () => {
   await render(SceneBlock, {
     props: {
       scene: {
@@ -88,13 +87,11 @@ test('renders a slide scene piece by piece, with its link back to the notion gri
           { kind: 'heading', text: 'Trois règles' },
           { kind: 'text', text: 'Avant tout.' },
         ],
-        home: 'Voir les notions',
       },
     },
   })
   await expect.element(page.getByRole('heading', { name: 'Trois règles' })).toBeVisible()
   await expect.element(page.getByText('Avant tout.')).toBeVisible()
-  await expect.element(page.getByRole('link', { name: 'Voir les notions' })).toBeVisible()
 })
 
 test('shows a poster scene as a poster', async () => {
