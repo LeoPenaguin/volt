@@ -88,11 +88,7 @@
           "text": "les étages."
         }
       ],
-      "text": "Volt explique les trois premiers étages ; le numérique et le logiciel servent à situer. Un montage Arduino part de l'électronique et monte jusqu'au logiciel.",
-      "note": {
-        "label": "Pourquoi s'arrêter là ?",
-        "text": "Les deux derniers étages reposent sur les trois premiers. Les comprendre suffit pour ouvrir, réparer ou fabriquer la plupart des appareils."
-      }
+      "text": "Volt explique les trois premiers étages ; le numérique et le logiciel servent à situer. Un montage Arduino part de l'électronique et monte jusqu'au logiciel."
     }
   ]
 }

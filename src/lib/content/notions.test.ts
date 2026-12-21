@@ -127,6 +127,17 @@ test('starts and ends every notion with a sentence', () => {
   expect(endings).toEqual([])
 })
 
+test('folds formulas only, each one a calculation', () => {
+  const formulas = NOTIONS.flatMap(({ scenes }) =>
+    scenes.flatMap((scene) => [
+      ...('formula' in scene && scene.formula ? [scene.formula] : []),
+      ...piecesOf(scene).flatMap((piece) => (piece.kind === 'formula' ? [piece.text] : [])),
+    ]),
+  )
+  expect(formulas.length).toBeGreaterThan(0)
+  expect(formulas.filter((formula) => !formula.includes('='))).toEqual([])
+})
+
 test('pictures cards with an existing step of a diagram', () => {
   const wrong = NOTIONS.filter(({ cover }) => cover && cover.step > STEP_FEELS[cover.diagram].length)
   expect(wrong.map(({ slug }) => slug)).toEqual([])

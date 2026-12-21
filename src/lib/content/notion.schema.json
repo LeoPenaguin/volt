@@ -99,22 +99,10 @@
                 "minLength": 1,
                 "description": "Le texte de la scène. \\n passe à la ligne. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
               },
-              "note": {
-                "type": "object",
-                "properties": {
-                  "label": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "text": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
-                  }
-                },
-                "required": ["label", "text"],
-                "additionalProperties": false,
-                "description": "Une note repliable en marge, par exemple pour une formule."
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "description": "La formule, repliée : la version en symboles d’un calcul que la scène vient de faire en mots. Rien d’autre. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
               },
               "backdrop": {
                 "type": "object",
@@ -231,22 +219,10 @@
                 "additionalProperties": false,
                 "description": "Une photo découpée, au rendu de vieux tirage."
               },
-              "note": {
-                "type": "object",
-                "properties": {
-                  "label": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "text": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
-                  }
-                },
-                "required": ["label", "text"],
-                "additionalProperties": false,
-                "description": "Une note repliable en marge, par exemple pour une formule."
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "description": "La formule, repliée : la version en symboles d’un calcul que la scène vient de faire en mots. Rien d’autre. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
               }
             },
             "required": ["id", "type", "lines"],
@@ -373,21 +349,17 @@
                               {
                                 "type": "object",
                                 "properties": {
-                                  "label": {
+                                  "kind": {
                                     "type": "string",
-                                    "minLength": 1
+                                    "const": "formula"
                                   },
                                   "text": {
                                     "type": "string",
                                     "minLength": 1,
-                                    "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
-                                  },
-                                  "kind": {
-                                    "type": "string",
-                                    "const": "note"
+                                    "description": "La formule, repliée : la version en symboles d’un calcul que la scène vient de faire en mots. Rien d’autre. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
                                   }
                                 },
-                                "required": ["label", "text", "kind"],
+                                "required": ["kind", "text"],
                                 "additionalProperties": false
                               }
                             ]
@@ -396,26 +368,22 @@
                       },
                       "required": ["kind", "pieces"],
                       "additionalProperties": false,
-                      "description": "Un encadré qui regroupe des titres, des paragraphes et des notes."
+                      "description": "Un encadré qui regroupe des titres, des paragraphes et des formules."
                     },
                     {
                       "type": "object",
                       "properties": {
-                        "label": {
+                        "kind": {
                           "type": "string",
-                          "minLength": 1
+                          "const": "formula"
                         },
                         "text": {
                           "type": "string",
                           "minLength": 1,
-                          "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
-                        },
-                        "kind": {
-                          "type": "string",
-                          "const": "note"
+                          "description": "La formule, repliée : la version en symboles d’un calcul que la scène vient de faire en mots. Rien d’autre. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
                         }
                       },
-                      "required": ["label", "text", "kind"],
+                      "required": ["kind", "text"],
                       "additionalProperties": false
                     },
                     {
@@ -610,22 +578,10 @@
                 "minLength": 1,
                 "description": "Le texte au-dessus de la calculette. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
               },
-              "note": {
-                "type": "object",
-                "properties": {
-                  "label": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "text": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
-                  }
-                },
-                "required": ["label", "text"],
-                "additionalProperties": false,
-                "description": "Une note repliable en marge, par exemple pour une formule."
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "description": "La formule, repliée : la version en symboles d’un calcul que la scène vient de faire en mots. Rien d’autre. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
               },
               "quantities": {
                 "type": "array",
@@ -842,22 +798,10 @@
                 "minLength": 1,
                 "description": "L’explication, montrée une fois la réponse donnée, bonne ou non. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
               },
-              "note": {
-                "type": "object",
-                "properties": {
-                  "label": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "text": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Le texte de la note. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
-                  }
-                },
-                "required": ["label", "text"],
-                "additionalProperties": false,
-                "description": "Une note repliable en marge, par exemple pour une formule."
+              "formula": {
+                "type": "string",
+                "minLength": 1,
+                "description": "La formule, repliée : la version en symboles d’un calcul que la scène vient de faire en mots. Rien d’autre. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
               },
               "backdrop": {
                 "type": "object",

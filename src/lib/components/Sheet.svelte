@@ -68,7 +68,7 @@
   aria-modal="true"
   aria-label={label}
   tabindex="-1"
-  class="fixed inset-x-0 top-(--sheet-top) bottom-0 z-50 overflow-hidden rounded-t-[34px] bg-background text-foreground outline-none"
+  class="fixed inset-x-0 top-(--sheet-top) bottom-0 z-50 overflow-hidden rounded-t-(--sheet-radius) bg-background text-foreground outline-none"
   in:arrive|global={slide}
   out:slide|global
   onkeydown={(event) => {

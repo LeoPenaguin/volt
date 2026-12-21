@@ -245,7 +245,7 @@ Comme la trame, une vibration a un sens, toujours le même, et reste rare pour g
 | Vibration (`feel`) | Ressenti              | Quand                                                                                                        |
 | ------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `tick`             | petit cran            | une nouvelle scène, une étape de schéma sans autre sens, une étape en remontant, un choix dans la calculette |
-| `touch`            | toucher léger         | la fiche d'un mot du glossaire s'ouvre, une note se plie ou se déplie, une onde part sous le doigt           |
+| `touch`            | toucher léger         | la fiche d'un mot du glossaire s'ouvre, une formule se plie ou se déplie, une onde part sous le doigt        |
 | `appear`           | choc moyen            | quelque chose apparaît dans un schéma : l'ampoule s'allume, l'eau arrive, un étage s'ajoute                  |
 | `disappear`        | choc léger            | quelque chose s'en va : l'ampoule s'éteint, l'eau passe moins, le fusible coupe tout                         |
 | `boundary`         | choc fort             | passage d'une notion à la suivante dans le défilement                                                        |

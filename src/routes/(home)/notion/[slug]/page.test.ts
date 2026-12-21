@@ -30,7 +30,7 @@ test('presents the notion scene by scene', async () => {
   await render(Page, { props: { data: { notion }, params: { slug: 'introduction' } } })
   await expect.element(page.getByRole('heading', { level: 1, name: 'Introduction' })).toBeInTheDocument()
   await expect.element(page.getByText("L'électricité est partout.")).toBeVisible()
-  await expect.element(page.getByText('Et les formules ?')).toBeInTheDocument()
+  await expect.element(page.getByText('Les formules restent à part', { exact: false })).toBeInTheDocument()
   await expect
     .element(page.getByRole('link', { name: "Cours suivant : Qu'est-ce que l'électricité ?" }))
     .toBeInTheDocument()
@@ -93,5 +93,16 @@ test('goes back to the home page it was opened from when closed', async () => {
 test('puts the home page in its place when closed after opening from a link, without scrolling it', async () => {
   vi.mocked(goto).mockClear()
   await closeAfterComingFrom(null)
+  expect(goto).toHaveBeenCalledWith('/', { replace: true, reset: false })
+})
+
+test('ends the last course with a word on what comes next, and a button home', async () => {
+  vi.mocked(goto).mockClear()
+  await render(Page, { props: { data: { notion: findNotion('introduction')! }, params: { slug: 'introduction' } } })
+  await expect
+    .element(page.getByRole('heading', { level: 2, name: "C'est la fin, pour l'instant." }))
+    .toBeInTheDocument()
+  await expect.element(page.getByText("D'autres arriveront peut-être.", { exact: false })).toBeInTheDocument()
+  await page.getByRole('button', { name: 'Revenir à l’accueil' }).click()
   expect(goto).toHaveBeenCalledWith('/', { replace: true, reset: false })
 })

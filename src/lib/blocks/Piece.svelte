@@ -1,11 +1,11 @@
-<!-- One piece of a slide: a heading or a paragraph straight on the backdrop, a card grouping some, a side note, the
+<!-- One piece of a slide: a heading or a paragraph straight on the backdrop, a card grouping some, a folded formula, the
      answers to a question or a calculator. Sizes follow --fit, so a full screen shrinks rather than overflow. -->
 <script lang="ts">
   import Calculator from './Calculator.svelte'
   import RichText from './inline/RichText.svelte'
   import Piece from './Piece.svelte'
   import Quiz from './Quiz.svelte'
-  import SideNote from './SideNote.svelte'
+  import Formula from './Formula.svelte'
   import type { Piece as Content, TextSize } from '#lib/content/schema.ts'
 
   let { piece }: { piece: Content } = $props()
@@ -36,8 +36,8 @@
       <Piece piece={inner} />
     {/each}
   </div>
-{:else if piece.kind === 'note'}
-  <SideNote label={piece.label} text={piece.text} />
+{:else if piece.kind === 'formula'}
+  <Formula text={piece.text} />
 {:else if piece.kind === 'quiz'}
   <Quiz choices={piece.choices} explanation={piece.explanation} />
 {:else}

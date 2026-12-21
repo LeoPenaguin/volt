@@ -51,9 +51,11 @@ export const backdropSchema = z
   })
   .describe('La trame de points derrière la scène. Voir docs/03-direction-artistique.md.')
 
-const noteSchema = z
-  .strictObject({ label: z.string().min(1), text: richText('Le texte de la note.') })
-  .describe('Une note repliable en marge, par exemple pour une formule.')
+// Folded under « La formule », and nothing else: the symbols for a calculation the scene has just made in words.
+// Whatever else matters goes in the scene or a scene of its own. See docs/02-moteur-presentations.md.
+const formulaSchema = richText(
+  'La formule, repliée : la version en symboles d’un calcul que la scène vient de faire en mots. Rien d’autre.',
+)
 
 const quantitySchema = z.strictObject({
   label: z.string().min(1),
@@ -69,7 +71,7 @@ const titleSchema = z.strictObject({
   id: sceneId,
   type: z.literal('title'),
   text: richText('Le texte de la scène. \\n passe à la ligne.'),
-  note: noteSchema.optional(),
+  formula: formulaSchema.optional(),
   backdrop: backdropSchema.optional(),
 })
 
@@ -77,7 +79,7 @@ const calculatorSchema = z.strictObject({
   id: sceneId,
   type: z.literal('calculator'),
   text: richText('Le texte au-dessus de la calculette.'),
-  note: noteSchema.optional(),
+  formula: formulaSchema.optional(),
   quantities: quantitiesSchema,
   backdrop: backdropSchema.optional(),
 })
@@ -105,7 +107,7 @@ const quizSchema = z.strictObject({
   type: z.literal('quiz'),
   question: richText('La question.'),
   ...answersSchema,
-  note: noteSchema.optional(),
+  formula: formulaSchema.optional(),
   backdrop: backdropSchema.optional(),
 })
 
@@ -135,7 +137,7 @@ const posterSchema = z
       .describe('Le titre, ligne par ligne. Une ligne courte s’écrit en grand.'),
     text: richText('Une ou deux phrases sous le titre.').optional(),
     image: posterImageSchema.optional(),
-    note: noteSchema.optional(),
+    formula: formulaSchema.optional(),
   })
   .describe('Une affiche : un titre en montage et une photo découpée, pour les moments forts.')
 
@@ -150,20 +152,20 @@ const textPiece = z
   .strictObject({ kind: z.literal('text'), text: richText('Le paragraphe. \\n passe à la ligne.'), size: size('m') })
   .describe('Un paragraphe.')
 
-const notePiece = noteSchema.extend({ kind: z.literal('note') })
+const formulaPiece = z.strictObject({ kind: z.literal('formula'), text: formulaSchema })
 
 const cardPiece = z
   .strictObject({
     kind: z.literal('card'),
-    pieces: z.array(z.discriminatedUnion('kind', [headingPiece, textPiece, notePiece])).min(1),
+    pieces: z.array(z.discriminatedUnion('kind', [headingPiece, textPiece, formulaPiece])).min(1),
   })
-  .describe('Un encadré qui regroupe des titres, des paragraphes et des notes.')
+  .describe('Un encadré qui regroupe des titres, des paragraphes et des formules.')
 
 const pieceSchema = z.discriminatedUnion('kind', [
   headingPiece,
   textPiece,
   cardPiece,
-  notePiece,
+  formulaPiece,
   z.strictObject({ kind: z.literal('quiz'), ...answersSchema }).describe('Les réponses à la question d’un titre.'),
   z.strictObject({ kind: z.literal('calculator'), quantities: quantitiesSchema }).describe('Une calculette.'),
 ])
@@ -256,6 +258,12 @@ export const courseSchema = z
   .strictObject({
     $schema: z.string().optional(),
     name: z.string().min(1).describe('Le nom de l’appli, dans les titres des pages.'),
+    end: z
+      .strictObject({
+        title: z.string().min(1).describe('Quelques mots.'),
+        text: z.string().min(1).describe('Deux ou trois phrases.'),
+      })
+      .describe('L’écran après la dernière scène du dernier cours.'),
     subjects: z
       .record(
         id('Identifiant du sujet, cité par la trame des scènes.'),
@@ -274,7 +282,6 @@ export const courseSchema = z
 // The title page of a notion, without a number when it stands apart. Made by notions.ts from the notion itself, so never written in its file.
 export type Opening = { id: string; type: 'opening'; number?: number; title: string; summary: string }
 export type Scene = z.infer<typeof sceneSchema> | Opening
-export type SideNoteContent = z.infer<typeof noteSchema>
 export type PosterImage = z.infer<typeof posterImageSchema>
 export type PosterLine = z.infer<typeof posterLineSchema>
 export type Choice = z.infer<typeof choiceSchema>

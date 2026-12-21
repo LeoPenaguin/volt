@@ -99,10 +99,7 @@
       "id": "what-sets-it",
       "type": "title",
       "text": "Le courant dépend de ce qui pousse, la tension, et de ce qui freine : la [[resistance|résistance]], le cours suivant.",
-      "note": {
-        "label": "La formule",
-        "text": "Courant = tension ÷ résistance. En symboles : I = U ÷ R. Le I vient d'« intensité », l'autre nom du courant."
-      }
+      "formula": "Courant = tension ÷ résistance. En symboles : I = U ÷ R. Le I vient d'« intensité », l'autre nom du courant."
     },
     {
       "id": "wire-sizes",

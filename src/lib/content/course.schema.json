@@ -10,6 +10,24 @@
       "minLength": 1,
       "description": "Le nom de l’appli, dans les titres des pages."
     },
+    "end": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Quelques mots."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deux ou trois phrases."
+        }
+      },
+      "required": ["title", "text"],
+      "additionalProperties": false,
+      "description": "L’écran après la dernière scène du dernier cours."
+    },
     "subjects": {
       "type": "object",
       "propertyNames": {
@@ -49,7 +67,7 @@
       "description": "Les unités des valeurs {1,5 V}, chacune avec son nom lu, au singulier puis au pluriel."
     }
   },
-  "required": ["name", "subjects", "units"],
+  "required": ["name", "end", "subjects", "units"],
   "additionalProperties": false,
   "description": "Le cours : ce qui le rend propre à son sujet. Le moteur et les blocs n’en savent rien."
 }

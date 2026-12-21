@@ -14,23 +14,23 @@ export function piecesOf(scene: Scene): Piece[] {
 }
 
 function textsOfPiece(piece: Piece): string[] {
-  if (piece.kind === 'heading' || piece.kind === 'text' || piece.kind === 'note') return [piece.text]
+  if (piece.kind === 'heading' || piece.kind === 'text' || piece.kind === 'formula') return [piece.text]
   if (piece.kind === 'quiz') return [piece.explanation, ...piece.choices.map(({ text }) => text)]
   return []
 }
 
-// Every rich text of a scene, its folded note included.
+// Every rich text of a scene, its folded formula included.
 export function textsOf(scene: Scene): string[] {
   if (scene.type === 'opening') return [scene.title, scene.summary]
   if (scene.type === 'slide') return piecesOf(scene).flatMap(textsOfPiece)
   if (scene.type === 'diagram') return scene.steps
   if (scene.type === 'poster') {
-    return [...scene.lines.map(({ text }) => text), scene.text ?? '', scene.note?.text ?? '']
+    return [...scene.lines.map(({ text }) => text), scene.text ?? '', scene.formula ?? '']
   }
   if (scene.type === 'quiz') {
-    return [scene.question, scene.explanation, ...scene.choices.map(({ text }) => text), scene.note?.text ?? '']
+    return [scene.question, scene.explanation, ...scene.choices.map(({ text }) => text), scene.formula ?? '']
   }
-  return [scene.text, scene.note?.text ?? '']
+  return [scene.text, scene.formula ?? '']
 }
 
 // A diagram takes one screen per step, any other scene a single one.

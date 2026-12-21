@@ -45,22 +45,22 @@ test('adds time to answer questions and try calculators, inside slides too', () 
 })
 
 test('reads the texts of a slide, those of its cards included', () => {
-  const pieces = [{ kind: 'heading', text: 'a' } as const, { kind: 'note', label: 'Note', text: 'b' } as const]
+  const pieces = [{ kind: 'heading', text: 'a' } as const, { kind: 'formula', text: 'b' } as const]
   expect(textsOf({ id: 'slide', type: 'slide', pieces: [{ kind: 'card', pieces }] })).toEqual(['a', 'b'])
 })
 
-test('reads the question, explanation, choices and note of a quiz', () => {
+test('reads the question, explanation, choices and formula of a quiz', () => {
   const quiz: Scene = { id: 'quiz', type: 'quiz', question: 'q', explanation: 'e', choices: CHOICES }
   expect(textsOf(quiz)).toEqual(['q', 'e', 'oui', 'non', ''])
-  expect(textsOf({ ...quiz, note: { label: 'Note', text: 'n' } })).toEqual(['q', 'e', 'oui', 'non', 'n'])
+  expect(textsOf({ ...quiz, formula: 'n' })).toEqual(['q', 'e', 'oui', 'non', 'n'])
 })
 
 test('reads the title and summary of a title page', () => {
   expect(textsOf({ id: 'opening', type: 'opening', number: 1, title: 't', summary: 's' })).toEqual(['t', 's'])
 })
 
-test('reads the lines, text and note of a poster', () => {
+test('reads the lines, text and formula of a poster', () => {
   const poster: Scene = { id: 'poster', type: 'poster', lines: [{ text: 'a' }, { text: 'b', strip: true }] }
   expect(textsOf(poster)).toEqual(['a', 'b', '', ''])
-  expect(textsOf({ ...poster, text: 't', note: { label: 'Note', text: 'n' } })).toEqual(['a', 'b', 't', 'n'])
+  expect(textsOf({ ...poster, text: 't', formula: 'n' })).toEqual(['a', 'b', 't', 'n'])
 })

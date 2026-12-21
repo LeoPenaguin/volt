@@ -15,8 +15,8 @@ test('reads every notion to its end without a WCAG 2.2 AA violation', async ({ p
   for (const { slug, scenes } of NOTIONS) {
     await page.goto(`/notion/${slug}`)
     await expectNoWcagViolation(page)
-    // Its last scene: the next notion follows in the same scroll.
-    await page.locator(`[data-notion="${slug}"] > section`).last().scrollIntoViewIfNeeded()
+    // Its last scene, not the end screen after the last notion: the next notion follows in the same scroll.
+    await page.locator(`[data-notion="${slug}"] > section:not([data-end])`).last().scrollIntoViewIfNeeded()
     // The file holds every scene but the title page.
     const progress = page.getByRole('progressbar', { name: 'Progression' })
     await expect(progress).toHaveAttribute('aria-valuenow', String(scenes.length + 1))

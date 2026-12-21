@@ -22,7 +22,7 @@ src/
   routes/                     pages SvelteKit : accueil, notion/[slug], reference/…
   lib/
     engine/                   moteur de présentations : scroll, scènes, progression (indépendant des blocs visuels)
-    blocks/                   blocs de scène réutilisables (Title, Piece, Diagram, Quiz, Calculator, SideNote…)
+    blocks/                   blocs de scène réutilisables (Title, Piece, Diagram, Quiz, Calculator, Formula…)
     components/               composants d'interface (PascalCase.svelte), sans logique métier
     components/ui/            composants shadcn-svelte (copiés par la CLI, puis restylés)
     content/                  données en JSON : le cours (course.json : nom, sujets, unités), les notions et leurs scènes, le glossaire ; leur schéma Zod (schema.ts)
@@ -102,7 +102,7 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 - Interface : jetons plutôt que valeurs en dur (`frame`, `shadow-soft`, `bg-card`, `bg-highlight`, `text-error`, `fill-foreground`…), jamais `white` ou `black`. Jetons listés dans la direction artistique.
 - Les statuts ne reposent jamais sur la seule couleur : icône, motif ou bordure en plus.
 - Termes techniques écrits `[[terme]]` dans les textes, reliés au glossaire central.
-- Aucune formule obligatoire : multiplier et diviser suffisent, les formules vont dans des notes repliables.
+- Aucune formule obligatoire : multiplier et diviser suffisent, les formules se replient sous « La formule », et rien d'autre ne se replie (règle dans [docs/02-moteur-presentations.md](docs/02-moteur-presentations.md#la-formule-repliée)).
 
 ## Git
 
