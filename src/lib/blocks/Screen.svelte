@@ -15,7 +15,7 @@
     {@render children()}
     {#if home}
       <a
-        href={resolve('/')}
+        href={resolve('/(home)')}
         class="self-start rounded-full bg-highlight px-6 py-3 font-display text-xl font-bold text-accent-foreground transition-transform active:scale-[0.98] motion-reduce:transition-none"
       >
         {home}

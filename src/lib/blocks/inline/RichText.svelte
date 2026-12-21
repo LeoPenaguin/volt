@@ -20,7 +20,7 @@
     <Value amount={segment.amount} unit={segment.unit} />
   {:else}
     <a
-      href={resolve(`/notion/[slug]#${segment.scene}`, { slug: segment.notion })}
+      href={resolve(`/(home)/notion/[slug]#${segment.scene}`, { slug: segment.notion })}
       class="underline decoration-2 underline-offset-4 hover:bg-highlight hover:text-accent-foreground"
     >
       {segment.label}

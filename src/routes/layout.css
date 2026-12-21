@@ -27,12 +27,13 @@
   --light: var(--ink); /* what glows or flows in the drawings, and what is written over it */
   --dark: var(--paper);
 
-  /* The room a scene leaves to the header above it (waving bar, then name and way out) and to the bottom edge. */
+  /* The room a scene leaves to the header above it (waving bar and way out, then the name) and to the bottom edge. */
   --header-top: max(env(safe-area-inset-top), 1.75rem);
   --header-gap: 0.5rem;
-  --wave-height: calc((min(100vw, 36rem) - 3rem) * 24 / 342);
-  --screen-top: calc(var(--header-top) + var(--wave-height) + 2 * var(--header-gap) + 2.75rem);
+  --wave-height: calc((min(100vw, 36rem) - 3rem - 2.75rem - 0.75rem) * 24 / 342); /* beside the cross */
+  --screen-top: calc(var(--header-top) + 2.75rem + 1.25rem + 2 * var(--header-gap));
   --screen-bottom: max(env(safe-area-inset-bottom), 2rem);
+  --scene-height: 100dvh;
 }
 
 @media (max-height: 700px) {
@@ -41,6 +42,21 @@
     --header-gap: 0rem;
     --screen-bottom: max(env(safe-area-inset-bottom), 1rem);
   }
+}
+
+/* A course opens in a sheet that leaves the home title above it (its top padding, its 2rem shrunk to 1.25rem, 0.75rem
+   more): the scenes get the screen less that, and the header starts near the top of the sheet, the notch being
+   above. */
+[data-sheet] {
+  --sheet-top: calc(max(env(safe-area-inset-top), 2rem) + 2rem);
+  --scene-height: calc(100dvh - var(--sheet-top));
+  --header-top: 1.25rem;
+  --screen-top: calc(var(--header-top) + 2.75rem + 1.25rem + 2 * var(--header-gap));
+}
+
+/* The home page under a sheet keeps still, where it was scrolled. */
+html:has([data-sheet]) {
+  overflow: hidden;
 }
 
 /* The round design: flat colours and pebbles. A notion brings its own three colours, --ground, --ui and --light (and

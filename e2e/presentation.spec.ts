@@ -19,8 +19,9 @@ test('opens a presentation at the scene named in the link', async ({ page }) => 
 
 test('leaves the presentation for the home page', async ({ page }) => {
   await page.goto('/notion/introduction')
-  await page.getByRole('link', { name: 'Quitter la présentation' }).click()
+  await page.getByRole('link', { name: 'Fermer le cours' }).click()
   await expect(page).toHaveURL('/')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
 test('goes back to the notion grid from the last scene of the introduction', async ({ page }) => {
@@ -70,9 +71,9 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
   const progress = page.getByRole('progressbar', { name: 'Progression' })
   // One screen per step, as a snapped swipe would land (WebKit does not snap after a scripted scroll).
   const scrollToStep = (index: number) =>
-    page.locator('main').evaluate((main, step) => {
-      const diagram = main.querySelector<HTMLElement>('#closing-the-loop')!
-      main.scrollTo(0, diagram.offsetTop + step * main.clientHeight)
+    page.locator('#closing-the-loop').evaluate((diagram: HTMLElement, step) => {
+      const scroller = diagram.closest('[data-notion]')!.parentElement!
+      scroller.scrollTo(0, diagram.offsetTop + step * scroller.clientHeight)
     }, index)
   await scrollToStep(0)
   await expect(progress).toHaveAttribute('aria-valuenow', '3')

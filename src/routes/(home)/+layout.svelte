@@ -1,26 +1,42 @@
+<!-- The home page. A course opens in a sheet over it (the notion route, inside this layout): the home page stays
+     mounted underneath, where it was scrolled, darkened by the sheet's veil and out of reach until the sheet closes. -->
 <script lang="ts">
+  import { afterNavigate } from '$app/navigation'
   import { resolve } from '$app/paths'
+  import { page } from '$app/state'
   import Cover from '#lib/blocks/Cover.svelte'
+  import Brand from '#lib/components/Brand.svelte'
   import { COURSE_NAME } from '#lib/content/course.ts'
   import { NOTIONS } from '#lib/content/notions.ts'
   import { themeOf } from '#lib/theme.ts'
   import { readingMinutes } from '#lib/content/readingTime.ts'
+  import type { LayoutProps } from './$types'
+
+  let { children }: LayoutProps = $props()
+
+  const open = $derived(page.route.id === '/(home)/notion/[slug]')
+  // The tile a course was opened from: the focus goes back to it when the sheet closes. Opened from a link, the tile
+  // of the course closed.
+  let opener = ''
+  afterNavigate(({ from }) => {
+    if (open || from?.route.id !== '/(home)/notion/[slug]') return
+    document.querySelector<HTMLElement>(`a[href="${opener || from.url.pathname}"]`)?.focus({ preventScroll: true })
+  })
 </script>
 
-<svelte:head>
-  <title>{`Accueil · ${COURSE_NAME}`}</title>
-</svelte:head>
-
 <main
-  data-flat
+  inert={open}
   class="mx-auto min-h-dvh max-w-3xl pt-[max(env(safe-area-inset-top),2rem)] pr-[max(env(safe-area-inset-right),1rem)] pb-[max(env(safe-area-inset-bottom),2rem)] pl-[max(env(safe-area-inset-left),1rem)] text-foreground"
+  data-flat
 >
-  <h1 class="mb-6 px-4 text-[2.75rem] leading-none font-bold sm:px-6">{COURSE_NAME}</h1>
-  <ul class="grid grid-cols-2 gap-3 sm:gap-5">
+  <h1 class="mb-5 px-4 font-display text-[2rem]/8 font-bold sm:px-6"><Brand name={COURSE_NAME} /></h1>
+  <ul class="grid grid-cols-2 gap-3 sm:gap-5" data-sveltekit-reset="false">
     {#each NOTIONS as notion (notion.slug)}
+      {@const href = resolve('/(home)/notion/[slug]', { slug: notion.slug })}
       <li class={{ 'col-span-2': notion.apart }}>
         <a
-          href={resolve('/notion/[slug]', { slug: notion.slug })}
+          {href}
+          onclick={() => (opener = href)}
           data-flat={notion.color}
           style={themeOf(notion)}
           class={[
@@ -50,3 +66,5 @@
     <span class="mt-1 block">Tous les mots expliqués, de A à Z.</span>
   </a>
 </main>
+
+{@render children()}

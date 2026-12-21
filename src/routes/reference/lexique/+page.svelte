@@ -16,7 +16,7 @@
   class="mx-auto min-h-dvh max-w-3xl pt-[max(env(safe-area-inset-top),2rem)] pr-[max(env(safe-area-inset-right),1rem)] pb-[max(env(safe-area-inset-bottom),2rem)] pl-[max(env(safe-area-inset-left),1rem)] text-foreground"
 >
   <a
-    href={resolve('/')}
+    href={resolve('/(home)')}
     class="mb-8 inline-flex min-h-11 items-center gap-2 rounded-full border-3 border-foreground px-4 font-display font-bold active:scale-[0.98]"
   >
     <ArrowLeftIcon aria-hidden="true" />
@@ -31,7 +31,7 @@
         {#if term.explained}
           <dd class="col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1">
             <a
-              href={resolve(`/notion/[slug]#${term.explained.scene}`, { slug: term.explained.notion })}
+              href={resolve(`/(home)/notion/[slug]#${term.explained.scene}`, { slug: term.explained.notion })}
               aria-label="Revoir l’explication"
               class="-mr-3 grid size-11 place-items-center rounded-full hover:bg-muted active:scale-[0.98]"
             >

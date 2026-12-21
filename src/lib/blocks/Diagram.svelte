@@ -50,7 +50,7 @@
 
 <div bind:this={root}>
   <div
-    class="sticky top-0 mx-auto flex h-dvh max-w-xl flex-col gap-5 pt-(--screen-top) pr-[max(env(safe-area-inset-right),1.5rem)] pb-(--screen-bottom) pl-[max(env(safe-area-inset-left),1.5rem)]"
+    class="sticky top-0 mx-auto flex h-(--scene-height) max-w-xl flex-col gap-5 pt-(--screen-top) pr-[max(env(safe-area-inset-right),1.5rem)] pb-(--screen-bottom) pl-[max(env(safe-area-inset-left),1.5rem)]"
   >
     <!-- The drawing takes the room left above the card, and shrinks rather than slip under it. -->
     <div class="min-h-0 w-full flex-1">
@@ -83,9 +83,9 @@
     </ol>
   </div>
   <!-- One empty screen per step, to scroll through; screen readers get the captions above. -->
-  <ol class="mt-[-100dvh]" aria-hidden="true">
+  <ol class="-mt-(--scene-height)" aria-hidden="true">
     {#each steps, index (index)}
-      <li bind:this={stepScreens[index]} class="h-dvh snap-start snap-always"></li>
+      <li bind:this={stepScreens[index]} class="h-(--scene-height) snap-start snap-always"></li>
     {/each}
   </ol>
 </div>
