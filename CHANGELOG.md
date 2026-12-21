@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.0](https://github.com/LeoPenaguin/volt/compare/v0.2.0...v0.3.0) (2026-12-21)
+
+
+### Features
+
+* **app:** give the courses a round design and add one about the app ([#31](https://github.com/LeoPenaguin/volt/issues/31)) ([7482e2e](https://github.com/LeoPenaguin/volt/commit/7482e2e38f771e2ebbe643a1682b1c67ea3b546c))
+* **app:** show each notion as a card with a picture and a reading time ([#26](https://github.com/LeoPenaguin/volt/issues/26)) ([17e6065](https://github.com/LeoPenaguin/volt/commit/17e60658a1b5fe20df6112ff5115b354138bcac1))
+* **blocks:** give a course its own colour, with poster titles and collages ([#29](https://github.com/LeoPenaguin/volt/issues/29)) ([a39dfbd](https://github.com/LeoPenaguin/volt/commit/a39dfbd1eec5d58b7f4d8de8fdd693e0a7a0dabd))
+* **content:** rewrite the course as thirteen coloured notions ([#30](https://github.com/LeoPenaguin/volt/issues/30)) ([e3d5289](https://github.com/LeoPenaguin/volt/commit/e3d52893293e1f45394e65cd57a6948fbf565e1f))
+* **engine:** make the engine subject-agnostic, with slides and quizzes ([#25](https://github.com/LeoPenaguin/volt/issues/25)) ([275826b](https://github.com/LeoPenaguin/volt/commit/275826becda7a079d50391655671f42c4a47c4f8))
+
+
+### Bug Fixes
+
+* **blocks:** keep the pearls moving, even out the wave, and give the app an icon ([#32](https://github.com/LeoPenaguin/volt/issues/32)) ([921283c](https://github.com/LeoPenaguin/volt/commit/921283ca1595ba14a55407b065be334ed3303878))
+
 ## [0.2.0](https://github.com/LeoPenaguin/volt/compare/v0.1.0...v0.2.0) (2026-12-17)
 
 
