@@ -36,8 +36,8 @@ test('groups pieces in a card', async () => {
   expect(card?.classList.contains('frame')).toBe(true)
 })
 
-test('offers a side note, the answers to a question and a calculator', async () => {
-  await renderPiece({ kind: 'note', label: 'Et les piles ?', text: 'Sans risque.' })
+test('offers a folded formula, the answers to a question and a calculator', async () => {
+  await renderPiece({ kind: 'formula', text: 'P = U × I' })
   await renderPiece({
     kind: 'quiz',
     choices: [{ text: 'Oui.', correct: true }, { text: 'Non.' }],
@@ -51,7 +51,7 @@ test('offers a side note, the answers to a question and a calculator', async () 
       { label: 'Puissance', unit: 'W', value: 2300 },
     ],
   })
-  await expect.element(page.getByText('Et les piles ?')).toBeVisible()
+  await expect.element(page.getByText('La formule')).toBeVisible()
   await expect.element(page.getByText('Calculer')).toBeVisible()
   await page.getByText('Oui.').click()
   await expect.element(page.getByText('Bien vu.')).toBeVisible()

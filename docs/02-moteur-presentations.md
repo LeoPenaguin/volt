@@ -6,12 +6,12 @@ Une présentation n'est pas codée à la main : elle est décrite en données, c
 
 Le contenu est écrit en JSON, sans toucher au code, dans `src/lib/content/`. Le moteur et les blocs ne savent rien du sujet enseigné : un autre cours (la musique, par exemple) est un autre jeu de ces fichiers.
 
-- `course.json` : ce qui rend le cours propre à son sujet. Son nom (dans les titres des pages), ses sujets avec leur couleur (`"voltage": "#ff5a1f"`, cités par la trame des scènes) et ses unités avec leur nom lu (`"V": ["volt", "volts"]`, pour les valeurs `{1,5 V}`) ;
+- `course.json` : ce qui rend le cours propre à son sujet. Son nom (dans les titres des pages), l'écran de fin (`end` : `title` et `text`), ses sujets avec leur couleur (`"voltage": "#ff5a1f"`, cités par la trame des scènes) et ses unités avec leur nom lu (`"V": ["volt", "volts"]`, pour les valeurs `{1,5 V}`) ;
 - `notions/<slug>.json` : une notion par fichier, nommé d'après son slug (titre, résumé, image de la carte, scènes) ;
 - `notions.json` : l'ordre des cartes de l'accueil, une liste de slugs ;
 - `glossary.json` : les termes du glossaire.
 
-Six types de scène existent : `title` (texte, note en marge facultative, fond de points), `poster` (affiche, voir plus bas), `slide` (scène composée librement, voir plus bas), `calculator` (calculette), `quiz` (questionnaire) et `diagram` (schéma animé par étapes, cité par son nom : `"diagram": "water-pipe"`). Les schémas restent des composants Svelte ; le JSON ne fait que les nommer.
+Six types de scène existent : `title` (texte, formule repliée facultative, fond de points), `poster` (affiche, voir plus bas), `slide` (scène composée librement, voir plus bas), `calculator` (calculette), `quiz` (questionnaire) et `diagram` (schéma animé par étapes, cité par son nom : `"diagram": "water-pipe"`). Les schémas restent des composants Svelte ; le JSON ne fait que les nommer.
 
 ```json
 {
@@ -29,7 +29,7 @@ Six types de scène existent : `title` (texte, note en marge facultative, fond d
 ### La carte de l'accueil
 
 - Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre le numéro du cours dans une fleur, comme sa page de titre.
-- Temps moyen : calculé depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrit à la main. Le temps compte 200 mots par minute, notes comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
+- Temps moyen : calculé depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrit à la main. Le temps compte 200 mots par minute, formules comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
 
 ### Un cours à part
 
@@ -62,9 +62,9 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 - La barre de progression (`WaveProgress.svelte`) montre la place de la scène en cours dans la notion : « scène 3 sur 9 » la remplit aux trois neuvièmes. Les étapes d'un schéma ne la font pas avancer.
 - Chaque scène porte son identifiant comme ancre : `/notion/introduction#two-operations` ouvre directement ce passage.
 - Le moteur ne connaît pas les blocs : la page lui passe un snippet qui rend chaque scène.
-- Une scène occupe exactement un écran, quel que soit son contenu : rien ne dépasse, ni sous la barre de progression, ni en bas, ni sur les côtés. Un contenu trop haut se réduit (`src/lib/fit.ts` : le texte principal descend jusqu'à la moitié de sa taille, les petits textes gardent la leur) ; une note ouverte défile dans 40 % de l'écran au plus.
+- Une scène occupe exactement un écran, quel que soit son contenu : rien ne dépasse, ni sous la barre de progression, ni en bas, ni sur les côtés. Un contenu trop haut se réduit (`src/lib/fit.ts` : le texte principal descend jusqu'à la moitié de sa taille, les petits textes gardent la leur) ; une formule ouverte défile dans 40 % de l'écran au plus.
 - Un test e2e (`e2e/fit.spec.ts`) ouvre chaque scène de chaque notion sur le plus petit téléphone visé (360 × 640), notes ouvertes, et échoue si quelque chose dépasse : une scène trop chargée est à couper en deux.
-- Fin d'une notion : en bas de la dernière scène, dans son écran, une ligne « Cours suivant : … » nomme la notion qui suit (c'est aussi un lien). Rien après la dernière notion.
+- Fin d'une notion : en bas de la dernière scène, dans son écran, une pastille « Cours suivant : … » nomme la notion qui suit, à ses couleurs. La toucher fait défiler en douceur jusqu'à elle (instantané en mouvement réduit) ; avant que la page tourne, c'est un simple lien. Chaque notion a le haut arrondi comme la feuille (`--sheet-radius`) : en passant de l'une à l'autre, la suivante monte comme une nouvelle carte, la précédente visible dans ses coins. Après la dernière notion, un écran de plus, aux couleurs de celle-ci : la fin pour l'instant, d'autres cours peut-être à venir, l'appel aux dons (`end` de `course.json`) et un bouton « Revenir à l'accueil », qui ferme comme la croix. La présentation le reçoit en snippet `end`.
 - Les identifiants de scène sont uniques sur l'ensemble des notions, puisqu'elles partagent une page (vérifié par le test d'intégrité).
 - Une scène qui pose ses propres arrêts (les étapes d'un schéma) n'en est pas un elle-même : WebKit laisse s'arrêter n'importe où dans une zone d'arrêt plus haute que l'écran, donc entre deux étapes.
 - Derrière les scènes, une trame de points (`src/lib/engine/DotField.svelte`) prend le fond de la scène courante : `backdrop` dans la description d'une scène titre ou calculette. Sans `backdrop`, le papier de la page.
@@ -101,7 +101,7 @@ Une scène `poster`, pour les moments forts. Son allure est décrite dans [la di
 
 - `lines` : une à cinq lignes de quelques mots, sans balise. Elles forment un grand titre ; avec `"strip": true`, la ligne est plus petite, dans une pilule.
 - `image`, facultative : `name` (un fichier de `src/lib/content/images/`, sans extension), `alt`, et `shape`, la forme derrière elle (`circle`, `burst` ou `slab`). Elle prend la place laissée par le texte.
-- `text` et `note`, facultatifs.
+- `text` et `formula`, facultatifs.
 - Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat. `tone` dit si elle sert de fond (`bright`) ou de couleur vive sur un fond sombre (`deep`), `accent`, facultatif, fixe la seconde couleur (l'interface en `bright`, le fond en `deep`) et `light`, facultatif, la teinte claire.
 
 ## La slide
@@ -112,8 +112,8 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 | ------------ | ------------------------------------------------------------- | -------------------------------------- |
 | `heading`    | `text`, `size` facultative (`l` par défaut)                   | titre posé sur le fond                 |
 | `text`       | `text`, `size` facultative (`m` par défaut)                   | paragraphe posé sur le fond            |
-| `card`       | `pieces` : des `heading`, `text` et `note`                    | encadré qui les regroupe               |
-| `note`       | `label`, `text`                                               | note repliable                         |
+| `card`       | `pieces` : des `heading`, `text` et `formula`                 | encadré qui les regroupe               |
+| `formula`    | `text`                                                        | formule repliée                        |
 | `quiz`       | `choices`, `explanation` (la question est le titre au-dessus) | réponses à toucher, puis l'explication |
 | `calculator` | `quantities`                                                  | calculette                             |
 
@@ -130,6 +130,14 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 - Un schéma qui montre la réponse vient dans une scène `diagram` juste après : une question répondue remplit déjà un petit écran.
 - Le test d'intégrité vérifie que chaque question a exactement une bonne réponse.
 
+## La formule repliée
+
+Le seul contenu replié d'une scène : `formula` sur une scène `title`, `poster`, `calculator` ou `quiz`, ou une pièce `{ "kind": "formula", "text": "…" }` dans une slide. Elle s'ouvre sous le titre fixe « La formule ».
+
+- **Ce qu'elle contient** : la version en symboles d'un calcul que la scène vient de faire en mots (`Puissance = tension × courant. En symboles : P = U × I.`), avec au besoin une précision sur sa portée ou un exemple chiffré. Le test d'intégrité vérifie que chacune porte un `=`.
+- **Le test** : on peut la laisser fermée sans rien rater de la suite. Seule une formule le passe à coup sûr, puisque le calcul est déjà fait en mots.
+- **Tout le reste en sort** : une consigne de sécurité se voit toujours, dans le texte ou une scène à elle ; ce dont la suite a besoin (une idée fausse corrigée, une notion qui en prépare une autre) a son écran ; une information pratique (licence, mode d'emploi de l'appli) aussi. Ce qui ne sert à rien de tout ça est supprimé, pas replié.
+
 ## Trois étages
 
 1. **Le moteur** : scroll, enchaînement des scènes, sauvegarde de la progression (locale pour le MVP), déclenchement des badges. Écrit une fois.
@@ -141,7 +149,7 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
    - avant / après
    - compteur
    - calculette (deux valeurs entrées, la troisième calculée)
-   - note en marge (encart repliable)
+   - formule repliée
    - mini-atelier (petit plateau avec un circuit simple à manipuler)
 3. **Les blocs sur mesure** : composants propres à une notion (par exemple l'onde du courant alternatif). Sortie de secours pour ne pas tout faire rentrer dans des cases.
 
@@ -150,7 +158,7 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 - Une scène = une idée = un écran (`100dvh`). Deux ou trois phrases au maximum, c'est l'image qui explique.
 - Chaque notion s'ouvre sur sa page de titre : son numéro dans l'ordre des cours (sauf pour un cours à part), son titre et son résumé. Elle est fabriquée par `notions.ts` à partir de `title`, `summary` et `notions.json`, donc jamais écrite dans le JSON. Elle compte comme un écran (« 1 sur 10 »). Un lien vers une scène précise ne passe pas par elle.
 - Vient ensuite une phrase (une scène titre), jamais directement un schéma, et la notion se termine par une phrase (scène `title`, `poster` ou `slide`). Vérifié par le test d'intégrité.
-- Une question posée par une scène s'écrit en titre (`heading`), sa réponse en carte dessous. Une note ne porte que du facultatif (formule, à-côté) : ce qui fait partie de l'explication a son propre écran.
+- Une question posée par une scène s'écrit en titre (`heading`), sa réponse en carte dessous. Rien n'est replié, sauf la formule (voir plus bas).
 - Le scroll fait avancer la scène. Certaines scènes s'arrêtent pour une interaction, puis le scroll reprend.
 - Chaque scène a un identifiant stable, pour permettre les liens directs vers un passage précis (depuis le lexique).
 - La lecture reste linéaire : rien dans un cours ne mène ailleurs. Ni lien vers un autre cours dans les textes, ni lien de retour à l'accueil en fin de cours (la croix suffit) ; seule la ligne « Cours suivant » continue vers la notion qui suit.
@@ -165,7 +173,7 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 
 ## Texte enrichi
 
-Les textes des scènes (titres, notes, légendes de schéma) acceptent cinq balises, lues par `src/lib/richText.ts` :
+Les textes des scènes (titres, formules, légendes de schéma) acceptent cinq balises, lues par `src/lib/richText.ts` :
 
 | Écriture                         | Rendu                                                                                                               |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |

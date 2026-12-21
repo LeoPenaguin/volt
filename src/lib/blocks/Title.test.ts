@@ -14,9 +14,9 @@ test('shows the scene text', async () => {
   await expect.element(page.getByRole('link')).not.toBeInTheDocument()
 })
 
-test('keeps the side note folded until its label is pressed', async () => {
+test('keeps the formula folded under « La formule » until pressed', async () => {
   await render(Title, {
-    props: { text: 'Le courant circule.', note: { label: 'La formule', text: 'I = U / R' } },
+    props: { text: 'Le courant circule.', formula: 'I = U / R' },
   })
   await expect.element(page.getByText('I = U / R')).not.toBeVisible()
   await page.getByText('La formule').click()
@@ -31,8 +31,8 @@ test('sets the text on paper when the scene has a backdrop, and on the page othe
   await expect.element(text).not.toHaveClass('frame')
 })
 
-test('feels a light touch as the side note unfolds', async () => {
-  await render(Title, { props: { text: 'Le courant circule.', note: { label: 'La formule', text: 'I = U / R' } } })
+test('feels a light touch as the formula unfolds', async () => {
+  await render(Title, { props: { text: 'Le courant circule.', formula: 'I = U / R' } })
   await page.getByText('La formule').click()
   expect(feel).toHaveBeenCalledWith('touch')
 })

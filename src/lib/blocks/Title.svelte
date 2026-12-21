@@ -1,15 +1,14 @@
-<!-- One idea in two or three sentences, with an optional block under it and a side note. framed: the text sits on a
+<!-- One idea in two or three sentences, with an optional block under it and a folded formula. framed: the text sits on a
      card, readable over a backdrop. -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import RichText from './inline/RichText.svelte'
   import Screen from './Screen.svelte'
-  import SideNote from './SideNote.svelte'
-  import type { SideNoteContent } from '#lib/content/schema.ts'
+  import Formula from './Formula.svelte'
 
-  type Props = { text: string; note?: SideNoteContent; framed?: boolean; children?: Snippet }
+  type Props = { text: string; formula?: string; framed?: boolean; children?: Snippet }
 
-  let { text, note, framed = false, children }: Props = $props()
+  let { text, formula, framed = false, children }: Props = $props()
 </script>
 
 <Screen>
@@ -22,7 +21,7 @@
     <RichText {text} />
   </p>
   {@render children?.()}
-  {#if note}
-    <SideNote {...note} />
+  {#if formula}
+    <Formula text={formula} />
   {/if}
 </Screen>

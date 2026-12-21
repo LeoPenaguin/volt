@@ -1,6 +1,6 @@
 <!-- Reader filling its box (a sheet over the home page): every notion one after the other in a single snapped scroll,
      so moving to the next or the previous notion is just one more scroll, like between scenes. Above, how far the
-     notion on screen is read, and a cross to close.
+     notion on screen is read, and a cross to close. After the last notion, one more screen: the `end` snippet.
      Knows nothing about blocks: the caller renders each scene through the `scene` snippet. Behind the scenes, the grid
      of dots takes the backdrop of the scene on screen, and ripples where the reader taps. -->
 <script
@@ -25,12 +25,13 @@
     notions: TNotion[]
     start: string
     scene: Snippet<[TScene]>
+    end: Snippet
     onnotion: (notion: TNotion) => void
     onclose: () => void
     subjectColors: Record<string, string>
   }
 
-  let { notions, start, scene, onnotion, onclose, subjectColors }: Props = $props()
+  let { notions, start, scene, end, onnotion, onclose, subjectColors }: Props = $props()
   // The prerendered page holds the start notion only, so it opens there; the others join once the page runs.
   let mounted = $state(false)
   const shown = $derived(mounted ? notions : notions.filter(({ slug }) => slug === start))
@@ -54,12 +55,10 @@
   // browsers already keep what is on screen in place when content is added above (scroll anchoring).
   function place(scroller: HTMLElement, slug: string, inside: number) {
     const named = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
-    const above = blocksOf(scroller).slice(
-      0,
-      shown.findIndex((notion) => notion.slug === slug),
-    )
-    if (named) named.scrollIntoView()
-    else scroller.scrollTop = above.reduce((sum, block) => sum + block.offsetHeight, inside)
+    const block = blocksOf(scroller)[shown.findIndex((notion) => notion.slug === slug)]
+    // Instant: the scroller glides only for the way to the next notion.
+    if (named) named.scrollIntoView({ behavior: 'instant' })
+    else scroller.scrollTo({ top: block.offsetTop + inside, behavior: 'instant' })
   }
 
   // Read from the page each time rather than bound: always in order, never emptied while the page is torn down.
@@ -156,15 +155,22 @@
     </p>
   </header>
 
-  <div bind:this={container} class="relative h-full snap-y snap-mandatory overflow-y-auto overscroll-none">
+  <div
+    bind:this={container}
+    class="relative h-full snap-y snap-mandatory overflow-y-auto overscroll-none motion-safe:scroll-smooth"
+  >
     {#each shown as notion, position (notion.slug)}
       {@const next = nextOf(notion)}
-      <!-- A notion with a colour of its own covers the dots with it. -->
+      <!-- A notion with a colour of its own covers the dots with it. Rounded at the top like the sheet: each one but
+           the last runs on under the next by a radius, its colour showing in the corners. -->
       <div
         data-notion={notion.slug}
         data-flat={notion.color}
         style={themeOf(notion)}
-        class="text-foreground data-flat:bg-background"
+        class={[
+          'rounded-t-(--sheet-radius) text-foreground data-flat:bg-background',
+          next && '-mb-(--sheet-radius) pb-(--sheet-radius)',
+        ]}
       >
         {#each notion.scenes as item, index (item.id)}
           <!-- One screen exactly, the line naming the next notion included: the scene gets the room left.
@@ -179,17 +185,29 @@
           >
             <div class="min-h-0 flex-1">{@render scene(item)}</div>
             {#if last}
-              <a
-                data-next
-                href={resolve('/(home)/notion/[slug]', { slug: next.slug })}
-                class="flex items-center justify-center gap-2 bg-background px-6 pt-4 pb-(--screen-bottom) font-display text-lg font-bold"
-              >
-                <ArrowUpIcon aria-hidden="true" />
-                {`Cours suivant : ${next.title}`}
-              </a>
+              <!-- In the colours of the next notion, the way there shows where it leads. -->
+              <div class="flex justify-center px-6 pt-4 pb-(--screen-bottom)">
+                <!-- A link until the page runs; then it scrolls up to the next notion, which follows in the address. -->
+                <a
+                  href={resolve('/(home)/notion/[slug]', { slug: next.slug })}
+                  onclick={(event) => {
+                    event.preventDefault()
+                    blocksOf(container)[position + 1].scrollIntoView()
+                  }}
+                  data-flat={next.color}
+                  style={themeOf(next)}
+                  class="inline-flex min-h-11 items-center gap-2 rounded-full bg-background px-5 py-3 font-display text-lg font-bold text-balance text-foreground transition-transform active:scale-[0.98] motion-reduce:transition-none"
+                >
+                  <ArrowUpIcon aria-hidden="true" class="shrink-0" />
+                  {`Cours suivant : ${next.title}`}
+                </a>
+              </div>
             {/if}
           </section>
         {/each}
+        {#if !next}
+          <section class="h-(--scene-height) snap-start snap-always">{@render end()}</section>
+        {/if}
       </div>
     {/each}
   </div>

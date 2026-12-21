@@ -97,10 +97,7 @@
       "id": "mah",
       "type": "title",
       "text": "Sur une batterie : {5 000 mAh}, des [[milliampere-heure|milliampères-heures]]. C'est une quantité de charges, pas une énergie : il faut aussi la tension.",
-      "note": {
-        "label": "Pour retrouver des wattheures",
-        "text": "mAh × tension ÷ 1 000. Pour {5 000 mAh} à {3,7 V} : 5 000 × 3,7 ÷ 1 000 = {18,5 Wh}."
-      }
+      "formula": "Wattheures = mAh × tension ÷ 1 000. Pour {5 000 mAh} à {3,7 V} : 5 000 × 3,7 ÷ 1 000 = {18,5 Wh}."
     },
     {
       "id": "label-symbols",

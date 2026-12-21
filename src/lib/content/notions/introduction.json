@@ -44,11 +44,7 @@
     {
       "id": "two-operations",
       "type": "title",
-      "text": "Deux opérations suffisent pour tout comprendre ici : ==multiplier et diviser==.",
-      "note": {
-        "label": "Et les formules ?",
-        "text": "Elles résument ce qui a été compris, après coup. Elles restent dans des notes comme celle-ci."
-      }
+      "text": "Deux opérations suffisent pour tout comprendre ici : ==multiplier et diviser==. Les formules restent à part, repliées."
     },
     {
       "id": "everyday-math",
@@ -58,11 +54,7 @@
     {
       "id": "start-anywhere",
       "type": "title",
-      "text": "Les cours suivent un ordre conseillé, jamais imposé : chacun peut s'ouvrir en premier. Un mot vu ailleurs y est rappelé en quelques mots.",
-      "note": {
-        "label": "Par où commencer ?",
-        "text": "Par exemple par ce qui passe dans un fil."
-      }
+      "text": "Les cours suivent un ordre conseillé, jamais imposé : chacun peut s'ouvrir en premier. Un mot vu ailleurs y est rappelé en quelques mots."
     }
   ]
 }

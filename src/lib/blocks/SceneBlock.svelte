@@ -16,9 +16,9 @@
 {#if scene.type === 'opening'}
   <Opening number={scene.number} title={scene.title} summary={scene.summary} />
 {:else if scene.type === 'title'}
-  <Title text={scene.text} note={scene.note} framed={scene.backdrop !== undefined} />
+  <Title text={scene.text} formula={scene.formula} framed={scene.backdrop !== undefined} />
 {:else if scene.type === 'poster'}
-  <Poster lines={scene.lines} text={scene.text} image={scene.image} note={scene.note} />
+  <Poster lines={scene.lines} text={scene.text} image={scene.image} formula={scene.formula} />
 {:else if scene.type === 'slide'}
   <Screen>
     {#each scene.pieces as piece, index (index)}
@@ -26,11 +26,11 @@
     {/each}
   </Screen>
 {:else if scene.type === 'calculator'}
-  <Title text={scene.text} note={scene.note} framed={scene.backdrop !== undefined}>
+  <Title text={scene.text} formula={scene.formula} framed={scene.backdrop !== undefined}>
     <Calculator quantities={scene.quantities} />
   </Title>
 {:else if scene.type === 'quiz'}
-  <Title text={scene.question} note={scene.note} framed={scene.backdrop !== undefined}>
+  <Title text={scene.question} formula={scene.formula} framed={scene.backdrop !== undefined}>
     <Quiz choices={scene.choices} explanation={scene.explanation} />
   </Title>
 {:else}

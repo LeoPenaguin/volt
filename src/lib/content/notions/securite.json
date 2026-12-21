@@ -58,8 +58,7 @@
           ]
         },
         {
-          "kind": "note",
-          "label": "La formule",
+          "kind": "formula",
           "text": "Courant = tension ÷ résistance. Diviser par une résistance presque nulle donne un résultat gigantesque."
         }
       ]
@@ -95,6 +94,11 @@
       "text": "Le corps conduit le courant, mal mais il conduit. Dès {30 mA}, un courant qui le traverse peut être dangereux. S'il blesse, c'est une [[electrisation|électrisation]] ; s'il tue, une électrocution."
     },
     {
+      "id": "safe-batteries",
+      "type": "title",
+      "text": "Une pile de {1,5 V} ne pousse pas assez fort pour traverser la peau : elle se manipule sans risque. Mais une batterie en court-circuit chauffe très fort, et peut prendre feu."
+    },
+    {
       "id": "rules",
       "type": "slide",
       "pieces": [
@@ -126,11 +130,6 @@
               "size": "l"
             }
           ]
-        },
-        {
-          "kind": "note",
-          "label": "Et les piles ?",
-          "text": "Une pile de {1,5 V} ne pousse pas assez fort pour traverser la peau : elle se manipule sans risque. Mais une batterie en court-circuit chauffe très fort, et peut prendre feu."
         }
       ]
     }

@@ -60,10 +60,7 @@
       "id": "watt-hour",
       "type": "title",
       "text": "L'énergie se compte en [[wattheure|wattheures]] : des watts pendant des heures. Une ampoule de {10 W} allumée {3 h} :\n10 × 3 = {30 Wh}",
-      "note": {
-        "label": "La formule",
-        "text": "Énergie = puissance × durée. En symboles : E = P × t."
-      }
+      "formula": "Énergie = puissance × durée. En symboles : E = P × t."
     },
     {
       "id": "kilowatt-hour",

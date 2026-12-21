@@ -1,15 +1,15 @@
 <!-- A poster: a large title in a few lines, with smaller ones in pills in between, a cut-out photo, and its text on a
      card. It plays its entrance each time it comes on screen. -->
 <script lang="ts">
-  import type { PosterImage, PosterLine, SideNoteContent } from '#lib/content/schema.ts'
+  import type { PosterImage, PosterLine } from '#lib/content/schema.ts'
   import Collage from './Collage.svelte'
   import RichText from './inline/RichText.svelte'
   import Screen from './Screen.svelte'
-  import SideNote from './SideNote.svelte'
+  import Formula from './Formula.svelte'
 
-  type Props = { lines: PosterLine[]; text?: string; image?: PosterImage; note?: SideNoteContent }
+  type Props = { lines: PosterLine[]; text?: string; image?: PosterImage; formula?: string }
 
-  let { lines, text, image, note }: Props = $props()
+  let { lines, text, image, formula }: Props = $props()
   let on = $state(false)
 
   function watch(element: HTMLElement) {
@@ -45,8 +45,8 @@
   {#if text}
     <p class="frame bg-card px-5.5 py-5 text-[calc(1.1875rem*var(--fit,1))] leading-[1.4]"><RichText {text} /></p>
   {/if}
-  {#if note}
-    <SideNote {...note} />
+  {#if formula}
+    <Formula text={formula} />
   {/if}
 </Screen>
 

@@ -65,10 +65,7 @@
       "id": "multiply",
       "type": "title",
       "text": "Une forte poussée et un gros débit donnent beaucoup de puissance : la tension multipliée par le courant. Une bouilloire :\n{230 V} × {10 A} = {2 300 W}",
-      "note": {
-        "label": "La formule",
-        "text": "Puissance = tension × courant. En symboles : P = U × I. Exacte pour ce qui chauffe ; pour un moteur ou un chargeur branché sur la prise, une bonne approximation."
-      }
+      "formula": "Puissance = tension × courant. En symboles : P = U × I. Exacte pour ce qui chauffe ; pour un moteur ou un chargeur branché sur la prise, une bonne approximation."
     },
     {
       "id": "try",

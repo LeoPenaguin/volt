@@ -49,6 +49,7 @@
    above. */
 [data-sheet] {
   --sheet-top: calc(max(env(safe-area-inset-top), 2rem) + 2rem);
+  --sheet-radius: 34px;
   --scene-height: calc(100dvh - var(--sheet-top));
   --header-top: 1.25rem;
   --screen-top: calc(var(--header-top) + 2.75rem + 1.25rem + 2 * var(--header-gap));

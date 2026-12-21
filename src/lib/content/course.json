@@ -1,6 +1,10 @@
 {
   "$schema": "./course.schema.json",
   "name": "Volt",
+  "end": {
+    "title": "C'est la fin, pour l'instant.",
+    "text": "Tous les cours sont lus. D'autres arriveront peut-être. Volt est un projet associatif, financé par les ==dons==. Un don, même petit, aide à écrire la suite."
+  },
   "subjects": {
     "voltage": "#ff5a1f",
     "current": "#2340ff",

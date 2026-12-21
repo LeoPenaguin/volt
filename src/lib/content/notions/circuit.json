@@ -70,11 +70,12 @@
     {
       "id": "nothing-lost",
       "type": "title",
-      "text": "Comme l'eau dans un tuyau fermé, ==rien ne se perd== : ce qui sort de la pile y revient.",
-      "note": {
-        "label": "Et la pile, alors ?",
-        "text": "Elle ne se vide pas de charges : elle épuise peu à peu une réserve chimique, et pousse de moins en moins. Cette poussée, c'est la tension."
-      }
+      "text": "Comme l'eau dans un tuyau fermé, ==rien ne se perd== : ce qui sort de la pile y revient."
+    },
+    {
+      "id": "battery-wears-out",
+      "type": "title",
+      "text": "La pile ne se vide pas de charges : elle épuise peu à peu une réserve chimique, et pousse de moins en moins. Cette poussée, c'est la [[tension]]."
     },
     {
       "id": "two-wires",

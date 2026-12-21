@@ -33,10 +33,11 @@ const NOTIONS: TestNotion[] = [
 const scene = createRawSnippet((item: () => { id: string }) => ({
   render: () => `<p style="height: 100dvh">${item().id} scene</p>`,
 }))
+const end = createRawSnippet(() => ({ render: () => '<p>The end</p>' }))
 
 async function renderPresentation(start = 'one', onnotion = vi.fn(), onclose = vi.fn()) {
   const screen = await render(Presentation, {
-    props: { notions: NOTIONS, start, scene, onnotion, onclose, subjectColors: SUBJECT_COLORS },
+    props: { notions: NOTIONS, start, scene, end, onnotion, onclose, subjectColors: SUBJECT_COLORS },
   })
   await expect.element(page.getByText('fourth scene')).toBeInTheDocument()
   // The scroller: the box every notion is laid in.
@@ -53,6 +54,14 @@ test('renders every scene of every notion with its id as anchor', async () => {
   const { screen } = await renderPresentation()
   await expect.element(page.getByText('second scene')).toBeInTheDocument()
   expect(screen.container.querySelector('[data-notion="two"] > section#fifth')).not.toBeNull()
+})
+
+test('ends with one more screen after the last notion only', async () => {
+  const { screen } = await renderPresentation()
+  await expect.element(page.getByText('The end')).toBeInTheDocument()
+  const notion = (slug: string) => screen.container.querySelector(`[data-notion="${slug}"]`)
+  expect(notion('two')?.textContent).toContain('The end')
+  expect(notion('one')?.textContent).not.toContain('The end')
 })
 
 test('names the notion on screen with a heading', async () => {
@@ -90,6 +99,7 @@ test('writes the name of the notion without its unit, and the scene on screen', 
       notions: [{ ...NOTIONS[0], title: 'La tension (volt)' }],
       start: 'one',
       scene,
+      end,
       onnotion: vi.fn(),
       onclose: vi.fn(),
       subjectColors: SUBJECT_COLORS,
@@ -106,6 +116,7 @@ test('spreads the colour of a notion over its scenes and the bar above, and over
       notions: colored,
       start: 'one',
       scene,
+      end,
       onnotion: vi.fn(),
       onclose: vi.fn(),
       subjectColors: SUBJECT_COLORS,
@@ -116,6 +127,40 @@ test('spreads the colour of a notion over its scenes and the bar above, and over
   expect(notion('one')).toHaveStyle({ backgroundColor: 'rgb(255, 230, 0)', color: ink })
   expect(container.querySelector('header')).toHaveStyle({ color: ink })
   expect(notion('two')).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)', color: 'rgb(242, 239, 232)' })
+})
+
+test('names the next notion in its own colours, and rounds the top of every notion like the sheet', async () => {
+  const colored = [NOTIONS[0], { ...NOTIONS[1], color: '#ffe600' }]
+  const { container } = await render(Presentation, {
+    props: {
+      notions: colored,
+      start: 'one',
+      scene,
+      end,
+      onnotion: vi.fn(),
+      onclose: vi.fn(),
+      subjectColors: SUBJECT_COLORS,
+    },
+  })
+  container.style.setProperty('--sheet-radius', '34px')
+  const link = page.getByRole('link', { name: 'Cours suivant : Notion two' })
+  await expect.element(link).toHaveStyle({ backgroundColor: 'rgb(255, 230, 0)' })
+  const notion = (slug: string) => container.querySelector(`[data-notion="${slug}"]`)
+  expect(notion('two')).toHaveStyle({ borderTopLeftRadius: '34px', borderTopRightRadius: '34px' })
+  // Runs on under the next one by a radius, without moving it.
+  expect(notion('one')).toHaveStyle({ paddingBottom: '34px', marginBottom: '-34px' })
+  expect(notion('two')).not.toHaveStyle({ paddingBottom: '34px' })
+})
+
+test('glides up to the next notion when it is pressed, rather than jumping', async () => {
+  const { screen, main, onnotion } = await renderPresentation()
+  expect(getComputedStyle(main).scrollBehavior).toBe('smooth')
+  sectionOf(screen.container, 'third').scrollIntoView()
+  await page.getByRole('link', { name: 'Cours suivant : Notion two' }).click()
+  await vi.waitFor(() => {
+    expect(main.scrollTop).toBe(sectionOf(screen.container, 'fourth').offsetTop)
+  })
+  expect(onnotion).toHaveBeenCalledWith(NOTIONS[1])
 })
 
 test('closes the course with the cross', async () => {
@@ -153,6 +198,7 @@ test('leaves snapping to the steps of a scene that has its own snap points', asy
       notions: NOTIONS,
       start: 'one',
       scene: steps,
+      end,
       onnotion: vi.fn(),
       onclose: vi.fn(),
       subjectColors: SUBJECT_COLORS,

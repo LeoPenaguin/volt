@@ -3,10 +3,12 @@
   import { afterNavigate, goto } from '$app/navigation'
   import { resolve } from '$app/paths'
   import { navigating } from '$app/state'
+  import RichText from '#lib/blocks/inline/RichText.svelte'
   import SceneBlock from '#lib/blocks/SceneBlock.svelte'
+  import Screen from '#lib/blocks/Screen.svelte'
   import Brand from '#lib/components/Brand.svelte'
   import Sheet from '#lib/components/Sheet.svelte'
-  import { COURSE_NAME, SUBJECT_COLORS } from '#lib/content/course.ts'
+  import { COURSE_END, COURSE_NAME, SUBJECT_COLORS } from '#lib/content/course.ts'
   import type { Scene } from '#lib/content/schema.ts'
   import { NOTIONS, type Notion } from '#lib/content/notions.ts'
   import Presentation from '#lib/engine/Presentation.svelte'
@@ -73,6 +75,21 @@
   >
     {#snippet scene(item: Scene)}
       <SceneBlock scene={item} />
+    {/snippet}
+    {#snippet end()}
+      <Screen>
+        <h2 class="font-display text-[calc(2.5rem*var(--fit,1))] leading-[1.1] font-extrabold text-balance">
+          {COURSE_END.title}
+        </h2>
+        <p class="text-[calc(1.25rem*var(--fit,1))] leading-snug"><RichText text={COURSE_END.text} /></p>
+        <button
+          type="button"
+          onclick={close}
+          class="min-h-11 self-start rounded-full bg-highlight px-6 py-3 font-display text-xl font-bold text-accent-foreground transition-transform active:scale-[0.98] motion-reduce:transition-none"
+        >
+          Revenir à l’accueil
+        </button>
+      </Screen>
     {/snippet}
   </Presentation>
 </Sheet>

@@ -4,6 +4,8 @@
 import COURSE from './course.json' with { type: 'json' }
 
 export const COURSE_NAME = COURSE.name
+// The screen after the last scene of the last notion.
+export const COURSE_END = COURSE.end
 
 export type Subject = keyof typeof COURSE.subjects
 // One colour per subject, for the decor of the presentations. See docs/03-direction-artistique.md.
