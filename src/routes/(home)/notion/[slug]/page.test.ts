@@ -1,12 +1,14 @@
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { expect, test, vi } from 'vitest'
-import { goto } from '$app/navigation'
+import { afterNavigate, goto } from '$app/navigation'
 import { findNotion } from '#lib/content/notions.ts'
 import Page from './+page.svelte'
 import { entries, load } from './+page.ts'
 
-vi.mock('$app/navigation', () => ({ goto: vi.fn() }))
+vi.mock('$app/navigation', () => ({ goto: vi.fn(), afterNavigate: vi.fn() }))
+const navigating = vi.hoisted(() => ({ type: null as string | null }))
+vi.mock('$app/state', () => ({ navigating }))
 
 type LoadEvent = Parameters<typeof load>[0]
 
@@ -56,4 +58,40 @@ test('keeps the address when it already names the notion on screen', async () =>
   })
   expect(goto).not.toHaveBeenCalled()
   history.replaceState(null, '', '/')
+})
+
+type Navigation = Parameters<Parameters<typeof afterNavigate>[0]>[0]
+
+async function closeAfterComingFrom(routeId: string | null) {
+  await render(Page, { props: { data: { notion: findNotion('introduction')! }, params: { slug: 'introduction' } } })
+  const [arrived] = vi.mocked(afterNavigate).mock.lastCall!
+  arrived({ from: routeId === null ? null : { route: { id: routeId } } } as Navigation)
+  await page.getByRole('link', { name: 'Fermer le cours' }).click()
+}
+
+test('opens in a modal sheet named after the course, drawn in place when the page opens on it', async () => {
+  await render(Page, { props: { data: { notion: findNotion('introduction')! }, params: { slug: 'introduction' } } })
+  const sheet = page.getByRole('dialog', { name: 'Introduction' })
+  await expect.element(sheet).toHaveAttribute('aria-modal', 'true')
+  expect(sheet.element().getAnimations()).toHaveLength(0)
+})
+
+test('rises over the home page when a tile brings it up', async () => {
+  navigating.type = 'link'
+  await render(Page, { props: { data: { notion: findNotion('introduction')! }, params: { slug: 'introduction' } } })
+  navigating.type = null
+  expect(page.getByRole('dialog').element().getAnimations()).not.toHaveLength(0)
+})
+
+test('goes back to the home page it was opened from when closed', async () => {
+  const back = vi.spyOn(history, 'back').mockImplementation(() => undefined)
+  await closeAfterComingFrom('/(home)')
+  expect(back).toHaveBeenCalledOnce()
+  back.mockRestore()
+})
+
+test('puts the home page in its place when closed after opening from a link, without scrolling it', async () => {
+  vi.mocked(goto).mockClear()
+  await closeAfterComingFrom(null)
+  expect(goto).toHaveBeenCalledWith('/', { replace: true, reset: false })
 })

@@ -30,9 +30,13 @@ async function overflowsOf(section: HTMLElement): Promise<string[]> {
   section.scrollIntoView({ block: 'start' })
   // Opening a note refits the scene on its toggle event, a task later.
   await new Promise((done) => setTimeout(done, 300))
-  // Measured from the top of the scene, one screen tall: the scroll may still move as other notions join around.
+  // Measured from the top of the scene, as tall as the sheet it is read in: the scroll may still move as other notions
+  // join around.
   const origin = section.getBoundingClientRect().top
-  const top = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+  const scroller = section.parentElement!.parentElement!
+  const sheetTop = scroller.getBoundingClientRect().top
+  const top = (document.querySelector('[data-sheet] header')?.getBoundingClientRect().bottom ?? sheetTop) - sheetTop
+  const room = scroller.clientHeight
   const sticky = section.querySelector<HTMLElement>('.sticky')
   // A diagram: its drawing and the captions stacked under it; anything else: every piece of content.
   const pieces = sticky
@@ -44,7 +48,7 @@ async function overflowsOf(section: HTMLElement): Promise<string[]> {
     const rect = element.getBoundingClientRect()
     if (rect.width === 0 && rect.height === 0) return []
     const box = { left: rect.left, right: rect.right, top: rect.top - origin, bottom: rect.bottom - origin }
-    const inside = box.top >= top - 1 && box.bottom <= innerHeight + 1 && box.left >= -1 && box.right <= innerWidth + 1
+    const inside = box.top >= top - 1 && box.bottom <= room + 1 && box.left >= -1 && box.right <= innerWidth + 1
     return inside
       ? []
       : [

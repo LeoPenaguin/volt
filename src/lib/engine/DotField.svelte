@@ -1,4 +1,4 @@
-<!-- Decor behind the scenes: a full-screen grid of dots in the colours of the scene's subjects, gliding from one
+<!-- Decor behind the scenes: a grid of dots filling its box in the colours of the scene's subjects, gliding from one
      backdrop to the next. Drawn on a canvas frame by frame, outside reactive state. The loop stops once nothing
      moves, and browsers already hold it back in a hidden tab. -->
 <script lang="ts">
@@ -147,6 +147,10 @@
   }
 </script>
 
-<svelte:window bind:innerWidth={width} bind:innerHeight={height} />
-
-<canvas bind:this={canvas} class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+<canvas
+  bind:this={canvas}
+  bind:clientWidth={width}
+  bind:clientHeight={height}
+  class="absolute inset-0 size-full"
+  aria-hidden="true"
+></canvas>

@@ -91,7 +91,7 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 
 ## Conventions d'interface
 
-- Mobile d'abord. Les présentations occupent toute la hauteur (`100dvh`, jamais `100vh`) et respectent `safe-area-inset-*`. Pendant une présentation : pas de barre d'onglets ni de menu, seulement la barre de progression, le nom du cours avec la position, et un bouton de sortie.
+- Mobile d'abord. Les présentations s'ouvrent dans une feuille par-dessus l'accueil, et leurs scènes en occupent toute la hauteur (`--scene-height`, fondé sur `100dvh`, jamais `100vh`). Elles respectent `safe-area-inset-*`. Pendant une présentation : pas de barre d'onglets ni de menu, seulement la barre de progression, le nom du cours avec la position, et un bouton de sortie.
 - Schémas composés à la verticale (lecture de haut en bas).
 - Sombre partout, sans mode clair. Deux couches visuelles qui restent séparées dans le code : les composants d'interface (sobres et modernes : cartes à peine plus claires que le fond, filets fins, coins arrondis ; le jaune réservé à la mise en évidence, et les couleurs aux statuts info, warning, error) et le décor des présentations (la trame de points, en variations sombres des couleurs de sujet). Voir [docs/03-direction-artistique.md](docs/03-direction-artistique.md).
 - **Les cours ont leur propre design** : trois couleurs chacun (fond, interface, clair, calculées depuis `color`, `tone`, `accent` et `light` dans son JSON), formes rondes, cartes en galet, Space Grotesk et Inter, sans trame de points ni ombre. Il l'emporte sur la ligne précédente pour les notions qui ont une `color`. Voir « Le design des cours » dans la direction artistique.

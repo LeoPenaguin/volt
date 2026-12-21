@@ -17,6 +17,7 @@
   --line: color-mix(in oklab, var(--ink) 16%, var(--paper));
   --shade: oklch(0 0 0 / 0.7); /* shadows */
   --shape: color-mix(in oklab, var(--ink) 25%, var(--paper)); /* flat shapes behind a cut-out photo */
+  --veil: rgb(10 8 6 / 0.6); /* over the home page under a course sheet: flat, never blurred */
   --highlight: #ffe600; /* highlighter yellow: paper-coloured text on it (accent-foreground), never yellow text */
   --info: #7aa2ff; /* status colours: borders, icons and text on paper, always with an icon */
   --warning: #f0a73c;
@@ -33,6 +34,7 @@
   --wave-height: calc((min(100vw, 36rem) - 3rem) * 24 / 342);
   --screen-top: calc(var(--header-top) + var(--wave-height) + 2 * var(--header-gap) + 2.75rem);
   --screen-bottom: max(env(safe-area-inset-bottom), 2rem);
+  --scene-height: 100dvh;
 }
 
 @media (max-height: 700px) {
@@ -41,6 +43,20 @@
     --header-gap: 0rem;
     --screen-bottom: max(env(safe-area-inset-bottom), 1rem);
   }
+}
+
+/* A course opens in a sheet that leaves the home title above it (its top padding, its 2.75rem, its 1.5rem margin): the
+   scenes get the screen less that, and the header starts under the sheet's handle, the notch being above. */
+[data-sheet] {
+  --sheet-top: calc(max(env(safe-area-inset-top), 2rem) + 4.25rem);
+  --scene-height: calc(100dvh - var(--sheet-top));
+  --header-top: 1.25rem;
+  --screen-top: calc(var(--header-top) + var(--wave-height) + 2 * var(--header-gap) + 2.75rem);
+}
+
+/* The home page under a sheet keeps still, where it was scrolled. */
+html:has([data-sheet]) {
+  overflow: hidden;
 }
 
 /* The round design: flat colours and pebbles. A notion brings its own three colours, --ground, --ui and --light (and
@@ -106,6 +122,7 @@
   --color-dark: var(--dark);
   --shadow-soft: 0 1px 0 0 color-mix(in oklab, var(--ink) 6%, transparent) inset, 0 16px 40px -16px var(--shade);
   --color-shape: var(--shape);
+  --color-veil: var(--veil);
   --color-highlight: var(--highlight);
   --color-info: var(--info);
   --color-warning: var(--warning);

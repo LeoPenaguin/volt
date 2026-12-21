@@ -34,12 +34,13 @@ const scene = createRawSnippet((item: () => { id: string }) => ({
   render: () => `<p style="height: 100dvh">${item().id} scene</p>`,
 }))
 
-async function renderPresentation(start = 'one', onnotion = vi.fn()) {
+async function renderPresentation(start = 'one', onnotion = vi.fn(), onclose = vi.fn()) {
   const screen = await render(Presentation, {
-    props: { notions: NOTIONS, start, scene, onnotion, subjectColors: SUBJECT_COLORS },
+    props: { notions: NOTIONS, start, scene, onnotion, onclose, subjectColors: SUBJECT_COLORS },
   })
   await expect.element(page.getByText('fourth scene')).toBeInTheDocument()
-  return { screen, main: screen.container.querySelector('main')!, onnotion }
+  // The scroller: the box every notion is laid in.
+  return { screen, main: screen.container.querySelector<HTMLElement>('[data-notion]')!.parentElement!, onnotion }
 }
 
 function sectionOf(container: HTMLElement, id: string): HTMLElement {
@@ -90,6 +91,7 @@ test('writes the name of the notion without its unit, and the scene on screen', 
       start: 'one',
       scene,
       onnotion: vi.fn(),
+      onclose: vi.fn(),
       subjectColors: SUBJECT_COLORS,
     },
   })
@@ -100,7 +102,14 @@ test('spreads the colour of a notion over its scenes and the bar above, and over
   const colored = [{ ...NOTIONS[0], color: '#ffe600' }, NOTIONS[1]]
   const ink = /--ui: (#\w+)/.exec(themeOf({ color: '#ffe600' })!)![1]
   const { container } = await render(Presentation, {
-    props: { notions: colored, start: 'one', scene, onnotion: vi.fn(), subjectColors: SUBJECT_COLORS },
+    props: {
+      notions: colored,
+      start: 'one',
+      scene,
+      onnotion: vi.fn(),
+      onclose: vi.fn(),
+      subjectColors: SUBJECT_COLORS,
+    },
   })
   await expect.element(page.getByText('fourth scene')).toBeInTheDocument()
   const notion = (slug: string) => container.querySelector(`[data-notion="${slug}"]`)
@@ -109,9 +118,14 @@ test('spreads the colour of a notion over its scenes and the bar above, and over
   expect(notion('two')).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)', color: 'rgb(242, 239, 232)' })
 })
 
-test('offers a way out to the home page', async () => {
-  await renderPresentation()
-  await expect.element(page.getByRole('link', { name: 'Quitter la présentation' })).toHaveAttribute('href', '/')
+test('closes the course with the cross', async () => {
+  const onclose = vi.fn()
+  await renderPresentation('one', vi.fn(), onclose)
+  const cross = page.getByRole('link', { name: 'Fermer le cours' })
+  // A plain link home, until the page runs.
+  await expect.element(cross).toHaveAttribute('href', '/')
+  await cross.click()
+  expect(onclose).toHaveBeenCalledOnce()
 })
 
 test('names the next notion at the bottom of the last scene, within its screen, and none after the last notion', async () => {
@@ -135,7 +149,14 @@ test('leaves snapping to the steps of a scene that has its own snap points', asy
       `<div><p class="h-dvh snap-start">${item().id} step</p><p class="h-dvh snap-start">next step</p></div>`,
   }))
   const screen = await render(Presentation, {
-    props: { notions: NOTIONS, start: 'one', scene: steps, onnotion: vi.fn(), subjectColors: SUBJECT_COLORS },
+    props: {
+      notions: NOTIONS,
+      start: 'one',
+      scene: steps,
+      onnotion: vi.fn(),
+      onclose: vi.fn(),
+      subjectColors: SUBJECT_COLORS,
+    },
   })
   expect(getComputedStyle(sectionOf(screen.container, 'first')).scrollSnapAlign).toBe('none')
 })

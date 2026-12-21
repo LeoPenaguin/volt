@@ -1,6 +1,6 @@
-<!-- Full-screen reader: every notion one after the other in a single snapped scroll, so moving to the next or the
-     previous notion is just one more scroll, like between scenes. Above, how far the notion on screen is read, and an
-     exit link.
+<!-- Reader filling its box (a sheet over the home page): every notion one after the other in a single snapped scroll,
+     so moving to the next or the previous notion is just one more scroll, like between scenes. Above, how far the
+     notion on screen is read, and a cross to close.
      Knows nothing about blocks: the caller renders each scene through the `scene` snippet. Behind the scenes, the grid
      of dots takes the backdrop of the scene on screen, and ripples where the reader taps. -->
 <script
@@ -19,17 +19,18 @@
   import DotField from './DotField.svelte'
   import WaveProgress from './WaveProgress.svelte'
 
-  // start: the notion the address names; onnotion: another notion now fills the screen; subjectColors: the colours of
-  // the subjects backdrops name, as the course gives them.
+  // start: the notion the address names; onnotion: another notion now fills the screen; onclose: the cross is pressed;
+  // subjectColors: the colours of the subjects backdrops name, as the course gives them.
   type Props = {
     notions: TNotion[]
     start: string
     scene: Snippet<[TScene]>
     onnotion: (notion: TNotion) => void
+    onclose: () => void
     subjectColors: Record<string, string>
   }
 
-  let { notions, start, scene, onnotion, subjectColors }: Props = $props()
+  let { notions, start, scene, onnotion, onclose, subjectColors }: Props = $props()
   // The prerendered page holds the start notion only, so it opens there; the others join once the page runs.
   let mounted = $state(false)
   const shown = $derived(mounted ? notions : notions.filter(({ slug }) => slug === start))
@@ -41,6 +42,7 @@
   let current = $state.raw(untrack(() => ({ notion: shown[0], index: 0 })))
   const sections: (HTMLElement | null)[] = $state([])
   let container: HTMLElement
+  let box: HTMLElement
   // Typed by hand: ESLint sees a Svelte component's exports as `any`.
   let field: { trigger: (burst: Burst, x: number, y: number) => void }
 
@@ -101,7 +103,8 @@
     const scroller = container
     // Decor only, on top of what the tap does: not a control, so no keyboard path is owed.
     const ripple = (event: MouseEvent) => {
-      field.trigger('ripple', event.clientX, event.clientY)
+      const { left, top } = box.getBoundingClientRect()
+      field.trigger('ripple', event.clientX - left, event.clientY - top)
     }
     scroller.addEventListener('click', ripple)
     return () => {
@@ -113,7 +116,7 @@
   const shortTitle = $derived(current.notion.title.replace(/\s*\([^)]*\)$/, ''))
 </script>
 
-<div class="fixed inset-0">
+<div bind:this={box} class="absolute inset-0">
   <DotField
     bind:this={field}
     backdrop={current.notion.scenes[current.index].backdrop}
@@ -128,7 +131,7 @@
   <header
     data-flat={current.notion.color}
     style={themeOf(current.notion)}
-    class="absolute inset-x-0 top-0 z-10 mx-auto flex max-w-xl flex-col gap-(--header-gap) pt-(--header-top) pr-[max(env(safe-area-inset-right),1.5rem)] pl-[max(env(safe-area-inset-left),1.5rem)] text-foreground"
+    class="absolute inset-x-0 top-0 z-10 mx-auto flex touch-none max-w-xl flex-col gap-(--header-gap) pt-(--header-top) pr-[max(env(safe-area-inset-right),1.5rem)] pl-[max(env(safe-area-inset-left),1.5rem)] text-foreground"
   >
     <WaveProgress position={current.index + 1} total={current.notion.scenes.length} />
     <div class="flex h-11 items-center justify-between gap-3 font-display text-[0.9375rem] font-bold">
@@ -136,17 +139,22 @@
       <p aria-hidden="true">
         {`${shortTitle} · ${String(current.index + 1)} sur ${String(current.notion.scenes.length)}`}
       </p>
+      <!-- A link until the page runs, so it leads home even before. -->
       <a
-        href={resolve('/')}
+        href={resolve('/(home)')}
+        onclick={(event) => {
+          event.preventDefault()
+          onclose()
+        }}
         class="-mr-2.5 grid size-11 place-items-center rounded-full"
-        aria-label="Quitter la présentation"
+        aria-label="Fermer le cours"
       >
         <XIcon aria-hidden="true" strokeWidth={3} />
       </a>
     </div>
   </header>
 
-  <main bind:this={container} class="relative h-dvh snap-y snap-mandatory overflow-y-auto">
+  <div bind:this={container} class="relative h-full snap-y snap-mandatory overflow-y-auto overscroll-contain">
     {#each shown as notion, position (notion.slug)}
       {@const next = nextOf(notion)}
       <!-- A notion with a colour of its own covers the dots with it. -->
@@ -165,13 +173,13 @@
           <section
             id={item.id}
             bind:this={sections[offsets[position] + index]}
-            class="flex h-dvh snap-start snap-always flex-col has-[.snap-start]:h-auto has-[.snap-start]:snap-align-none"
+            class="flex h-(--scene-height) snap-start snap-always flex-col has-[.snap-start]:h-auto has-[.snap-start]:snap-align-none"
           >
             <div class="min-h-0 flex-1">{@render scene(item)}</div>
             {#if last}
               <a
                 data-next
-                href={resolve('/notion/[slug]', { slug: next.slug })}
+                href={resolve('/(home)/notion/[slug]', { slug: next.slug })}
                 class="flex items-center justify-center gap-2 bg-background px-6 pt-4 pb-(--screen-bottom) font-display text-lg font-bold"
               >
                 <ArrowUpIcon aria-hidden="true" />
@@ -182,5 +190,5 @@
         {/each}
       </div>
     {/each}
-  </main>
+  </div>
 </div>

@@ -28,7 +28,7 @@
       <div class="mt-6 flex flex-wrap gap-3">
         {#if entry.explained}
           <a
-            href={resolve(`/notion/[slug]#${entry.explained.scene}`, { slug: entry.explained.notion })}
+            href={resolve(`/(home)/notion/[slug]#${entry.explained.scene}`, { slug: entry.explained.notion })}
             class="rounded-full bg-highlight px-5 py-2 font-bold text-accent-foreground"
             onclick={() => (open = false)}
           >

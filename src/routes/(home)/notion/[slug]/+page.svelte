@@ -1,0 +1,69 @@
+<script lang="ts">
+  import { prefersReducedMotion } from 'svelte/motion'
+  import { afterNavigate, goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
+  import { navigating } from '$app/state'
+  import SceneBlock from '#lib/blocks/SceneBlock.svelte'
+  import Sheet from '#lib/components/Sheet.svelte'
+  import { COURSE_NAME, SUBJECT_COLORS } from '#lib/content/course.ts'
+  import type { Scene } from '#lib/content/schema.ts'
+  import { NOTIONS, type Notion } from '#lib/content/notions.ts'
+  import Presentation from '#lib/engine/Presentation.svelte'
+  import { themeOf } from '#lib/theme.ts'
+  import type { PageProps } from './$types'
+
+  let { data }: PageProps = $props()
+  // The notion on screen: the one the address names, until the reader scrolls into another.
+  let shown = $derived(data.notion)
+
+  // The address follows, without a navigation: a reload or a shared link opens the notion being read. Left alone when
+  // a link already named it, so the scene it points to stays in the address.
+  function show(notion: Notion) {
+    shown = notion
+    const address = resolve('/(home)/notion/[slug]', { slug: notion.slug })
+    if (location.pathname !== address) void goto(address, { state: {}, shallow: true, replace: true })
+  }
+
+  // Brought up by a navigation, it rises; the page opening on it finds it drawn already.
+  const rise = navigating.type !== null
+
+  // Opened from the home page, closing goes back in history, as the system Back does. Opened from a link, the home
+  // page takes the place of the course. Neither moves the home page underneath.
+  let fromHome = false
+  afterNavigate(({ from }) => {
+    if (from?.route.id === '/(home)') fromHome = true
+  })
+
+  function close() {
+    if (fromHome) history.back()
+    else void goto(resolve('/(home)'), { replace: true, reset: false })
+  }
+</script>
+
+<svelte:head>
+  <title>{`${shown.title} · ${COURSE_NAME}`}</title>
+</svelte:head>
+
+<!-- Links inside (the next course, back to the notions) neither scroll the home page nor pile up in history. -->
+<Sheet
+  label={shown.title}
+  {rise}
+  still={prefersReducedMotion.current}
+  onclose={close}
+  data-flat={shown.color}
+  style={themeOf(shown)}
+  data-sveltekit-reset={false}
+  data-sveltekit-replacestate
+>
+  <Presentation
+    notions={NOTIONS}
+    start={data.notion.slug}
+    onnotion={show}
+    onclose={close}
+    subjectColors={SUBJECT_COLORS}
+  >
+    {#snippet scene(item: Scene)}
+      <SceneBlock scene={item} />
+    {/snippet}
+  </Presentation>
+</Sheet>
