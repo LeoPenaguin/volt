@@ -160,7 +160,6 @@ Une scène `slide` (voir [docs/02-moteur-presentations.md](02-moteur-presentatio
 | Gras           | `**mots**`               | insister dans un paragraphe (invisible dans un titre) |
 | Italique       | `*mots*`                 | une nuance, un mot à prendre au sens propre           |
 | Souligné jaune | `[[terme]]`              | un mot du glossaire, qui ouvre sa fiche               |
-| Souligné clair | `[texte](notion#scene)`  | un lien vers une autre scène                          |
 | Valeur         | `{12 V}`                 | une valeur et son unité, gardées d'un seul tenant     |
 | Carte          | pièce `card` d'une slide | un groupe d'idées à lire ensemble                     |
 

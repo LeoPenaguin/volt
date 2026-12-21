@@ -7,12 +7,6 @@ test('opens a presentation at the scene named in the link', async ({ page }) => 
   await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '4')
 })
 
-test('goes back to the notion grid from the last scene of the introduction', async ({ page }) => {
-  await page.goto('/notion/introduction#start-anywhere')
-  await page.getByRole('link', { name: 'Voir les notions' }).click()
-  await expect(page).toHaveURL('/')
-})
-
 test('names the next notion at the end, scrolls into it, then back up into the previous one', async ({ page }) => {
   await page.goto('/notion/introduction#start-anywhere')
   // The last scene holds the line naming the next notion within its screen.
@@ -50,7 +44,7 @@ test('advances a diagram step by step while scrolling', async ({ page }) => {
   await expect(progress).toHaveAttribute('aria-valuenow', '3')
 })
 
-test('opens the term card when a linked word is tapped, then goes back to its explanation', async ({ page }) => {
+test('opens the term card when a linked word is tapped, and closes it back into the course', async ({ page }) => {
   await page.goto('/notion/introduction#four-words')
   // The prerendered button is there before the page hydrates: press again until the card opens.
   await expect(async () => {
@@ -58,7 +52,7 @@ test('opens the term card when a linked word is tapped, then goes back to its ex
     await expect(page.getByRole('dialog', { name: 'Volt' })).toBeVisible({ timeout: 500 })
   }).toPass()
   await expectNoWcagViolation(page)
-  await page.getByRole('link', { name: 'Revoir l’explication' }).click()
-  await expect(page).toHaveURL('/notion/tension#push-is-voltage')
-  await expect(page.getByText("Cette poussée s'appelle la")).toBeInViewport()
+  await page.getByRole('dialog', { name: 'Volt' }).getByRole('button', { name: 'Fermer' }).click()
+  await expect(page.getByRole('dialog', { name: 'Volt' })).not.toBeVisible()
+  await expect(page.locator('section#four-words')).toBeInViewport()
 })

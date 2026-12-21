@@ -75,11 +75,6 @@ test('writes values in known units', () => {
   expect(units.filter((unit) => !isKnownUnit(unit))).toEqual([])
 })
 
-test('links only to existing scenes', () => {
-  const links = SEGMENTS.flatMap((segment) => (segment.type === 'link' ? [`${segment.notion}#${segment.scene}`] : []))
-  expect(links.filter((link) => !sceneExists(...(link.split('#') as [string, string])))).toEqual([])
-})
-
 test('sends each glossary term back to an existing scene', () => {
   const explained = Object.values(TERMS).flatMap(({ explained: scene }) => (scene ? [scene] : []))
   expect(explained.filter(({ notion, scene }) => !sceneExists(notion, scene))).toEqual([])
@@ -97,10 +92,12 @@ test('calculates with three quantities in known units, consistent with each othe
   }
 })
 
-test('gives every question at least one right answer', () => {
+test('gives every question exactly one right answer', () => {
   const unanswered = NOTIONS.flatMap(({ scenes }) =>
     scenes.flatMap((scene) =>
-      [scene, ...piecesOf(scene)].some((part) => 'choices' in part && !part.choices.some(({ correct }) => correct))
+      [scene, ...piecesOf(scene)].some(
+        (part) => 'choices' in part && part.choices.filter(({ correct }) => correct).length !== 1,
+      )
         ? [scene.id]
         : [],
     ),
@@ -122,13 +119,10 @@ test('opens every notion with its title page, numbered unless it stands apart', 
   )
 })
 
-test('starts every notion with a sentence and ends it with a sentence that leads back to the notions', () => {
+test('starts and ends every notion with a sentence', () => {
   const sentences = new Set(['title', 'poster', 'slide'])
   const openings = NOTIONS.filter(({ scenes }) => !sentences.has(scenes[1].type)).map(({ slug }) => slug)
-  const endings = NOTIONS.filter(({ scenes }) => {
-    const last = scenes.at(-1)
-    return last === undefined || !('home' in last) || last.home === undefined
-  }).map(({ slug }) => slug)
+  const endings = NOTIONS.filter(({ scenes }) => !sentences.has(String(scenes.at(-1)?.type))).map(({ slug }) => slug)
   expect(openings).toEqual([])
   expect(endings).toEqual([])
 })

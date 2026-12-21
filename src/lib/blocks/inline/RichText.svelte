@@ -1,6 +1,5 @@
-<!-- Renders a scene text with its inline components (glossary terms, highlights, bold and italic, values, links to a scene). -->
+<!-- Renders a scene text with its inline components (glossary terms, highlights, bold and italic, values). -->
 <script lang="ts">
-  import { resolve } from '$app/paths'
   import { groupUnbroken, parseRichText, type Segment } from '#lib/richText.ts'
   import TermLink from './TermLink.svelte'
   import Value from './Value.svelte'
@@ -16,15 +15,8 @@
     <TermLink term={segment.term} label={segment.label} />
   {:else if segment.type === 'emphasis'}
     <svelte:element this={segment.tag}>{segment.text}</svelte:element>
-  {:else if segment.type === 'value'}
-    <Value amount={segment.amount} unit={segment.unit} />
   {:else}
-    <a
-      href={resolve(`/(home)/notion/[slug]#${segment.scene}`, { slug: segment.notion })}
-      class="underline decoration-2 underline-offset-4 hover:bg-highlight hover:text-accent-foreground"
-    >
-      {segment.label}
-    </a>
+    <Value amount={segment.amount} unit={segment.unit} />
   {/if}
 {/snippet}
 

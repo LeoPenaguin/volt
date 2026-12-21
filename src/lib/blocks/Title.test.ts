@@ -23,11 +23,6 @@ test('keeps the side note folded until its label is pressed', async () => {
   await expect.element(page.getByText('I = U / R')).toBeVisible()
 })
 
-test('links back to the notion grid', async () => {
-  await render(Title, { props: { text: 'Fin.', home: 'Voir les notions' } })
-  await expect.element(page.getByRole('link', { name: 'Voir les notions' })).toHaveAttribute('href', '/')
-})
-
 test('sets the text on paper when the scene has a backdrop, and on the page otherwise', async () => {
   const { rerender } = await render(Title, { props: { text: 'Le courant circule.', framed: true } })
   const text = page.getByText('Le courant circule.')

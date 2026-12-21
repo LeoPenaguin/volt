@@ -24,7 +24,7 @@
           "text": "en ressort."
         }
       ],
-      "text": "Poussés par [la tension](tension#push-is-voltage), les électrons circulent dans la boucle. Ce mouvement s'appelle le [[courant]]."
+      "text": "Poussés par la tension, les électrons circulent dans la boucle. Ce mouvement s'appelle le [[courant]]."
     },
     {
       "id": "in-and-out",
@@ -98,7 +98,7 @@
     {
       "id": "what-sets-it",
       "type": "title",
-      "text": "Le courant dépend de ce qui pousse, [la tension](tension#push-is-voltage), et de ce qui freine : la [[resistance|résistance]], le cours suivant.",
+      "text": "Le courant dépend de ce qui pousse, la tension, et de ce qui freine : la [[resistance|résistance]], le cours suivant.",
       "note": {
         "label": "La formule",
         "text": "Courant = tension ÷ résistance. En symboles : I = U ÷ R. Le I vient d'« intensité », l'autre nom du courant."
@@ -116,8 +116,7 @@
           "text": "gros fil."
         }
       ],
-      "text": "Le câble d'un four est plus épais que celui d'une lampe. Un fil trop fin pour son courant chauffe.",
-      "home": "Voir les notions"
+      "text": "Le câble d'un four est plus épais que celui d'une lampe. Un fil trop fin pour son courant chauffe."
     }
   ]
 }

@@ -1,5 +1,5 @@
-<!-- One idea in two or three sentences, with an optional block under it, a side note and a link back to the notion
-     grid. framed: the text sits on a card, readable over a backdrop. -->
+<!-- One idea in two or three sentences, with an optional block under it and a side note. framed: the text sits on a
+     card, readable over a backdrop. -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import RichText from './inline/RichText.svelte'
@@ -7,12 +7,12 @@
   import SideNote from './SideNote.svelte'
   import type { SideNoteContent } from '#lib/content/schema.ts'
 
-  type Props = { text: string; note?: SideNoteContent; home?: string; framed?: boolean; children?: Snippet }
+  type Props = { text: string; note?: SideNoteContent; framed?: boolean; children?: Snippet }
 
-  let { text, note, home, framed = false, children }: Props = $props()
+  let { text, note, framed = false, children }: Props = $props()
 </script>
 
-<Screen {home}>
+<Screen>
   <p
     class={[
       'font-display text-[calc(2rem*var(--fit,1))] leading-[1.2] font-extrabold text-balance whitespace-pre-line',

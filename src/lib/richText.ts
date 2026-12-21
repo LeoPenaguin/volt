@@ -3,7 +3,6 @@
 //   ==multiplier==                        highlighted words
 //   **ici** / *ici*                       bold / italic words
 //   {12 V}                                value and unit, kept together
-//   [revoir le circuit](tension#water-loop)  link to a scene of a notion
 
 import { UNIT_NAMES, UNITS, type Unit } from '#lib/content/course.ts'
 
@@ -12,10 +11,8 @@ export type Segment =
   | { type: 'term'; term: string; label: string }
   | { type: 'emphasis'; tag: 'mark' | 'strong' | 'em'; text: string }
   | { type: 'value'; amount: string; unit: string }
-  | { type: 'link'; label: string; notion: string; scene: string }
 
-const MARKUP =
-  /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|==([^=]+)==|\*\*([^*]+)\*\*|\*([^*]+)\*|\{([\d,.\u202f]+) ([^}]+)\}|\[([^\]]+)\]\(([^)#]+)#([^)]+)\)/g
+const MARKUP = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|==([^=]+)==|\*\*([^*]+)\*\*|\*([^*]+)\*|\{([\d,.\u202f]+) ([^}]+)\}/g
 
 // French typography: no line break before : ; ? ! », after «, inside a number or between a number and its unit. Not in
 // {12 V}, which the markup reads with its plain space.
@@ -38,15 +35,12 @@ export function parseRichText(source: string): Segment[] {
 }
 
 function toSegment(match: RegExpMatchArray): Segment {
-  const [, term, termLabel, marked, bold, italic, amount, unit, label, notion, scene] = match as unknown as (
-    string | undefined
-  )[]
+  const [, term, termLabel, marked, bold, italic, amount, unit] = match as unknown as (string | undefined)[]
   if (term !== undefined) return { type: 'term', term, label: termLabel ?? term }
   if (marked !== undefined) return { type: 'emphasis', tag: 'mark', text: marked }
   if (bold !== undefined) return { type: 'emphasis', tag: 'strong', text: bold }
   if (italic !== undefined) return { type: 'emphasis', tag: 'em', text: italic }
-  if (amount !== undefined) return { type: 'value', amount, unit: String(unit) }
-  return { type: 'link', label: String(label), notion: String(notion), scene: String(scene) }
+  return { type: 'value', amount: String(amount), unit: String(unit) }
 }
 
 // Terms and values are boxes of their own: a line may break right before or after one, leaving « l' » or a full stop

@@ -53,7 +53,7 @@
           "pieces": [
             {
               "kind": "text",
-              "text": "Le courant dépend de ce qui pousse et de [ce qui freine](resistance#brake). Sans frein, plus rien ne le limite."
+              "text": "Le courant dépend de ce qui pousse et de ce qui freine. Sans frein, plus rien ne le limite."
             }
           ]
         },
@@ -97,7 +97,6 @@
     {
       "id": "rules",
       "type": "slide",
-      "home": "Voir les notions",
       "pieces": [
         {
           "kind": "heading",

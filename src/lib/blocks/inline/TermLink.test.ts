@@ -1,7 +1,6 @@
 import { page, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { expect, onTestFinished, test, vi } from 'vitest'
-import { TERMS } from '#lib/content/glossary.ts'
+import { expect, test, vi } from 'vitest'
 import { feel } from '#lib/haptics.ts'
 import TermLink from './TermLink.svelte'
 
@@ -16,27 +15,11 @@ test('opens the term card with its definition when the word is pressed', async (
   await expect.element(card).toHaveAccessibleDescription(/La poussée qui fait circuler le courant/)
 })
 
-test('links the card to the scene that explains the term, and closes it on the way', async () => {
+test('offers no link out of the course from the card', async () => {
   await render(TermLink, { props: { term: 'volt', label: 'volts' } })
   await page.getByRole('button', { name: 'volts' }).click()
-  const back = page.getByRole('link', { name: 'Revoir l’explication' })
-  await expect.element(back).toHaveAttribute('href', '/notion/tension#push-is-voltage')
-  back.element().addEventListener('click', (event) => {
-    event.preventDefault()
-  })
-  await back.click()
-  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
-})
-
-test('offers no way back for a term no scene explains yet', async () => {
-  onTestFinished(() => {
-    delete TERMS.unexplained
-  })
-  TERMS.unexplained = { label: 'Inexpliqué', definition: 'Un mot sans scène.' }
-  await render(TermLink, { props: { term: 'unexplained', label: 'mot' } })
-  await page.getByRole('button', { name: 'mot' }).click()
-  await expect.element(page.getByRole('dialog', { name: 'Inexpliqué' })).toBeVisible()
-  await expect.element(page.getByRole('link', { name: 'Revoir l’explication' })).not.toBeInTheDocument()
+  await expect.element(page.getByRole('dialog', { name: 'Volt' })).toBeVisible()
+  await expect.element(page.getByRole('link')).not.toBeInTheDocument()
 })
 
 test('closes the card with its close button', async () => {

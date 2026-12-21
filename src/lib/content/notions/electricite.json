@@ -88,7 +88,7 @@
       "steps": [
         "Un fil ressemble à un tuyau. Mais pas à un tuyau vide, qu'il faudrait d'abord remplir.",
         "À un tuyau déjà plein : d'eau pour le tuyau, d'électrons pour le fil. Rien ne bouge encore.",
-        "Quelque chose pousse, et tout avance à la fois, partout dans la boucle. Cette poussée, c'est [la tension](tension#push-is-voltage)."
+        "Quelque chose pousse, et tout avance à la fois, partout dans la boucle. Cette poussée, c'est la tension."
       ]
     },
     {
@@ -119,7 +119,7 @@
         },
         {
           "kind": "text",
-          "text": "Le courant y change de sens sans arrêt : les électrons vont et viennent presque sur place. [Continu et alternatif](continu-alternatif#direction) l'explique."
+          "text": "Le courant y change de sens sans arrêt : les électrons vont et viennent presque sur place. On y revient plus loin."
         }
       ]
     },
@@ -143,8 +143,7 @@
           "text": "qui bougent."
         }
       ],
-      "text": "Elles sont déjà dans chaque fil. L'interrupteur n'envoie rien : il les laisse avancer, à condition que la boucle soit fermée. C'est [le circuit](circuit#closing-the-loop).",
-      "home": "Voir les notions"
+      "text": "Elles sont déjà dans chaque fil. L'interrupteur n'envoie rien : il les laisse avancer, à condition que la boucle soit fermée. C'est le [[circuit]]."
     }
   ]
 }

@@ -116,11 +116,6 @@
                 "additionalProperties": false,
                 "description": "Une note repliable en marge, par exemple pour une formule."
               },
-              "home": {
-                "description": "Libellé d’un lien vers la grille des notions (dernière scène).",
-                "type": "string",
-                "minLength": 1
-              },
               "backdrop": {
                 "type": "object",
                 "properties": {
@@ -252,11 +247,6 @@
                 "required": ["label", "text"],
                 "additionalProperties": false,
                 "description": "Une note repliable en marge, par exemple pour une formule."
-              },
-              "home": {
-                "description": "Libellé d’un lien vers la grille des notions (dernière scène).",
-                "type": "string",
-                "minLength": 1
               }
             },
             "required": ["id", "type", "lines"],
@@ -448,14 +438,14 @@
                                 "description": "Une réponse proposée. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
                               },
                               "correct": {
-                                "description": "Vrai pour une bonne réponse.",
+                                "description": "Vrai pour la bonne réponse.",
                                 "type": "boolean"
                               }
                             },
                             "required": ["text"],
                             "additionalProperties": false
                           },
-                          "description": "Les réponses proposées. Une seule bonne : choix unique ; plusieurs : choix multiple."
+                          "description": "Les réponses proposées, dont une seule bonne."
                         },
                         "explanation": {
                           "type": "string",
@@ -548,11 +538,6 @@
                   ]
                 },
                 "description": "De haut en bas. Hors d’un encadré, titres et paragraphes sont posés sur le fond."
-              },
-              "home": {
-                "description": "Libellé d’un lien vers la grille des notions (dernière scène).",
-                "type": "string",
-                "minLength": 1
               },
               "backdrop": {
                 "type": "object",
@@ -843,14 +828,14 @@
                       "description": "Une réponse proposée. Balises : [[terme]] ou [[terme|forme affichée]] pour un mot du glossaire, ==mots== surlignés, **gras**, *italique*, {1,5 V} pour une valeur et son unité, [texte](notion#scene) pour un lien vers une scène."
                     },
                     "correct": {
-                      "description": "Vrai pour une bonne réponse.",
+                      "description": "Vrai pour la bonne réponse.",
                       "type": "boolean"
                     }
                   },
                   "required": ["text"],
                   "additionalProperties": false
                 },
-                "description": "Les réponses proposées. Une seule bonne : choix unique ; plusieurs : choix multiple."
+                "description": "Les réponses proposées, dont une seule bonne."
               },
               "explanation": {
                 "type": "string",
@@ -929,7 +914,7 @@
           }
         ]
       },
-      "description": "Dans l’ordre de lecture. La première et la dernière sont des scènes title, poster ou slide ; la dernière a home."
+      "description": "Dans l’ordre de lecture. La première et la dernière sont des scènes title, poster ou slide."
     }
   },
   "required": ["slug", "title", "summary", "scenes"],

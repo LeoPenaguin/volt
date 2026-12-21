@@ -7,9 +7,9 @@
   import Screen from './Screen.svelte'
   import SideNote from './SideNote.svelte'
 
-  type Props = { lines: PosterLine[]; text?: string; image?: PosterImage; note?: SideNoteContent; home?: string }
+  type Props = { lines: PosterLine[]; text?: string; image?: PosterImage; note?: SideNoteContent }
 
-  let { lines, text, image, note, home }: Props = $props()
+  let { lines, text, image, note }: Props = $props()
   let on = $state(false)
 
   function watch(element: HTMLElement) {
@@ -23,7 +23,7 @@
   }
 </script>
 
-<Screen {home} full={image !== undefined}>
+<Screen full={image !== undefined}>
   <p {@attach watch} class="flex flex-col items-start" class:on>
     {#each lines as line, index (index)}
       <span

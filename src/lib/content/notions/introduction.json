@@ -61,9 +61,8 @@
       "text": "Les cours suivent un ordre conseillé, jamais imposé : chacun peut s'ouvrir en premier. Un mot vu ailleurs y est rappelé en quelques mots.",
       "note": {
         "label": "Par où commencer ?",
-        "text": "Par exemple par [ce qui passe dans un fil](electricite#door-spark)."
-      },
-      "home": "Voir les notions"
+        "text": "Par exemple par ce qui passe dans un fil."
+      }
     }
   ]
 }

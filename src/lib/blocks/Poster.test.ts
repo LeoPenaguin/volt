@@ -31,12 +31,11 @@ test.for(['circle', 'burst', 'slab'] as const)('lays a %s behind the photo', asy
   expect(container.querySelector('svg')!.querySelectorAll(shape === 'circle' ? 'circle' : 'path')).toHaveLength(1)
 })
 
-test('adds a text, a note and a way back under the title', async () => {
+test('adds a text and a note under the title', async () => {
   const note = { label: 'Une note', text: 'Le détail' }
-  await render(Poster, { lines: [{ text: 'Titre' }], text: 'Une phrase.', note, home: 'Voir les notions' })
+  await render(Poster, { lines: [{ text: 'Titre' }], text: 'Une phrase.', note })
   await expect.element(page.getByText('Une phrase.')).toBeVisible()
   await expect.element(page.getByText('Une note')).toBeVisible()
-  await expect.element(page.getByRole('link', { name: 'Voir les notions' })).toBeVisible()
 })
 
 test('keeps its full size when its last line holds a value', async () => {

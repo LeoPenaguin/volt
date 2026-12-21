@@ -101,7 +101,7 @@ Une scène `poster`, pour les moments forts. Son allure est décrite dans [la di
 
 - `lines` : une à cinq lignes de quelques mots, sans balise. Elles forment un grand titre ; avec `"strip": true`, la ligne est plus petite, dans une pilule.
 - `image`, facultative : `name` (un fichier de `src/lib/content/images/`, sans extension), `alt`, et `shape`, la forme derrière elle (`circle`, `burst` ou `slab`). Elle prend la place laissée par le texte.
-- `text`, `note` et `home`, facultatifs.
+- `text` et `note`, facultatifs.
 - Une notion peut porter `"color": "#ff5a1f"` : toutes ses scènes prennent cet aplat. `tone` dit si elle sert de fond (`bright`) ou de couleur vive sur un fond sombre (`deep`), `accent`, facultatif, fixe la seconde couleur (l'interface en `bright`, le fond en `deep`) et `light`, facultatif, la teinte claire.
 
 ## La slide
@@ -114,21 +114,21 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 | `text`       | `text`, `size` facultative (`m` par défaut)                   | paragraphe posé sur le fond            |
 | `card`       | `pieces` : des `heading`, `text` et `note`                    | encadré qui les regroupe               |
 | `note`       | `label`, `text`                                               | note repliable                         |
-| `quiz`       | `choices`, `explanation` (la question est le titre au-dessus) | réponses à choisir, puis l'explication |
+| `quiz`       | `choices`, `explanation` (la question est le titre au-dessus) | réponses à toucher, puis l'explication |
 | `calculator` | `quantities`                                                  | calculette                             |
 
 - Les tailles suivent une échelle courte : `s`, `m`, `l`, `xl`. Un titre `s` reste plus grand qu'un paragraphe `s`.
 - Comme les autres scènes, la slide tient dans un écran : ses titres et paragraphes rapetissent ensemble s'il le faut, et le test anti-débordement la vérifie. Une slide trop chargée devient illisible avant de déborder : mieux vaut la couper en deux.
-- `home` et `backdrop` s'écrivent comme pour une scène `title`. La première et la dernière scène d'une notion peuvent être des slides.
+- `backdrop` s'écrit comme pour une scène `title`. La première et la dernière scène d'une notion peuvent être des slides.
 - Exemple : la scène `rules` de `securite.json`.
 
 ## Le questionnaire
 
-- Une scène `quiz` : une question, de deux à six choix (`{ "text": "…", "correct": true }` pour chaque bonne réponse), une explication montrée après validation.
-- Une seule bonne réponse donne des boutons radio, plusieurs donnent des cases à cocher ; la consigne le dit (« Une seule réponse », « Plusieurs réponses possibles »).
-- Après « Valider », chaque choix porte une icône et un texte pour les lecteurs d'écran : bonne réponse, mauvaise réponse, réponse attendue. Le verdict et l'explication sont annoncés par une région `aria-live`. « Réessayer » remet tout à zéro.
+- Une scène `quiz` : une question, de deux à six choix dont un seul bon (`{ "text": "…", "correct": true }`), une explication.
+- Toucher un choix répond tout de suite, sans bouton « Valider » ni « Réessayer », et sans score : « Oui ! » ou « Non. », le choix touché et la bonne réponse marqués d'une icône et d'un texte pour les lecteurs d'écran (bonne réponse, mauvaise réponse), puis l'explication. Le tout est annoncé par une région `aria-live`.
+- Une bonne réponse lance des confettis (`canvas-confetti`) aux trois couleurs du cours (`--ground`, `--ui`, `--light`), coupés en mouvement réduit. Un autre choix reste touchable ensuite, pour ne pas frustrer.
 - Un schéma qui montre la réponse vient dans une scène `diagram` juste après : une question répondue remplit déjà un petit écran.
-- Le test d'intégrité vérifie que chaque question a au moins une bonne réponse.
+- Le test d'intégrité vérifie que chaque question a exactement une bonne réponse.
 
 ## Trois étages
 
@@ -149,34 +149,34 @@ Une scène `slide` empile des pièces de haut en bas, dans `pieces` :
 
 - Une scène = une idée = un écran (`100dvh`). Deux ou trois phrases au maximum, c'est l'image qui explique.
 - Chaque notion s'ouvre sur sa page de titre : son numéro dans l'ordre des cours (sauf pour un cours à part), son titre et son résumé. Elle est fabriquée par `notions.ts` à partir de `title`, `summary` et `notions.json`, donc jamais écrite dans le JSON. Elle compte comme un écran (« 1 sur 10 »). Un lien vers une scène précise ne passe pas par elle.
-- Vient ensuite une phrase (une scène titre), jamais directement un schéma, et la notion se termine par une phrase avec le lien « Voir les notions » (`home`). Vérifié par le test d'intégrité.
+- Vient ensuite une phrase (une scène titre), jamais directement un schéma, et la notion se termine par une phrase (scène `title`, `poster` ou `slide`). Vérifié par le test d'intégrité.
 - Une question posée par une scène s'écrit en titre (`heading`), sa réponse en carte dessous. Une note ne porte que du facultatif (formule, à-côté) : ce qui fait partie de l'explication a son propre écran.
 - Le scroll fait avancer la scène. Certaines scènes s'arrêtent pour une interaction, puis le scroll reprend.
-- Chaque scène a un identifiant stable, pour permettre les liens directs vers un passage précis.
+- Chaque scène a un identifiant stable, pour permettre les liens directs vers un passage précis (depuis le lexique).
+- La lecture reste linéaire : rien dans un cours ne mène ailleurs. Ni lien vers un autre cours dans les textes, ni lien de retour à l'accueil en fin de cours (la croix suffit) ; seule la ligne « Cours suivant » continue vers la notion qui suit.
 - Les blocs sont paramétrables et thémables, pour varier le rendu d'une notion à l'autre tout en partageant le code.
 
 ## Glossaire
 
 - Un fichier central de termes (`src/lib/content/glossary.json`) : identifiant, libellé, définition en une phrase, illustration de l'analogie, scène qui l'explique (notion + identifiant de scène).
-- Dans les textes, `[[tension]]` devient un mot cliquable qui ouvre la fiche du terme dans un panneau du bas, avec un lien « Revoir l'explication » vers la scène qui l'explique.
-- Le même fichier génère la page Lexique (`/reference/lexique`), liée depuis l'accueil : les termes par ordre alphabétique, chacun avec son ancre (`/reference/lexique#volt`) et son lien vers la scène qui l'explique.
+- Dans les textes, `[[tension]]` devient un mot cliquable qui ouvre la fiche du terme (sa définition) dans un panneau du bas, qui se referme sur la même scène : aucun lien n'en sort.
+- Le même fichier génère la page Lexique (`/reference/lexique`), liée depuis l'accueil : les termes par ordre alphabétique, chacun avec son ancre (`/reference/lexique#volt`) et une pastille par cours où il apparaît, à son nom et à ses couleurs : d'abord le cours qui l'explique (vers la scène qui l'explique), puis ceux qui le citent (vers la première scène qui le cite). On sait où l'on va avant de toucher.
 - Le contenu des notions vit dans `src/lib/content/notions/`, un fichier JSON par notion, dans l'ordre de la grille donné par `notions.json`.
 
 ## Texte enrichi
 
-Les textes des scènes (titres, notes, légendes de schéma) acceptent six balises, lues par `src/lib/richText.ts` :
+Les textes des scènes (titres, notes, légendes de schéma) acceptent cinq balises, lues par `src/lib/richText.ts` :
 
-| Écriture                           | Rendu                                                                                                               |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `[[tension]]`, `[[volt\|volts]]`   | mot du glossaire, avec un libellé facultatif après la barre                                                         |
-| `==multiplier et diviser==`        | mot surligné                                                                                                        |
-| `**jamais**`, `*environ*`          | gras, italique (sans autre balise à l'intérieur)                                                                    |
-| `{1,5 V}`                          | valeur avec unité, lue en toutes lettres (« 1,5 volt ») ; milliers séparés par une espace fine insécable (`\u202f`) |
-| `[la tension](tension#water-loop)` | lien vers une scène d'une notion                                                                                    |
+| Écriture                         | Rendu                                                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `[[tension]]`, `[[volt\|volts]]` | mot du glossaire, avec un libellé facultatif après la barre                                                         |
+| `==multiplier et diviser==`      | mot surligné                                                                                                        |
+| `**jamais**`, `*environ*`        | gras, italique (sans autre balise à l'intérieur)                                                                    |
+| `{1,5 V}`                        | valeur avec unité, lue en toutes lettres (« 1,5 volt ») ; milliers séparés par une espace fine insécable (`\u202f`) |
 
 Un retour à la ligne (`\n`) dans le texte d'une scène titre passe à la ligne à l'écran ; une espace insécable (`\u00a0`) garde un calcul d'un seul tenant. Les espaces de la ponctuation française, des milliers et des unités sont rendues insécables à l'affichage : les écrire normalement.
 
-Un test d'intégrité (`src/lib/content/notions.test.ts`) vérifie que chaque terme, unité et lien cité existe.
+Un test d'intégrité (`src/lib/content/notions.test.ts`) vérifie que chaque terme et unité cité existe.
 
 ## Mouvement et capteurs
 

@@ -113,8 +113,7 @@
     {
       "id": "batteries",
       "type": "title",
-      "text": "Une batterie stocke de l'énergie, en wattheures elle aussi : environ {15 Wh} pour un téléphone, {500 Wh} pour un vélo électrique. Une pile se jette vide ; une batterie ==se recharge==.",
-      "home": "Voir les notions"
+      "text": "Une batterie stocke de l'énergie, en wattheures elle aussi : environ {15 Wh} pour un téléphone, {500 Wh} pour un vélo électrique. Une pile se jette vide ; une batterie ==se recharge==."
     }
   ]
 }

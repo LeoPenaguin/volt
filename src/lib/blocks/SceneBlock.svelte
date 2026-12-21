@@ -16,11 +16,11 @@
 {#if scene.type === 'opening'}
   <Opening number={scene.number} title={scene.title} summary={scene.summary} />
 {:else if scene.type === 'title'}
-  <Title text={scene.text} note={scene.note} home={scene.home} framed={scene.backdrop !== undefined} />
+  <Title text={scene.text} note={scene.note} framed={scene.backdrop !== undefined} />
 {:else if scene.type === 'poster'}
-  <Poster lines={scene.lines} text={scene.text} image={scene.image} note={scene.note} home={scene.home} />
+  <Poster lines={scene.lines} text={scene.text} image={scene.image} note={scene.note} />
 {:else if scene.type === 'slide'}
-  <Screen home={scene.home}>
+  <Screen>
     {#each scene.pieces as piece, index (index)}
       <Piece {piece} />
     {/each}
