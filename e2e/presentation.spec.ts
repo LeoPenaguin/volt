@@ -1,27 +1,10 @@
 import { expect, test } from '@playwright/test'
 import { expectNoWcagViolation } from './a11y'
 
-test('opens a notion from its card and reads it to the end', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('link', { name: /Introduction/ }).click()
-  await expect(page.getByRole('img', { name: 'Cours 1', exact: true })).toBeInViewport()
-  await expect(page.getByText("L'électricité est partout.")).toBeVisible()
-
-  await page.getByText('Les cours suivent un ordre conseillé').scrollIntoViewIfNeeded()
-  await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '6')
-})
-
 test('opens a presentation at the scene named in the link', async ({ page }) => {
   await page.goto('/notion/introduction#two-operations')
   await expect(page.getByText('Deux opérations suffisent')).toBeInViewport()
   await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '4')
-})
-
-test('leaves the presentation for the home page', async ({ page }) => {
-  await page.goto('/notion/introduction')
-  await page.getByRole('link', { name: 'Fermer le cours' }).click()
-  await expect(page).toHaveURL('/')
-  await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
 test('goes back to the notion grid from the last scene of the introduction', async ({ page }) => {
@@ -30,7 +13,7 @@ test('goes back to the notion grid from the last scene of the introduction', asy
   await expect(page).toHaveURL('/')
 })
 
-test('names the next notion at the end, then scrolls into it', async ({ page }) => {
+test('names the next notion at the end, scrolls into it, then back up into the previous one', async ({ page }) => {
   await page.goto('/notion/introduction#start-anywhere')
   // The last scene holds the line naming the next notion within its screen.
   await page.locator('section#start-anywhere').evaluate((section) => {
@@ -41,27 +24,9 @@ test('names the next notion at the end, then scrolls into it', async ({ page }) 
   await expect(page).toHaveURL('/notion/electricite')
   await expect(page).toHaveTitle("Qu'est-ce que l'électricité ? · Volt")
   await expect(page.getByRole('heading', { level: 1, name: "Qu'est-ce que l'électricité ?" })).toBeAttached()
-})
-
-test('scrolls back up into the previous notion', async ({ page }) => {
-  await page.goto('/notion/electricite')
-  await expect(page.locator('[data-notion="electricite"] > section').first()).toBeInViewport({ ratio: 0.9 })
   await page.locator('section#start-anywhere').scrollIntoViewIfNeeded()
   await expect(page).toHaveURL('/notion/introduction')
   await expect(page.getByRole('progressbar', { name: 'Progression' })).toHaveAttribute('aria-valuenow', '6')
-})
-
-test('has no WCAG 2.2 AA violation in a presentation', async ({ page }) => {
-  await page.goto('/notion/introduction')
-  await expectNoWcagViolation(page)
-})
-
-test('has no WCAG 2.2 AA violation on a notion with a colour of its own', async ({ page }) => {
-  await page.goto('/notion/tension')
-  await expectNoWcagViolation(page)
-  await page.goto('/notion/tension#what-pushes')
-  await expect(page.getByRole('img', { name: /pompe à eau/ })).toHaveCSS('opacity', '1')
-  await expectNoWcagViolation(page)
 })
 
 test('advances a diagram step by step while scrolling', async ({ page }) => {

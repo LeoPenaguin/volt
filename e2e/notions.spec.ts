@@ -8,8 +8,11 @@ const read = (path: string): unknown => JSON.parse(readFileSync(`src/lib/content
 const ORDER = read('notions.json') as string[]
 const NOTIONS = ORDER.map((slug) => read(`notions/${slug}.json`) as Notion)
 
-for (const { slug, title, scenes } of NOTIONS) {
-  test(`reads the notion « ${title} » to its end without a WCAG 2.2 AA violation`, async ({ page }) => {
+// One sweep of the whole course, on the iPhone only: the content is the same on every device.
+test('reads every notion to its end without a WCAG 2.2 AA violation', async ({ page }, { project }) => {
+  test.skip(project.name !== 'mobile-ios', 'one device is enough')
+  test.setTimeout(120_000)
+  for (const { slug, scenes } of NOTIONS) {
     await page.goto(`/notion/${slug}`)
     await expectNoWcagViolation(page)
     // Its last scene: the next notion follows in the same scroll.
@@ -18,5 +21,5 @@ for (const { slug, title, scenes } of NOTIONS) {
     const progress = page.getByRole('progressbar', { name: 'Progression' })
     await expect(progress).toHaveAttribute('aria-valuenow', String(scenes.length + 1))
     await expectNoWcagViolation(page)
-  })
-}
+  }
+})
