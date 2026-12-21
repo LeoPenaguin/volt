@@ -22,50 +22,38 @@ async function expectHomeWhereLeft(page: Page, scrolled: number) {
   expect(await page.evaluate(() => scrollY)).toBe(scrolled)
 }
 
-test('opens a course in a sheet over the home page, which keeps still underneath', async ({ page }) => {
-  const { sheet, scrolled } = await openFromThirdRow(page)
+test('opens a course in a sheet over the home page, then closes it back where it was, the focus on the tile', async ({
+  page,
+}) => {
+  const { tile, sheet, scrolled } = await openFromThirdRow(page)
   await expect(sheet).toHaveAttribute('aria-modal', 'true')
   await expect(sheet).toBeFocused()
   await expect(page.locator('main')).toHaveAttribute('inert')
   await expect(page.locator('html')).toHaveCSS('overflow', 'hidden')
   expect(await page.evaluate(() => scrollY)).toBe(scrolled)
-})
-
-test('closes with the cross, back where the home page was, the focus on the tile', async ({ page }) => {
-  const { tile, scrolled } = await openFromThirdRow(page)
   await page.getByRole('link', { name: 'Fermer le cours' }).click()
   await expectHomeWhereLeft(page, scrolled)
   await expect(tile).toBeFocused()
 })
 
-test('closes with Escape', async ({ page }) => {
-  const { scrolled } = await openFromThirdRow(page)
-  await page.keyboard.press('Escape')
-  await expectHomeWhereLeft(page, scrolled)
+test('closes with Escape, the system Back, or a tap above it', async ({ page }) => {
+  const closings = [() => page.keyboard.press('Escape'), () => page.goBack(), () => page.mouse.click(300, 10)]
+  for (const close of closings) {
+    const { scrolled } = await openFromThirdRow(page)
+    await close()
+    await expectHomeWhereLeft(page, scrolled)
+  }
 })
 
-test('closes with the system Back', async ({ page }) => {
-  const { scrolled } = await openFromThirdRow(page)
-  await page.goBack()
-  await expectHomeWhereLeft(page, scrolled)
-})
-
-test('closes when the space above it is tapped', async ({ page }) => {
-  const { scrolled } = await openFromThirdRow(page)
-  await page.mouse.click(300, 10)
-  await expectHomeWhereLeft(page, scrolled)
-})
-
-test('keeps the home page where it was through a reload of the course', async ({ page }) => {
+test('keeps the home page where it was through a reload of the course, and opens a course address over it', async ({
+  page,
+}) => {
   const { scrolled } = await openFromThirdRow(page)
   await page.reload({ waitUntil: 'networkidle' })
   await expect(page.getByRole('dialog')).toBeVisible()
   expect(await page.evaluate(() => scrollY)).toBe(scrolled)
   await page.getByRole('link', { name: 'Fermer le cours' }).click()
   await expectHomeWhereLeft(page, scrolled)
-})
-
-test('opens a course address with the home page underneath', async ({ page }) => {
   await page.goto('/notion/tension')
   await expect(page.getByRole('dialog', { name: 'La tension (volt)' })).toBeVisible()
   // Out of the accessibility tree while the sheet is open: inert.

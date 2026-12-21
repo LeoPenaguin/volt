@@ -41,7 +41,7 @@ Modèle principal : `../pixelnul/web/eslint.config.js`, `.prettierrc.json`, `.pr
 Modèle : `../pixelnul/web/vite.config.ts` (bloc `test`) et `../pixelnul/web/playwright.config.ts`.
 
 - **Vitest en browser mode** (Chromium headless via `@vitest/browser-playwright`), `vitest-browser-svelte`, couverture v8 avec seuils à **100 %**.
-- **Playwright** pour l'e2e : projets `desktop` (Desktop Chrome) et `mobile` (Pixel 7 + un iPhone), `reducedMotion: 'reduce'`, `forbidOnly` en CI, traces conservées en cas d'échec, serveur de dev sur un port dédié aux tests.
+- **Playwright** pour l'e2e : projets `mobile` (Pixel 7) et `mobile-ios` (un iPhone), le second seul en local, `reducedMotion: 'reduce'`, `forbidOnly` en CI, traces conservées en cas d'échec, serveur de dev sur un port dédié aux tests.
 - **axe-core** (`@axe-core/playwright`) : un test d'accessibilité WCAG 2.2 AA.
 - Un premier test unitaire et un premier test e2e sur la page minimale.
 

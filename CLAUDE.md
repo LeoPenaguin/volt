@@ -78,7 +78,11 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 - **Couverture à 100 %** (instructions, branches, fonctions, lignes) ; les seuils font échouer le run sinon.
 - Tests unitaires dans un vrai Chromium headless (Vitest browser mode, `vitest-browser-svelte`) : vrai SVG, vrai canvas, focus réel, vrais styles de l'appli (`src/test/setup.ts`). Attention : `toBeVisible` y tient un élément à opacité nulle pour visible, tester `toHaveStyle({ opacity: '0' })`.
 - Svelte compile `{a} texte {b}` en branches que v8 voit non couvertes : écrire une seule expression, ``{`${a} texte ${b}`}``.
-- E2E Playwright avec mouvement réduit (`reducedMotion: 'reduce'`) pour être déterministes, sur deux projets : `desktop` et `mobile` (Pixel 7 et un iPhone). Un test d'accessibilité axe-core (WCAG 2.2 AA) sur l'accueil et une présentation.
+- E2E Playwright avec mouvement réduit (`reducedMotion: 'reduce'`) pour être déterministes, sur téléphone seulement : un Pixel 7 et un iPhone en CI, l'iPhone seul en local (`CI=1 pnpm test:e2e` lance les deux).
+- **L'e2e reste court** : il ne couvre que ce qui demande un vrai navigateur et plusieurs pages (navigation, adresses, défilement, focus entre les pages, accessibilité axe-core WCAG 2.2 AA). Le comportement d'un composant va en test unitaire.
+  - Un parcours par test : enchaîner les étapes d'un même parcours plutôt que recharger une page par vérification.
+  - Ce qui balaie tout le contenu (chaque notion tient à l'écran, chaque notion passe axe-core) tient en un seul test qui boucle, sur l'iPhone seul.
+  - Pendant le développement, ne lancer que la spec qui touche le changement (`pnpm exec playwright test e2e/sheet.spec.ts`) ; la suite entière tourne dans la CI.
 - Un test par comportement, nommé d'après le comportement, en anglais (`'opens the term card when a linked word is tapped'`).
 
 ## Règles de performance

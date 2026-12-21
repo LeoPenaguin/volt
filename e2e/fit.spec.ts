@@ -6,19 +6,21 @@ test.use({ viewport: { width: 360, height: 640 } })
 
 const ORDER = JSON.parse(readFileSync('src/lib/content/notions.json', 'utf8')) as string[]
 
-for (const slug of ORDER) {
-  test(`fits every scene of « ${slug} » on the smallest screen`, async ({ page }, { project }) => {
-    test.skip(project.name === 'desktop', 'phones only')
+// One sweep of the whole course, on the iPhone only: the screen size is set here, whatever the device.
+test('fits every scene of every notion on the smallest screen', async ({ page }, { project }) => {
+  test.skip(project.name !== 'mobile-ios', 'one phone is enough')
+  test.setTimeout(120_000)
+  const problems: string[] = []
+  for (const slug of ORDER) {
     await page.goto(`/notion/${slug}`)
     const sections = page.locator(`[data-notion="${slug}"] > section`)
     await expect(sections.first()).toBeAttached()
-    const problems: string[] = []
     for (let i = 0; i < (await sections.count()); i++) {
       problems.push(...(await sections.nth(i).evaluate(overflowsOf)))
     }
-    expect(problems).toEqual([])
-  })
-}
+  }
+  expect(problems).toEqual([])
+})
 
 // What sticks out of the screen in a scene, once scrolled to it with its notes open and its question answered: above the header, below the
 // bottom, past the sides. Runs in the page.
