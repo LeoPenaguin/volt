@@ -36,7 +36,7 @@ Chaque carte ouvre une présentation animée au scroll, dans une feuille qui mon
 
 ### Présentations en feuille
 
-- La présentation s'ouvre dans une feuille modale qui monte du bas et s'arrête sous le titre « Volt ». L'accueil reste dessous, assombri par un voile uni, à l'endroit où on l'avait laissé. La croix, Échap, le Retour du système ou un glissement vers le bas depuis le haut de la feuille la referment. Ouvrir l'adresse d'un cours affiche directement l'accueil avec la feuille ouverte.
+- La présentation s'ouvre dans une feuille modale qui monte du bas et s'arrête sous la marque (le logo et « Volt », en petit). L'accueil reste dessous, à l'endroit où on l'avait laissé, caché par un fond uni. La croix, Échap, le Retour du système ou un toucher au-dessus de la feuille la referment ; pas de glissement. Ouvrir l'adresse d'un cours affiche directement l'accueil avec la feuille ouverte.
 - Chaque scène fait la hauteur exacte de la feuille (`--scene-height` : l'écran moins le haut de l'accueil).
 - Pas de barre d'onglets ni de menu pendant la lecture : une fine barre de progression et un bouton discret pour sortir.
 - Marges `safe-area` pour l'encoche et la barre d'accueil.

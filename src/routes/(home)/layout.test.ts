@@ -7,13 +7,11 @@ import Layout from './+layout.svelte'
 import Page from './+page.svelte'
 
 const route = vi.hoisted(() => ({ id: '/(home)' }))
-const navigating = vi.hoisted(() => ({ type: null as string | null }))
-vi.mock('$app/state', () => ({ page: { route }, navigating }))
+vi.mock('$app/state', () => ({ page: { route } }))
 vi.mock('$app/navigation', () => ({ afterNavigate: vi.fn() }))
 
 beforeEach(() => {
   route.id = '/(home)'
-  navigating.type = null
 })
 
 const COURSE = '/(home)/notion/[slug]'
@@ -67,25 +65,11 @@ test('names the home page in the tab', async () => {
   expect(document.title).toBe('Accueil · Volt')
 })
 
-test('keeps the home page under a course, out of reach behind a flat veil, its title still above', async () => {
+test('keeps the home page under a course, out of reach', async () => {
   route.id = COURSE
   await renderHome()
   await expect.element(page.getByText('Course sheet')).toBeVisible()
   expect(document.querySelector('main')).toHaveAttribute('inert')
-  const veil = document.querySelector<HTMLElement>('main ~ [aria-hidden="true"]')!
-  expect(veil).toHaveTextContent('Volt')
-  expect(veil).toHaveStyle({ backgroundColor: 'rgba(10, 8, 6, 0.6)', backdropFilter: 'none', filter: 'none' })
-})
-
-test('fades the veil in as a course opens, and not when the page opens on one', async () => {
-  route.id = COURSE
-  const opened = await renderHome()
-  const veil = () => document.querySelector<HTMLElement>('main ~ [aria-hidden="true"]')!
-  expect(veil().getAnimations()).toHaveLength(0)
-  await opened.unmount()
-  navigating.type = 'link'
-  await renderHome()
-  expect(veil().getAnimations()).not.toHaveLength(0)
 })
 
 test('gives the focus back to the tile a course was opened from', async () => {

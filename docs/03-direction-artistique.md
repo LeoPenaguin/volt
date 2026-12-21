@@ -82,11 +82,13 @@ Chaque cours a trois couleurs, et seulement celles-là, sur tous ses écrans :
 Référence : 390 × 844. Marges de 28 px en haut, 24 px sur les côtés, 32 px en bas, 20 px entre les blocs ; resserrées sur un écran de moins de 700 px de haut (`--screen-top` et `--screen-bottom` dans `layout.css`).
 
 1. **La barre ondulée** (`src/lib/engine/WaveProgress.svelte`) : un fil qui ondule en sinusoïde régulière (des ondes toutes pareilles), plein jusqu'à la scène en cours, où une perle est posée. La perle glisse le long du fil en 0,4 s.
-2. **Le nom du cours et la position** : « La tension · 3 sur 9 », sans l'unité entre parenthèses. La croix « Fermer le cours » est sur la même ligne. Ni bouton Retour ni bouton Suivant : on avance en faisant défiler.
+2. **Le nom du cours et la position** : « La tension · 3 sur 9 », sans l'unité entre parenthèses. Dessous la barre ondulée, qui a à sa droite la croix « Fermer le cours » : un rond en couleur d'interface, la croix couleur du fond. Ni bouton Retour ni bouton Suivant : on avance en faisant défiler.
 3. **La scène**, centrée dans la place qui reste.
 4. **La carte de texte** : un galet en couleur d'interface, aux rayons inégaux (classe `frame`, voir `[data-flat] .frame`), texte couleur du fond. À l'intérieur, fond et interface échangent leurs rôles, donc tout ce qu'on y pose s'adapte seul. Sous un schéma, les légendes sont une pile de cartes : celles qui restent dépassent dessous, deux au plus, de 8 px chacune, plus pâles et sans texte, et plus aucune sur la dernière étape ; un petit compte en haut à droite (« 2/3 ») dit où l'on en est ; la carte lue part sur la gauche en 0,5 s. Avec `prefers-reduced-motion`, le changement est immédiat.
 
-**La feuille** (`src/lib/components/Sheet.svelte`) : le cours monte par-dessus l'accueil et s'arrête sous son titre, à 110 px environ du haut sur un écran de 844 px. Elle a des coins de 34 px en haut et aucun en bas, et son fond est celui du cours. En haut, une poignée de 40 × 5 px dans la couleur « à lire » de la barre ondulée, puis l'en-tête ci-dessus. Elle monte en 0,4 s (ease-in-out), dans le même temps que le voile `--veil` apparaît en fondu ; le titre « Volt » reste au-dessus du voile. Avec `prefers-reduced-motion`, un simple fondu. Aucun flou ni ombre : la couleur seule la sépare de l'accueil.
+**La marque** (`src/lib/components/Brand.svelte`) : le logo de l'appli en une couleur (la fleur couleur du texte, l'éclair découpé dedans), à gauche de « Volt ». En 32 px en haut de l'accueil, en 20 px au-dessus d'un cours.
+
+**La feuille** (`src/lib/components/Sheet.svelte`) : le cours monte par-dessus l'accueil et s'arrête sous la marque. Elle a des coins de 34 px en haut et aucun en bas, et son fond est celui du cours ; en haut, l'en-tête ci-dessus. Derrière, l'accueil est caché par un aplat de la couleur du fond qui apparaît en fondu, avec la marque en petit. La feuille monte en 0,4 s (ease-in-out), dans le même temps que ce fond. Avec `prefers-reduced-motion`, un simple fondu. Aucun flou ni ombre.
 
 **La page de titre** (`src/lib/blocks/Opening.svelte`) ouvre chaque cours : son numéro dans une fleur en couleur d'interface, son titre en 44 px, son résumé à même le fond. La même pour tous, sans schéma : rien n'est encore expliqué.
 
@@ -266,7 +268,6 @@ Source de vérité des jetons de la couche interface. L'appli est sombre partout
 | `--paper`        | `#121110`               | Papier : fond, presque noir légèrement chaud                                            |
 | `--surface`      | `#1c1b19`               | Cartes, fiches, champs : un cran plus clair que le papier                               |
 | `--line`         | encre à 16 % sur papier | Filets autour des cartes, des choix et des champs                                       |
-| `--veil`         | `rgb(10 8 6 / 0.6)`     | Voile uni sur l'accueil sous une feuille de cours, jamais flou                          |
 | `--highlight`    | `#ffe600`               | Jaune surligneur : mise en évidence, texte couleur papier dessus, jamais de texte jaune |
 | `--info`         | `#7aa2ff`               | Statut info                                                                             |
 | `--warning`      | `#f0a73c`               | Statut avertissement                                                                    |

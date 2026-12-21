@@ -131,14 +131,12 @@
   <header
     data-flat={current.notion.color}
     style={themeOf(current.notion)}
-    class="absolute inset-x-0 top-0 z-10 mx-auto flex touch-none max-w-xl flex-col gap-(--header-gap) pt-(--header-top) pr-[max(env(safe-area-inset-right),1.5rem)] pl-[max(env(safe-area-inset-left),1.5rem)] text-foreground"
+    class="absolute inset-x-0 top-0 z-10 mx-auto flex max-w-xl flex-col gap-(--header-gap) pt-(--header-top) pr-[max(env(safe-area-inset-right),1.5rem)] pl-[max(env(safe-area-inset-left),1.5rem)] text-foreground"
   >
-    <WaveProgress position={current.index + 1} total={current.notion.scenes.length} />
-    <div class="flex h-11 items-center justify-between gap-3 font-display text-[0.9375rem] font-bold">
-      <!-- Said already by the heading and the live region above. -->
-      <p aria-hidden="true">
-        {`${shortTitle} · ${String(current.index + 1)} sur ${String(current.notion.scenes.length)}`}
-      </p>
+    <div class="flex h-11 items-center gap-3">
+      <div class="min-w-0 flex-1">
+        <WaveProgress position={current.index + 1} total={current.notion.scenes.length} />
+      </div>
       <!-- A link until the page runs, so it leads home even before. -->
       <a
         href={resolve('/(home)')}
@@ -146,15 +144,19 @@
           event.preventDefault()
           onclose()
         }}
-        class="-mr-2.5 grid size-11 place-items-center rounded-full"
+        class="grid size-11 shrink-0 place-items-center rounded-full bg-foreground text-background"
         aria-label="Fermer le cours"
       >
-        <XIcon aria-hidden="true" strokeWidth={3} />
+        <XIcon aria-hidden="true" class="size-5" strokeWidth={3} />
       </a>
     </div>
+    <!-- Said already by the heading and the live region above. -->
+    <p aria-hidden="true" class="font-display text-[0.9375rem]/5 font-bold">
+      {`${shortTitle} · ${String(current.index + 1)} sur ${String(current.notion.scenes.length)}`}
+    </p>
   </header>
 
-  <div bind:this={container} class="relative h-full snap-y snap-mandatory overflow-y-auto overscroll-contain">
+  <div bind:this={container} class="relative h-full snap-y snap-mandatory overflow-y-auto overscroll-none">
     {#each shown as notion, position (notion.slug)}
       {@const next = nextOf(notion)}
       <!-- A notion with a colour of its own covers the dots with it. -->

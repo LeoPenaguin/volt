@@ -50,13 +50,9 @@ test('closes with the system Back', async ({ page }) => {
   await expectHomeWhereLeft(page, scrolled)
 })
 
-test('closes when its header is dragged down', async ({ page }) => {
-  const { sheet, scrolled } = await openFromThirdRow(page)
-  const box = (await sheet.locator('header').boundingBox())!
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-  await page.mouse.down()
-  await page.mouse.move(box.x + box.width / 2, box.y + 400, { steps: 10 })
-  await page.mouse.up()
+test('closes when the space above it is tapped', async ({ page }) => {
+  const { scrolled } = await openFromThirdRow(page)
+  await page.mouse.click(300, 10)
   await expectHomeWhereLeft(page, scrolled)
 })
 

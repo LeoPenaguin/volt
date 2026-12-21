@@ -17,7 +17,6 @@
   --line: color-mix(in oklab, var(--ink) 16%, var(--paper));
   --shade: oklch(0 0 0 / 0.7); /* shadows */
   --shape: color-mix(in oklab, var(--ink) 25%, var(--paper)); /* flat shapes behind a cut-out photo */
-  --veil: rgb(10 8 6 / 0.6); /* over the home page under a course sheet: flat, never blurred */
   --highlight: #ffe600; /* highlighter yellow: paper-coloured text on it (accent-foreground), never yellow text */
   --info: #7aa2ff; /* status colours: borders, icons and text on paper, always with an icon */
   --warning: #f0a73c;
@@ -28,11 +27,11 @@
   --light: var(--ink); /* what glows or flows in the drawings, and what is written over it */
   --dark: var(--paper);
 
-  /* The room a scene leaves to the header above it (waving bar, then name and way out) and to the bottom edge. */
+  /* The room a scene leaves to the header above it (waving bar and way out, then the name) and to the bottom edge. */
   --header-top: max(env(safe-area-inset-top), 1.75rem);
   --header-gap: 0.5rem;
-  --wave-height: calc((min(100vw, 36rem) - 3rem) * 24 / 342);
-  --screen-top: calc(var(--header-top) + var(--wave-height) + 2 * var(--header-gap) + 2.75rem);
+  --wave-height: calc((min(100vw, 36rem) - 3rem - 2.75rem - 0.75rem) * 24 / 342); /* beside the cross */
+  --screen-top: calc(var(--header-top) + 2.75rem + 1.25rem + 2 * var(--header-gap));
   --screen-bottom: max(env(safe-area-inset-bottom), 2rem);
   --scene-height: 100dvh;
 }
@@ -45,13 +44,14 @@
   }
 }
 
-/* A course opens in a sheet that leaves the home title above it (its top padding, its 2.75rem, its 1.5rem margin): the
-   scenes get the screen less that, and the header starts under the sheet's handle, the notch being above. */
+/* A course opens in a sheet that leaves the home title above it (its top padding, its 2rem shrunk to 1.25rem, 0.75rem
+   more): the scenes get the screen less that, and the header starts near the top of the sheet, the notch being
+   above. */
 [data-sheet] {
-  --sheet-top: calc(max(env(safe-area-inset-top), 2rem) + 4.25rem);
+  --sheet-top: calc(max(env(safe-area-inset-top), 2rem) + 2rem);
   --scene-height: calc(100dvh - var(--sheet-top));
   --header-top: 1.25rem;
-  --screen-top: calc(var(--header-top) + var(--wave-height) + 2 * var(--header-gap) + 2.75rem);
+  --screen-top: calc(var(--header-top) + 2.75rem + 1.25rem + 2 * var(--header-gap));
 }
 
 /* The home page under a sheet keeps still, where it was scrolled. */
@@ -122,7 +122,6 @@ html:has([data-sheet]) {
   --color-dark: var(--dark);
   --shadow-soft: 0 1px 0 0 color-mix(in oklab, var(--ink) 6%, transparent) inset, 0 16px 40px -16px var(--shade);
   --color-shape: var(--shape);
-  --color-veil: var(--veil);
   --color-highlight: var(--highlight);
   --color-info: var(--info);
   --color-warning: var(--warning);

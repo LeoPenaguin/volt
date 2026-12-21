@@ -4,6 +4,7 @@
   import { resolve } from '$app/paths'
   import { navigating } from '$app/state'
   import SceneBlock from '#lib/blocks/SceneBlock.svelte'
+  import Brand from '#lib/components/Brand.svelte'
   import Sheet from '#lib/components/Sheet.svelte'
   import { COURSE_NAME, SUBJECT_COLORS } from '#lib/content/course.ts'
   import type { Scene } from '#lib/content/schema.ts'
@@ -55,6 +56,14 @@
   data-sveltekit-reset={false}
   data-sveltekit-replacestate
 >
+  {#snippet above()}
+    <!-- Where the home page has its name, smaller. -->
+    <p
+      class="mx-auto max-w-3xl pt-[max(env(safe-area-inset-top),2rem)] pr-[max(env(safe-area-inset-right),1rem)] pl-[max(env(safe-area-inset-left),1rem)] text-foreground"
+    >
+      <span class="block px-4 font-display text-xl/5 font-bold sm:px-6"><Brand name={COURSE_NAME} /></span>
+    </p>
+  {/snippet}
   <Presentation
     notions={NOTIONS}
     start={data.notion.slug}
