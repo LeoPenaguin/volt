@@ -63,12 +63,50 @@
     },
     {
       "id": "why-alternating",
-      "type": "title",
-      "text": "Pourquoi de l'alternatif ? Les alternateurs des centrales le produisent en tournant, et sa [[tension]] se change facilement, ce qui permet de le transporter loin.",
-      "note": {
-        "label": "Le transformateur",
-        "text": "Un [[transformateur]] : deux bobines de fil autour d'un même noyau de fer. Il ne marche qu'en alternatif. C'est lui qui abaisse la tension des lignes avant les maisons."
-      }
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Pourquoi de l'alternatif ?",
+          "size": "xl"
+        },
+        {
+          "kind": "card",
+          "pieces": [
+            {
+              "kind": "text",
+              "text": "Les alternateurs des centrales le produisent en tournant."
+            },
+            {
+              "kind": "text",
+              "text": "Et sa [[tension]] se change facilement, ce qui permet de le transporter loin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transformer",
+      "type": "slide",
+      "pieces": [
+        {
+          "kind": "heading",
+          "text": "Ce qui change la tension : le [[transformateur]]"
+        },
+        {
+          "kind": "card",
+          "pieces": [
+            {
+              "kind": "text",
+              "text": "Deux bobines de fil autour d'un même noyau de fer. Il ne marche qu'en alternatif."
+            },
+            {
+              "kind": "text",
+              "text": "C'est lui qui abaisse la tension des lignes avant les maisons."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mains",

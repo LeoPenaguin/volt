@@ -18,12 +18,14 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "content:schema": "node scripts/contentSchema.ts && prettier --write src/lib/content/*.schema.json",
+    "mobile:icons": "capacitor-assets generate --ios --android && sips -Z 180 ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png --out static/apple-touch-icon.png",
     "mobile:sync": "vite build && cap sync",
     "mobile:ios": "pnpm mobile:sync && cap open ios",
     "mobile:android": "cap open android"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.2.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",

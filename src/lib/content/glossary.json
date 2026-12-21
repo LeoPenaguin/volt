@@ -238,7 +238,7 @@
       "definition": "Deux bobines de fil autour d'un noyau de fer, qui changent la tension d'un courant alternatif.",
       "explained": {
         "notion": "continu-alternatif",
-        "scene": "why-alternating"
+        "scene": "transformer"
       }
     },
     "secteur": {
