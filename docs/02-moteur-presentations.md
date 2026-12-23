@@ -28,12 +28,12 @@ Six types de scène existent : `title` (texte, formule repliée facultative, fon
 
 ### La carte de l'accueil
 
-- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre le numéro du cours dans une fleur, comme sa page de titre.
+- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre le numéro du cours sur la forme signature, comme sa page de titre.
 - Temps moyen : calculé depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrit à la main. Le temps compte 200 mots par minute, formules comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
 
 ### Un cours à part
 
-`"apart": true` sort une notion de la suite numérotée : sa carte prend les deux colonnes de la grille, avec un point d'interrogation dans la fleur à la place du numéro, et les autres cours ne la comptent pas. Elle garde sa place dans `notions.json` et dans le défilement. Seul « Pourquoi Volt ? » (`a-propos.json`) s'en sert.
+`"apart": true` sort une notion de la suite numérotée : sa carte prend les deux colonnes de la grille, avec un point d'interrogation sur la forme signature à la place du numéro, et les autres cours ne la comptent pas. Elle garde sa place dans `notions.json` et dans le défilement. Seul « Pourquoi Volt ? » (`a-propos.json`) s'en sert.
 
 ### Le schéma
 
@@ -65,6 +65,7 @@ Les identifiants et les clés sont en anglais (c'est du code), les textes affich
 - Une scène occupe exactement un écran, quel que soit son contenu : rien ne dépasse, ni sous la barre de progression, ni en bas, ni sur les côtés. Un contenu trop haut se réduit (`src/lib/fit.ts` : le texte principal descend jusqu'à la moitié de sa taille, les petits textes gardent la leur) ; une formule ouverte défile dans 40 % de l'écran au plus.
 - Un test e2e (`e2e/fit.spec.ts`) ouvre chaque scène de chaque notion sur le plus petit téléphone visé (360 × 640), notes ouvertes, et échoue si quelque chose dépasse : une scène trop chargée est à couper en deux.
 - Fin d'une notion : en bas de la dernière scène, dans son écran, une pastille « Cours suivant : … » nomme la notion qui suit, à ses couleurs. La toucher fait défiler en douceur jusqu'à elle (instantané en mouvement réduit) ; avant que la page tourne, c'est un simple lien. Chaque notion a le haut arrondi comme la feuille (`--sheet-radius`) : en passant de l'une à l'autre, la suivante monte comme une nouvelle carte, la précédente visible dans ses coins. Après la dernière notion, un écran de plus, aux couleurs de celle-ci : la fin pour l'instant, d'autres cours peut-être à venir, l'appel aux dons (`end` de `course.json`) et un bouton « Revenir à l'accueil », qui ferme comme la croix. La présentation le reçoit en snippet `end`.
+- Une pause entre deux notions : la page peut passer au moteur un snippet `pause` et la notion qu'il suit (`pauseAfter`). La notion d'avant s'arrondit alors en bas au lieu de passer sous la suivante, et la pause s'insère entre les deux, avec 12 px de marge, comme un arrêt de plus (aimanté au milieu de l'écran) ; la pastille « Cours suivant » s'arrête d'abord sur elle. Elle ne sert qu'à l'appel aux dons, une fois par jour au plus, après la notion ouverte (dessous : rien ne bouge à l'écran). Le moteur n'en sait rien de plus.
 - Les identifiants de scène sont uniques sur l'ensemble des notions, puisqu'elles partagent une page (vérifié par le test d'intégrité).
 - Une scène qui pose ses propres arrêts (les étapes d'un schéma) n'en est pas un elle-même : WebKit laisse s'arrêter n'importe où dans une zone d'arrêt plus haute que l'écran, donc entre deux étapes.
 - Derrière les scènes, une trame de points (`src/lib/engine/DotField.svelte`) prend le fond de la scène courante : `backdrop` dans la description d'une scène titre ou calculette. Sans `backdrop`, le papier de la page.

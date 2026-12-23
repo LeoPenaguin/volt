@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte'
   import { prefersReducedMotion } from 'svelte/motion'
   import { afterNavigate, goto } from '$app/navigation'
   import { resolve } from '$app/paths'
@@ -7,10 +8,12 @@
   import SceneBlock from '#lib/blocks/SceneBlock.svelte'
   import Screen from '#lib/blocks/Screen.svelte'
   import Brand from '#lib/components/Brand.svelte'
+  import DonationCard from '#lib/components/DonationCard.svelte'
   import Sheet from '#lib/components/Sheet.svelte'
   import { COURSE_END, COURSE_NAME, SUBJECT_COLORS } from '#lib/content/course.ts'
   import type { Scene } from '#lib/content/schema.ts'
   import { NOTIONS, type Notion } from '#lib/content/notions.ts'
+  import { cardDue, DONATIONS_ENABLED } from '#lib/donation.ts'
   import Presentation from '#lib/engine/Presentation.svelte'
   import { themeOf } from '#lib/theme.ts'
   import type { PageProps } from './$types'
@@ -26,6 +29,12 @@
     const address = resolve('/(home)/notion/[slug]', { slug: notion.slug })
     if (location.pathname !== address) void goto(address, { state: {}, shallow: true, replace: true })
   }
+
+  // The call for donations, once a day at most, after the notion opened: below it, so nothing on screen moves.
+  let pauseAfter = $state<string>()
+  onMount(() => {
+    if (DONATIONS_ENABLED && cardDue()) pauseAfter = data.notion.slug
+  })
 
   // Brought up by a navigation, it rises; the page opening on it finds it drawn already.
   const rise = navigating.type !== null
@@ -72,7 +81,11 @@
     onnotion={show}
     onclose={close}
     subjectColors={SUBJECT_COLORS}
+    {pauseAfter}
   >
+    {#snippet pause()}
+      <DonationCard />
+    {/snippet}
     {#snippet scene(item: Scene)}
       <SceneBlock scene={item} />
     {/snippet}

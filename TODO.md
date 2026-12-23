@@ -6,7 +6,6 @@ Les raccourcis assumés du code portent un commentaire `ponytail:` (`grep -rn "p
 
 ## À décider avec le propriétaire
 
-- [ ] **Hébergement** du site statique et déploiement automatique depuis les releases.
 - [ ] **Budget de performance** automatisé (Lighthouse CI ou équivalent).
 - [ ] **`FUNDING.yml`** quand le lien de dons existera.
 - [ ] **Identifiant de l'app** (`appId` dans `capacitor.config.ts`, provisoirement `org.volt.app`) : à fixer avant la première publication sur les stores, il ne change plus ensuite.

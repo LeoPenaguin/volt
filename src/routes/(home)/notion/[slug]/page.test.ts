@@ -106,3 +106,22 @@ test('ends the last course with a word on what comes next, and a button home', a
   await page.getByRole('button', { name: 'Revenir à l’accueil' }).click()
   expect(goto).toHaveBeenCalledWith('/', { replace: true, reset: false })
 })
+
+test('stops between two courses on the call for donations once a day at most', async () => {
+  localStorage.clear()
+  const props = { data: { notion: findNotion('introduction')! }, params: { slug: 'introduction' } }
+  const { unmount } = await render(Page, { props })
+  const card = page.getByText('Volt est gratuit et sans publicité. Il vit des dons.')
+  await expect.element(card).toBeInTheDocument()
+  expect(document.querySelector('[data-notion="introduction"] + [data-pause]')).not.toBeNull()
+  card.element().scrollIntoView({ block: 'center' })
+  await vi.waitFor(() => {
+    expect(localStorage.length).toBe(1)
+  })
+  await unmount()
+  await render(Page, { props })
+  await vi.waitFor(() => {
+    expect(document.querySelector('[data-notion="electricite"]')).not.toBeNull()
+  })
+  expect(card.query()).toBeNull()
+})

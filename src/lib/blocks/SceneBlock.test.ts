@@ -4,10 +4,11 @@ import { expect, test } from 'vitest'
 import SceneBlock from './SceneBlock.svelte'
 
 test('renders the title page of a notion with its number, title and summary', async () => {
-  await render(SceneBlock, {
+  const { container } = await render(SceneBlock, {
     props: { scene: { id: 'one-opening', type: 'opening', number: 4, title: 'La tension', summary: 'Ce qui pousse.' } },
   })
-  await expect.element(page.getByRole('img', { name: 'Cours 4' })).toBeVisible()
+  // Decorative: the title says which course it is.
+  expect(container.querySelector('[aria-hidden="true"] text')).toHaveTextContent('4')
   await expect.element(page.getByText('La tension')).toBeVisible()
   await expect.element(page.getByText('Ce qui pousse.')).toBeVisible()
 })
@@ -16,7 +17,7 @@ test('renders the title page of a notion that stands apart without a number', as
   const scene = { id: 'one-opening', type: 'opening', title: 'Pourquoi ?', summary: 'Une raison.' } as const
   const { container } = await render(SceneBlock, { props: { scene } })
   await expect.element(page.getByText('Pourquoi ?')).toBeVisible()
-  expect(container.querySelector('svg[aria-hidden="true"]')).toHaveTextContent('?')
+  expect(container.querySelector('[aria-hidden="true"] text')).toHaveTextContent('?')
 })
 
 test('renders a title scene as text', async () => {

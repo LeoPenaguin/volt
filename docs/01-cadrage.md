@@ -113,8 +113,10 @@ Les notions intègrent des mini-ateliers : un petit plateau où l'on manipule un
 
 L'application se présente comme une association et vit des dons, sur le modèle de Medito.
 
-- Sur le site : un outil de dons (type HelloAsso).
-- Dans l'appli iOS : Apple n'autorise la collecte de dons dans l'appli qu'aux associations approuvées, avec Apple Pay. Tant que ce n'est pas le cas, le bouton de don ouvre la page du site dans le navigateur.
+- L'appli n'existe que sur iOS et Android, pas en site web.
+- Les dons passent par la page Ko-fi de Volt (`DONATION_URL` dans `src/lib/donation.ts`), ouverte dans le navigateur du système, jamais dans l'appli. Un don ne débloque rien : ni contenu, ni badge, ni fonction.
+- Les stores encadrent les liens de don : Google Play n'accepte un lien externe que si la somme revient entièrement au créateur et ne donne accès à rien de numérique ; l'App Store a ses propres règles. Un réglage par plateforme, `DONATIONS_ENABLED`, coupe les trois emplacements d'un coup ; il est activé sur iOS et sur Android.
+- Trois emplacements, jamais pendant qu'on apprend : une pilule à côté du nom sur l'accueil, un bandeau après la deuxième rangée de tuiles (masquable 30 jours), une carte entre deux cours (une fois par jour au plus). Détails dans « Les appels aux dons » de la direction artistique et dans le moteur.
 
 ## Hors MVP
 

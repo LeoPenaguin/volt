@@ -28,10 +28,10 @@ body:
     validations:
       required: true
   - type: input
-    id: browser
+    id: device
     attributes:
-      label: Navigateur ou application
-      placeholder: Chrome, Firefox, Safari, appli iOS, appli Android…
+      label: Appareil et système
+      placeholder: iPhone 16 sous iOS 27, Pixel 7 sous Android 16…
     validations:
       required: true
   - type: textarea

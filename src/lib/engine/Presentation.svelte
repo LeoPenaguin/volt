@@ -2,7 +2,8 @@
      so moving to the next or the previous notion is just one more scroll, like between scenes. Above, how far the
      notion on screen is read, and a cross to close. After the last notion, one more screen: the `end` snippet.
      Knows nothing about blocks: the caller renders each scene through the `scene` snippet. Behind the scenes, the grid
-     of dots takes the backdrop of the scene on screen, and ripples where the reader taps. -->
+     of dots takes the backdrop of the scene on screen, and ripples where the reader taps. Between the notion `pauseAfter`
+     names and the next one, the `pause` snippet may stop the reader on a card of its own. -->
 <script
   lang="ts"
   generics="TScene extends { id: string; backdrop?: Backdrop }, TNotion extends { slug: string; title: string; color?: string; tone?: 'bright' | 'deep'; accent?: string; light?: string; scenes: TScene[] }"
@@ -22,6 +23,8 @@
   // start: the notion the address names; onnotion: another notion now fills the screen; onclose: the cross is pressed;
   // subjectColors: the colours of the subjects backdrops name, as the course gives them.
   type Props = {
+    pause?: Snippet
+    pauseAfter?: string
     notions: TNotion[]
     start: string
     scene: Snippet<[TScene]>
@@ -31,7 +34,7 @@
     subjectColors: Record<string, string>
   }
 
-  let { notions, start, scene, end, onnotion, onclose, subjectColors }: Props = $props()
+  let { notions, start, scene, end, onnotion, onclose, subjectColors, pause, pauseAfter }: Props = $props()
   // The prerendered page holds the start notion only, so it opens there; the others join once the page runs.
   let mounted = $state(false)
   const shown = $derived(mounted ? notions : notions.filter(({ slug }) => slug === start))
@@ -59,6 +62,12 @@
     // Instant: the scroller glides only for the way to the next notion.
     if (named) named.scrollIntoView({ behavior: 'instant' })
     else scroller.scrollTo({ top: block.offsetTop + inside, behavior: 'instant' })
+  }
+
+  // On the way to the next notion, the pause stops the reader first, when there is one: it follows its notion.
+  function goOn(scroller: HTMLElement, position: number) {
+    const following = blocksOf(scroller)[position].nextElementSibling as HTMLElement
+    following.scrollIntoView({ block: following.dataset.pause === undefined ? 'start' : 'center' })
   }
 
   // Read from the page each time rather than bound: always in order, never emptied while the page is torn down.
@@ -161,6 +170,7 @@
   >
     {#each shown as notion, position (notion.slug)}
       {@const next = nextOf(notion)}
+      {@const paused = next && pause && notion.slug === pauseAfter}
       <!-- A notion with a colour of its own covers the dots with it. Rounded at the top like the sheet: each one but
            the last runs on under the next by a radius, its colour showing in the corners. -->
       <div
@@ -169,7 +179,8 @@
         style={themeOf(notion)}
         class={[
           'rounded-t-(--sheet-radius) text-foreground data-flat:bg-background',
-          next && '-mb-(--sheet-radius) pb-(--sheet-radius)',
+          paused && 'rounded-b-(--sheet-radius)',
+          next && !paused && '-mb-(--sheet-radius) pb-(--sheet-radius)',
         ]}
       >
         {#each notion.scenes as item, index (item.id)}
@@ -192,7 +203,7 @@
                   href={resolve('/(home)/notion/[slug]', { slug: next.slug })}
                   onclick={(event) => {
                     event.preventDefault()
-                    blocksOf(container)[position + 1].scrollIntoView()
+                    goOn(container, position)
                   }}
                   data-flat={next.color}
                   style={themeOf(next)}
@@ -209,6 +220,10 @@
           <section data-end class="h-(--scene-height) snap-start snap-always">{@render end()}</section>
         {/if}
       </div>
+      {#if paused}
+        <!-- Rounded at the bottom, the notion before shows above; the next one, rounded at the top, below. -->
+        <div data-pause class="snap-center snap-always p-3">{@render pause()}</div>
+      {/if}
     {/each}
   </div>
 </div>

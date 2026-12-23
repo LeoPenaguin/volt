@@ -1,6 +1,6 @@
 # Volt
 
-L'électricité et l'électronique expliquées à partir de zéro, en présentations animées au scroll. Application web et mobile, projet associatif financé par les dons. Nom provisoire.
+L'électricité et l'électronique expliquées à partir de zéro, en présentations animées au scroll. Application mobile (iOS et Android), projet associatif financé par les dons. Nom provisoire.
 
 ## Lancer le projet
 

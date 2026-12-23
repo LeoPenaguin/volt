@@ -2,7 +2,7 @@
 <script lang="ts">
   import { IMAGES } from '#lib/content/images.ts'
   import type { PosterImage } from '#lib/content/schema.ts'
-  import { FLOWER } from './flower.ts'
+  import { BURST } from './burst.ts'
 
   let { image, on }: { image: PosterImage; on: boolean } = $props()
 </script>
@@ -10,7 +10,7 @@
 <div class="relative min-h-24 flex-1" class:on>
   <svg viewBox="0 0 200 200" aria-hidden="true" class="pop absolute inset-0 size-full fill-shape">
     {#if image.shape === 'burst'}
-      <path d={FLOWER} />
+      <path d={BURST} />
     {:else if image.shape === 'slab'}
       <path
         d="M52 14 H140 C176 12 190 34 186 68 L182 140 C182 176 162 190 128 188 H60 C26 190 12 166 14 132 L18 56 C20 28 30 14 52 14 Z"

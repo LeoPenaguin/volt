@@ -86,13 +86,13 @@ Référence : 390 × 844. Marges de 28 px en haut, 24 px sur les côtés, 32 px 
 3. **La scène**, centrée dans la place qui reste.
 4. **La carte de texte** : un galet en couleur d'interface, aux rayons inégaux (classe `frame`, voir `[data-flat] .frame`), texte couleur du fond. À l'intérieur, fond et interface échangent leurs rôles, donc tout ce qu'on y pose s'adapte seul. Sous un schéma, les légendes sont une pile de cartes : celles qui restent dépassent dessous, deux au plus, de 8 px chacune, plus pâles et sans texte, et plus aucune sur la dernière étape ; un petit compte en haut à droite (« 2/3 ») dit où l'on en est ; la carte lue part sur la gauche en 0,5 s. Avec `prefers-reduced-motion`, le changement est immédiat.
 
-**La marque** (`src/lib/components/Brand.svelte`) : le logo de l'appli en une couleur (la fleur couleur du texte, l'éclair découpé dedans), à gauche de « Volt ». En 32 px en haut de l'accueil, en 20 px au-dessus d'un cours.
+**La marque** (`src/lib/components/Brand.svelte`) : le logo de l'appli : la forme signature seule, couleur du texte, sans éclair (sa marche en tient lieu), à gauche de « Volt ». En 32 px en haut de l'accueil, en 20 px au-dessus d'un cours.
 
 **La feuille** (`src/lib/components/Sheet.svelte`) : le cours monte par-dessus l'accueil et s'arrête sous la marque. Elle a des coins de 34 px en haut et aucun en bas, et son fond est celui du cours ; en haut, l'en-tête ci-dessus. Derrière, l'accueil est caché par un aplat de la couleur du fond qui apparaît en fondu, avec la marque en petit. La feuille monte en 0,4 s (ease-in-out), dans le même temps que ce fond. Avec `prefers-reduced-motion`, un simple fondu. Aucun flou ni ombre.
 
-**La page de titre** (`src/lib/blocks/Opening.svelte`) ouvre chaque cours : son numéro dans une fleur en couleur d'interface, son titre en 44 px, son résumé à même le fond. La même pour tous, sans schéma : rien n'est encore expliqué.
+**La page de titre** (`src/lib/blocks/Opening.svelte`) ouvre chaque cours : son numéro sur la forme signature en couleur d'interface, qui monte à l'ouverture du cours, son titre en 44 px, son résumé à même le fond. La même pour tous, sans schéma : rien n'est encore expliqué.
 
-**L'accueil** : une grille de deux colonnes à toutes les tailles d'écran, sauf la carte du cours à part, tout en haut, qui prend les deux : la fleur à gauche, le texte à droite. Chaque carte est un galet (classe `pebble`) aux couleurs de son cours, fond et interface dans le même sens que ses écrans ; autour, le fond sombre de l'appli et son encre claire. Les titres de page font 44 px, comme celui d'un cours, alignés sur le texte des cartes.
+**L'accueil** : une grille de deux colonnes à toutes les tailles d'écran, sauf la carte du cours à part, tout en haut, qui prend les deux : la forme signature à gauche, le texte à droite. Chaque carte est un galet (classe `pebble`) aux couleurs de son cours, fond et interface dans le même sens que ses écrans ; autour, le fond sombre de l'appli et son encre claire. Les titres de page font 44 px, comme celui d'un cours, alignés sur le texte des cartes.
 
 **Le lexique** : une liste dense et sobre, sans carte ni couleur de cours. Un mot, sa définition en petit, une flèche vers la scène qui l'explique, et un filet fin entre les mots.
 
@@ -116,13 +116,23 @@ Photos des affiches (`src/lib/content/images/`), toutes en CC0 sur Wikimedia Com
 
 Une photo par cours suffit, sur sa première affiche, et seulement pour montrer un objet précis. Chacune est détourée, passée (couleurs adoucies, grain) et bordée de papier crème déchiré, dans un fichier WebP de 800 px au plus.
 
+## La forme signature
+
+Le décalage : deux moitiés arrondies posées côte à côte, la droite plus haute que la gauche. C'est l'image de la tension, une différence de hauteur entre deux points. Jamais retournée ni inclinée : la moitié droite est toujours la plus haute.
+
+- Le tracé est dans `src/lib/voltShape.ts` (`VOLT_SHAPE`, dans une zone de 100 × 100), dessiné par un seul composant, `src/lib/components/VoltShape.svelte` : taille, couleur, et au centre (50, 50) un contenu facultatif.
+- Chiffres et « ? » : Space Grotesk 700, taille 41 dans la zone de 100, ligne de base à y = 64,4. « 10 » à « 13 » tiennent dans la forme (vérifié par un test).
+- Où elle sert : le logo (seule, couleur du texte), le numéro de cours sur la page de titre et sur les tuiles de l'accueil, le « ? » de « Pourquoi Volt ? », les encadrés de don (le cœur crème dans la forme rouge, 46 px). Décorative partout (`aria-hidden`) : le texte à côté dit le cours et sa place.
+- Sur la page de titre, la première fois qu'elle passe à l'écran, elle part d'un carré arrondi (les deux moitiés à égalité, `offsetPath(0)`) et la droite monte pendant que la gauche descend, jusqu'à la forme finale (`offsetPath(26)`) : une seule fois, en 0,5 s, ease-in-out ; le chiffre ne bouge pas. L'attribut `d` change à chaque image (`requestAnimationFrame`), car Safari n'anime pas `d` en CSS : une exception à « `transform` et `opacity` seulement », pour un seul petit tracé. Sous `prefers-reduced-motion`, la forme finale d'emblée.
+- La fleur à huit lobes ne reste que derrière les photos des affiches (forme `burst`, `src/lib/blocks/burst.ts`), avec `circle` et `slab`.
+
 ## L'icône
 
-L'éclair dans la fleur des pages de titre, aux couleurs de la tension : la fleur `#ff5a1f`, l'éclair et le fond `#2d0c00`. Une seule forme, lisible jusqu'à 16 px.
+La forme signature seule, crème `#f3ece0` sur un fond presque noir `#111010`, sans éclair. Une seule forme, lisible jusqu'à 16 px. Elle occupe 60 % de l'icône, et un peu moins (51 %) sur la couche avant d'Android, pour rester dans la zone que le téléphone ne découpe pas.
 
-- Les sources sont dans `assets/`, en SVG : `icon-only.svg` (iOS et icône Android classique), `icon-foreground.svg` et `icon-background.svg` (les deux couches de l'icône adaptative d'Android, que le téléphone découpe en cercle ou en carré arrondi : le dessin reste au milieu).
+- Les sources sont dans `assets/`, en SVG : `icon-only.svg` (iOS et icône Android classique), `icon-foreground.svg` et `icon-background.svg` (les deux couches de l'icône adaptative d'Android, que le téléphone découpe en cercle ou en carré arrondi : le dessin reste au milieu). Après `pnpm mobile:icons`, garder seulement les images : l'outil réécrit aussi `AndroidManifest.xml` (il en retire le `meta-data` du FileProvider) et `Contents.json`.
 - `pnpm mobile:icons` en tire toutes les tailles avec `@capacitor/assets`, plus `static/apple-touch-icon.png` (un site ajouté à l'écran d'accueil d'un iPhone). Commande pour macOS (`sips`).
-- Le favicon du site, `src/lib/assets/favicon.svg`, est le même dessin aux coins arrondis, à reprendre à la main s'il change.
+- Le favicon (l'onglet du serveur de dev), `src/lib/assets/favicon.svg`, est le même dessin aux coins arrondis, à reprendre à la main s'il change.
 
 ## Le style visuel
 
@@ -235,12 +245,12 @@ Des formes rondes et épaisses, en trois couleurs, dans une zone de 400 × 440. 
 ### Mouvement et performance
 
 - **Aucun filtre** (`<filter>`, `filter`) : WebKit, le moteur de tous les navigateurs de l'iPhone, figeait l'écran de 0,7 à 1,9 s à chaque changement d'étape. Ce qui s'allume ou chauffe est un dégradé radial dont l'opacité change.
-- `transform` et `opacity` seulement, avec une exception : les perles, un seul tracé pointillé dont le décalage avance (`stroke-dashoffset`), bien plus léger qu'un élément par perle. Si un Android milieu de gamme perd des images, leur donner un calque à part.
+- `transform` et `opacity` seulement, avec deux exceptions : la montée de la forme signature (voir plus haut) et les perles, un seul tracé pointillé dont le décalage avance (`stroke-dashoffset`), bien plus léger qu'un élément par perle. Si un Android milieu de gamme perd des images, leur donner un calque à part.
 - Boucles en pause hors écran ; en mouvement réduit, l'image finale de chaque étape, fixe.
 
 ## Les vibrations
 
-Comme la trame, une vibration a un sens, toujours le même, et reste rare pour garder sa valeur. Seulement dans les apps (`@capacitor/haptics`, `src/lib/haptics.ts`) : sur le web, l'iPhone ne vibre pas et Android ne distingue pas assez les vibrations. Le réglage « vibrations » du téléphone s'applique.
+Comme la trame, une vibration a un sens, toujours le même, et reste rare pour garder sa valeur. Seulement dans les apps (`@capacitor/haptics`, `src/lib/haptics.ts`) : dans le navigateur du serveur de dev, l'iPhone ne vibre pas et Android ne distingue pas assez les vibrations. Le réglage « vibrations » du téléphone s'applique.
 
 | Vibration (`feel`) | Ressenti              | Quand                                                                                                        |
 | ------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -274,6 +284,8 @@ Source de vérité des jetons de la couche interface. L'appli est sombre partout
 | `--border-width` | `1px`                   | Épaisseur des filets                                                                    |
 | `--radius`       | `1rem`                  | Coins des cartes                                                                        |
 
+Les appels aux dons ont trois couleurs à eux, qu'aucun cours ne porte : `--donation-paper` (`#f5ead9`, crème), `--donation-ink` (`#2a1a0b`, brun) et `--donation-red` (`#c8102e`, rouge). Classes `bg-donation-paper`, `text-donation-ink`, `bg-donation-red`…
+
 - Les couleurs de statut passent le contraste AA en texte sur le papier. Elles s'utilisent en bordure, icône ou texte, toujours avec une icône.
 - Classes Tailwind : `frame` (filet arrondi d'une carte), `shadow-soft` (ombre diffuse), `bg-card` (surface), `bg-highlight` (toujours avec `text-accent-foreground`, le texte sombre), `text-info`, `border-warning`, `text-error`. Un mot surligné s'écrit `<mark>`.
 - Boutons et choix : en pilule (`rounded-full`) ou arrondis (`rounded-xl`), avec un filet. L'action principale est jaune ; les autres ont un filet qui s'éclaircit au survol. Un choix coché prend un filet jaune et un fond jaune très léger. À l'appui, l'élément rétrécit à peine (`active:scale-[0.98]`).
@@ -286,6 +298,17 @@ Source de vérité des jetons de la couche interface. L'appli est sombre partout
 - **Titres et textes de scène** : Space Grotesk (classe `font-display`).
 - **Texte courant** : Inter (police par défaut).
 - Les deux sont embarquées (`@fontsource-variable`), pour fonctionner hors ligne dans l'appli.
+
+## Les appels aux dons
+
+Une identité à eux, sobre : des faits, sans culpabiliser ni insister. Composants dans `src/lib/components/Donation*.svelte`, logique dans `src/lib/donation.ts`.
+
+- Le rouge `#c8102e` ne sert qu'aux dons, nulle part ailleurs dans l'appli : le cœur et les boutons. Rouge sur crème et crème sur rouge : 4,95:1.
+- Le cœur est plein (`DonationIcon`), décoratif. Sur le bandeau et la carte, il est posé en crème au centre de la forme signature, rouge, en 46 px.
+- La pilule « Faire un don » (Space Grotesk 700, 44 px de haut au moins) : crème, texte brun et cœur rouge sur l'accueil ; rouge, texte et cœur crème sur le bandeau et la carte. Nom accessible : « Faire un don (ouvre Ko-fi dans le navigateur) ».
+- Le bandeau de l'accueil, crème, en galet comme les tuiles, sur toute la largeur de la grille après la deuxième rangée, un quart de l'écran au plus : « Volt est gratuit et sans publicité. Il tient grâce aux dons de celles et ceux qui l'utilisent. » Une croix « Masquer l'appel aux dons » le cache 30 jours.
+- La carte entre deux cours, crème, en galet : « Volt est gratuit et sans publicité. Il vit des dons. »
+- Ni filtre ni ombre floue, comme partout.
 
 ## Le mouvement
 
