@@ -21,6 +21,11 @@
   --info: #7aa2ff; /* status colours: borders, icons and text on paper, always with an icon */
   --warning: #f0a73c;
   --error: #ff6b6b;
+  /* The calls for donations, in colours of their own that no course wears; the red nowhere else. Red on cream and
+     cream on red: 4.95:1. */
+  --donation-paper: #f5ead9;
+  --donation-ink: #2a1a0b;
+  --donation-red: #c8102e;
   --border-width: 1px;
   --radius: 1rem;
   --display: 'Space Grotesk Variable', sans-serif; /* titles */
@@ -120,6 +125,9 @@ html:has([data-sheet]) {
   --font-sans: 'Inter Variable', sans-serif;
   --font-display: var(--display);
   --color-light: var(--light);
+  --color-donation-paper: var(--donation-paper);
+  --color-donation-ink: var(--donation-ink);
+  --color-donation-red: var(--donation-red);
   --color-dark: var(--dark);
   --shadow-soft: 0 1px 0 0 color-mix(in oklab, var(--ink) 6%, transparent) inset, 0 16px 40px -16px var(--shade);
   --color-shape: var(--shape);

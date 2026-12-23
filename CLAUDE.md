@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Volt : application web et mobile qui explique l'électricité et l'électronique à partir de zéro, sous forme de présentations animées au scroll. Projet associatif, financé par les dons. Nom provisoire.
+Volt : application mobile (iOS et Android) qui explique l'électricité et l'électronique à partir de zéro, sous forme de présentations animées au scroll. Projet associatif, financé par les dons. Nom provisoire.
 
 Ce fichier dit comment travailler sur le code. Le produit est décrit dans [docs/](docs/README.md). Avant toute tâche, lis les documents qui la concernent. Si une demande contredit ces documents, signale-le avant de coder. Quand une décision change, mets à jour le document concerné dans la même tâche.
 
@@ -12,7 +12,7 @@ Ce fichier dit comment travailler sur le code. Le produit est décrit dans [docs
 - **Svelte 5 uniquement, syntaxe runes** (`$state`, `$derived`, `$effect`, `$props`, snippets). Jamais d'ancienne syntaxe Svelte 4 (`export let`, `$:`, `<slot />`, stores pour l'état local).
 - Tailwind CSS v4.
 - Composants d'interface : shadcn-svelte (sur Bits UI), ajoutés par sa CLI dans `src/lib/components/ui/`, puis possédés et restylés avec les jetons de l'appli sans casser l'accessibilité de Bits UI.
-- Capacitor pour les builds iOS et Android. Le même build statique sert le site web. Vibrations par `@capacitor/haptics`, toujours à travers `#lib/haptics.ts`.
+- Capacitor pour les builds iOS et Android, seules cibles : le build statique est embarqué dans les apps, le navigateur ne sert qu'au serveur de dev et aux tests. Vibrations par `@capacitor/haptics`, toujours à travers `#lib/haptics.ts`.
 - GSAP + ScrollTrigger pour les animations au scroll. SVG pour les schémas ; canvas seulement quand beaucoup d'éléments bougent en même temps : 2D natif d'abord (la trame de fond), PixiJS ou Konva si ça ne suffit plus.
 
 ## Organisation du code (cible)

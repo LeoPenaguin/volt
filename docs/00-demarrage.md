@@ -22,7 +22,7 @@ Les versions des outils ne sont pas figées ici : prendre les dernières version
 - Alias `#lib` (imports Node `package.json#imports` ; SvelteKit 3 a retiré `$lib`) ; arborescence cible de `CLAUDE.md` créée au fur et à mesure, pas de dossiers vides.
 - Une page d'accueil minimale qui affiche « Volt », pour valider la chaîne.
 
-**Vérification :** `pnpm dev` affiche la page ; `pnpm build` produit un site statique.
+**Vérification :** `pnpm dev` affiche la page ; `pnpm build` produit le build statique que les apps embarquent.
 
 ## 3. Qualité du code
 
@@ -81,7 +81,7 @@ Modèle : `../pixelnul/.vscode/`.
 
 ## 8. Mobile (Capacitor)
 
-Après que le web tourne, pas avant.
+Après que l'appli tourne dans le navigateur du serveur de dev, pas avant.
 
 - Capacitor initialisé sur le dossier de build statique, projets `ios/` et `android/` versionnés.
 - Scripts pour synchroniser et ouvrir les projets natifs.
@@ -98,4 +98,3 @@ Après que le web tourne, pas avant.
 ## À proposer au propriétaire, sans l'installer d'office
 
 - Budget de performance automatisé (Lighthouse CI ou équivalent).
-- Hébergement du site statique et déploiement automatique depuis les releases.

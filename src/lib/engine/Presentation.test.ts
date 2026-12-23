@@ -309,3 +309,46 @@ test('feels the end of a notion once, until it is left', async () => {
   sectionOf(screen.container, 'third').scrollIntoView()
   await expect.poll(doneCount).toBe(2)
 })
+
+const pause = createRawSnippet(() => ({ render: () => '<p style="height: 200px">The pause</p>' }))
+
+async function renderPaused() {
+  const screen = await render(Presentation, {
+    props: {
+      notions: NOTIONS,
+      start: 'one',
+      scene,
+      end,
+      onnotion: vi.fn(),
+      onclose: vi.fn(),
+      subjectColors: SUBJECT_COLORS,
+      pause,
+      pauseAfter: 'one',
+    },
+  })
+  screen.container.style.setProperty('--sheet-radius', '34px')
+  await expect.element(page.getByText('fourth scene')).toBeInTheDocument()
+  const card = screen.container.querySelector<HTMLElement>('[data-pause]')!
+  return { screen, card, main: card.parentElement! }
+}
+
+test('stops the reader on the pause between two notions, rounded on each side', async () => {
+  const { screen, card } = await renderPaused()
+  const notion = (slug: string) => screen.container.querySelector<HTMLElement>(`[data-notion="${slug}"]`)!
+  expect(notion('one').nextElementSibling).toBe(card)
+  expect(card.textContent).toBe('The pause')
+  expect(notion('one')).toHaveStyle({ borderBottomLeftRadius: '34px', marginBottom: '0px', paddingBottom: '0px' })
+  expect(notion('two')).toHaveStyle({ borderTopLeftRadius: '34px' })
+  expect(card).toHaveStyle({ padding: '12px', scrollSnapAlign: 'center', scrollSnapStop: 'always' })
+})
+
+test('glides to the pause, in the middle of the screen, when the next notion is pressed', async () => {
+  const { screen, card, main } = await renderPaused()
+  sectionOf(screen.container, 'third').scrollIntoView()
+  await page.getByRole('link', { name: 'Cours suivant : Notion two' }).click()
+  await vi.waitFor(() => {
+    const { top, height } = card.getBoundingClientRect()
+    const middle = main.getBoundingClientRect().top + main.clientHeight / 2
+    expect(Math.abs(top + height / 2 - middle)).toBeLessThanOrEqual(1)
+  })
+})

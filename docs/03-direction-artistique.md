@@ -122,7 +122,7 @@ L'éclair dans la fleur des pages de titre, aux couleurs de la tension : la fleu
 
 - Les sources sont dans `assets/`, en SVG : `icon-only.svg` (iOS et icône Android classique), `icon-foreground.svg` et `icon-background.svg` (les deux couches de l'icône adaptative d'Android, que le téléphone découpe en cercle ou en carré arrondi : le dessin reste au milieu).
 - `pnpm mobile:icons` en tire toutes les tailles avec `@capacitor/assets`, plus `static/apple-touch-icon.png` (un site ajouté à l'écran d'accueil d'un iPhone). Commande pour macOS (`sips`).
-- Le favicon du site, `src/lib/assets/favicon.svg`, est le même dessin aux coins arrondis, à reprendre à la main s'il change.
+- Le favicon (l'onglet du serveur de dev), `src/lib/assets/favicon.svg`, est le même dessin aux coins arrondis, à reprendre à la main s'il change.
 
 ## Le style visuel
 
@@ -240,7 +240,7 @@ Des formes rondes et épaisses, en trois couleurs, dans une zone de 400 × 440. 
 
 ## Les vibrations
 
-Comme la trame, une vibration a un sens, toujours le même, et reste rare pour garder sa valeur. Seulement dans les apps (`@capacitor/haptics`, `src/lib/haptics.ts`) : sur le web, l'iPhone ne vibre pas et Android ne distingue pas assez les vibrations. Le réglage « vibrations » du téléphone s'applique.
+Comme la trame, une vibration a un sens, toujours le même, et reste rare pour garder sa valeur. Seulement dans les apps (`@capacitor/haptics`, `src/lib/haptics.ts`) : dans le navigateur du serveur de dev, l'iPhone ne vibre pas et Android ne distingue pas assez les vibrations. Le réglage « vibrations » du téléphone s'applique.
 
 | Vibration (`feel`) | Ressenti              | Quand                                                                                                        |
 | ------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -274,6 +274,8 @@ Source de vérité des jetons de la couche interface. L'appli est sombre partout
 | `--border-width` | `1px`                   | Épaisseur des filets                                                                    |
 | `--radius`       | `1rem`                  | Coins des cartes                                                                        |
 
+Les appels aux dons ont trois couleurs à eux, qu'aucun cours ne porte : `--donation-paper` (`#f5ead9`, crème), `--donation-ink` (`#2a1a0b`, brun) et `--donation-red` (`#c8102e`, rouge). Classes `bg-donation-paper`, `text-donation-ink`, `bg-donation-red`…
+
 - Les couleurs de statut passent le contraste AA en texte sur le papier. Elles s'utilisent en bordure, icône ou texte, toujours avec une icône.
 - Classes Tailwind : `frame` (filet arrondi d'une carte), `shadow-soft` (ombre diffuse), `bg-card` (surface), `bg-highlight` (toujours avec `text-accent-foreground`, le texte sombre), `text-info`, `border-warning`, `text-error`. Un mot surligné s'écrit `<mark>`.
 - Boutons et choix : en pilule (`rounded-full`) ou arrondis (`rounded-xl`), avec un filet. L'action principale est jaune ; les autres ont un filet qui s'éclaircit au survol. Un choix coché prend un filet jaune et un fond jaune très léger. À l'appui, l'élément rétrécit à peine (`active:scale-[0.98]`).
@@ -286,6 +288,17 @@ Source de vérité des jetons de la couche interface. L'appli est sombre partout
 - **Titres et textes de scène** : Space Grotesk (classe `font-display`).
 - **Texte courant** : Inter (police par défaut).
 - Les deux sont embarquées (`@fontsource-variable`), pour fonctionner hors ligne dans l'appli.
+
+## Les appels aux dons
+
+Une identité à eux, sobre : des faits, sans culpabiliser ni insister. Composants dans `src/lib/components/Donation*.svelte`, logique dans `src/lib/donation.ts`.
+
+- Le rouge `#c8102e` ne sert qu'aux dons, nulle part ailleurs dans l'appli : le cœur et les boutons. Rouge sur crème et crème sur rouge : 4,95:1.
+- Le cœur est plein (`DonationIcon`), décoratif. Sur le bandeau et la carte, il est posé en crème au centre d'une petite fleur rouge de 46 px, la fleur du numéro des couvertures.
+- La pilule « Faire un don » (Space Grotesk 700, 44 px de haut au moins) : crème, texte brun et cœur rouge sur l'accueil ; rouge, texte et cœur crème sur le bandeau et la carte. Nom accessible : « Faire un don (ouvre Ko-fi dans le navigateur) ».
+- Le bandeau de l'accueil, crème, en galet comme les tuiles, sur toute la largeur de la grille après la deuxième rangée, un quart de l'écran au plus : « Volt est gratuit et sans publicité. Il tient grâce aux dons de celles et ceux qui l'utilisent. » Une croix « Masquer l'appel aux dons » le cache 30 jours.
+- La carte entre deux cours, crème, en galet : « Volt est gratuit et sans publicité. Il vit des dons. »
+- Ni filtre ni ombre floue, comme partout.
 
 ## Le mouvement
 

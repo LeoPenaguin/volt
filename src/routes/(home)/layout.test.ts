@@ -1,7 +1,7 @@
 import { createRawSnippet } from 'svelte'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { beforeEach, expect, test, vi } from 'vitest'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { afterNavigate } from '$app/navigation'
 import Layout from './+layout.svelte'
 import Page from './+page.svelte'
@@ -98,4 +98,44 @@ test('leaves the focus alone on the way in, and while a course stays open', asyn
   await renderHome()
   arriveFrom({ route: { id: COURSE }, url: new URL('/notion/tension', location.href) } as Navigation['from'])
   expect(document.activeElement).toBe(before)
+})
+
+test('offers to give, beside the app name, on the same line', async () => {
+  await renderHome()
+  const pill = page.getByRole('link', { name: 'Faire un don (ouvre Ko-fi dans le navigateur)' }).first()
+  const title = page.getByRole('heading', { level: 1 }).element().getBoundingClientRect()
+  const { left, top, bottom } = pill.element().getBoundingClientRect()
+  expect(left).toBeGreaterThan(title.right)
+  expect(top).toBeLessThan(title.bottom)
+  expect(bottom).toBeGreaterThan(title.top)
+})
+
+describe('the call for donations between the rows', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  const banner = () => page.getByRole('button', { name: 'Masquer l’appel aux dons' })
+
+  test('comes after the second row of tiles, across the grid', async () => {
+    await page.viewport(360, 640)
+    await renderHome()
+    const items = [...document.querySelectorAll('main li')]
+    expect(items[3].contains(banner().element())).toBe(true)
+    const [apart, , , call, after] = items.map((item) => item.getBoundingClientRect())
+    expect(call.width).toBe(apart.width)
+    expect(call.top).toBeGreaterThan(items[2].getBoundingClientRect().bottom)
+    expect(after.top).toBeGreaterThan(call.bottom)
+  })
+
+  test('stays hidden once hidden, even after a restart, the focus on the next tile', async () => {
+    const { unmount } = await renderHome()
+    await banner().click()
+    await expect.element(banner()).not.toBeInTheDocument()
+    expect(document.activeElement).toBe(page.getByRole('link', { name: /Le circuit/ }).element())
+    await unmount()
+    await renderHome()
+    await expect.element(page.getByRole('heading', { level: 1 })).toBeVisible()
+    expect(banner().query()).toBeNull()
+  })
 })
