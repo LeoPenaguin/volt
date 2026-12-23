@@ -2,8 +2,9 @@
      it: `onhide`. -->
 <script lang="ts">
   import XIcon from '@lucide/svelte/icons/x'
-  import DonationFlower from './DonationFlower.svelte'
+  import DonationIcon from './DonationIcon.svelte'
   import DonationLink from './DonationLink.svelte'
+  import VoltShape from './VoltShape.svelte'
 
   let { onhide }: { onhide: () => void } = $props()
 </script>
@@ -11,7 +12,9 @@
 <div
   class="pebble relative flex max-h-[25dvh] items-center gap-4 bg-donation-paper py-4 pr-12 pl-4 text-donation-ink sm:gap-6 sm:p-6 sm:pr-14"
 >
-  <DonationFlower />
+  <VoltShape class="size-11.5" fill="fill-donation-red">
+    <DonationIcon class="relative size-5 text-donation-paper" />
+  </VoltShape>
   <div class="flex flex-col items-start gap-3">
     <p class="text-sm/snug text-pretty sm:text-base">
       Volt est gratuit et sans publicité. Il tient grâce aux dons de celles et ceux qui l’utilisent.

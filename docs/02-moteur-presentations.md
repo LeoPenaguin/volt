@@ -28,12 +28,12 @@ Six types de scène existent : `title` (texte, formule repliée facultative, fon
 
 ### La carte de l'accueil
 
-- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre le numéro du cours dans une fleur, comme sa page de titre.
+- Image : `"cover": { "diagram": "circuit", "step": 1 }` montre un schéma, figé à l'étape citée (à partir de 0). Sans `cover`, la carte montre le numéro du cours sur la forme signature, comme sa page de titre.
 - Temps moyen : calculé depuis le contenu (`src/lib/content/readingTime.ts`), jamais écrit à la main. Le temps compte 200 mots par minute, formules comprises, 4 secondes par écran, 15 par questionnaire et 20 par calculette, arrondi à la minute. Ce sont des estimations, à ajuster avec de vraies lectures.
 
 ### Un cours à part
 
-`"apart": true` sort une notion de la suite numérotée : sa carte prend les deux colonnes de la grille, avec un point d'interrogation dans la fleur à la place du numéro, et les autres cours ne la comptent pas. Elle garde sa place dans `notions.json` et dans le défilement. Seul « Pourquoi Volt ? » (`a-propos.json`) s'en sert.
+`"apart": true` sort une notion de la suite numérotée : sa carte prend les deux colonnes de la grille, avec un point d'interrogation sur la forme signature à la place du numéro, et les autres cours ne la comptent pas. Elle garde sa place dans `notions.json` et dans le défilement. Seul « Pourquoi Volt ? » (`a-propos.json`) s'en sert.
 
 ### Le schéma
 

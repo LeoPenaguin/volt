@@ -1,9 +1,9 @@
 <!-- The small picture on a notion's card: one of its diagrams held still at its most telling step or, without one, its
-     number on a flower, as on its title page. Decorative: the card says the same in words. -->
+     number on the signature shape, as on its title page. Decorative: the card says the same in words. -->
 <script lang="ts">
   import type { Notion } from '#lib/content/schema.ts'
   import { DIAGRAMS } from './diagrams/index.ts'
-  import Flower from './Flower.svelte'
+  import VoltShape from '#lib/components/VoltShape.svelte'
 
   let { cover, number }: { cover: Notion['cover']; number?: number } = $props()
 
@@ -14,6 +14,6 @@
   {#if Drawing && cover}
     <Drawing step={cover.step} playing={false} label="" />
   {:else}
-    <Flower {number} class="mx-auto h-full py-2" />
+    <VoltShape text={String(number ?? '?')} fill="fill-foreground" class="mx-auto my-2 h-[calc(100%-1rem)]" />
   {/if}
 </div>

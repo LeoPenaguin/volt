@@ -87,7 +87,7 @@ Les fichiers de config font foi (`eslint.config.js`, `.prettierrc.json`, `.markd
 
 ## Règles de performance
 
-- N'animer que `transform` et `opacity` (seule exception : les perles du courant, voir « Les schémas » dans la direction artistique). Aucun filtre SVG ou CSS dans un schéma. Jamais `width`, `height`, `top`, `left` ni des attributs de géométrie SVG en continu.
+- N'animer que `transform` et `opacity` (deux exceptions : les perles du courant, voir « Les schémas », et la montée de la forme signature sur la page de titre, voir « La forme signature », dans la direction artistique). Aucun filtre SVG ou CSS dans un schéma. Jamais `width`, `height`, `top`, `left` ni des attributs de géométrie SVG en continu.
 - Les animations à haute fréquence ne passent pas par l'état réactif : GSAP ou références directes aux éléments.
 - Mettre en pause toute animation d'une scène hors écran.
 - `prefers-reduced-motion` : parallaxe coupée, mouvements calmés.
