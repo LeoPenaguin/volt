@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0](https://github.com/LeoPenaguin/volt/compare/v0.3.0...v0.4.0) (2026-12-23)
+
+
+### Features
+
+* **app:** call for donations and a new signature shape ([#40](https://github.com/LeoPenaguin/volt/issues/40)) ([8e08bcb](https://github.com/LeoPenaguin/volt/commit/8e08bcb9b6e8416073a4ca4536b2b132ff66003b))
+* **app:** close the last course with an end screen and fold only formulas ([#39](https://github.com/LeoPenaguin/volt/issues/39)) ([df13eba](https://github.com/LeoPenaguin/volt/commit/df13eba3257239ad714069bf894168be9b274aaa))
+* **app:** open a course in a sheet over the home page ([#34](https://github.com/LeoPenaguin/volt/issues/34)) ([8ac7ee5](https://github.com/LeoPenaguin/volt/commit/8ac7ee5709d1f04bedb1defac2656d1c6269dd4d))
+* **blocks:** keep reading linear, answer quizzes at a tap and name courses in the lexicon ([#38](https://github.com/LeoPenaguin/volt/issues/38)) ([69b32af](https://github.com/LeoPenaguin/volt/commit/69b32af390bd6bbaaacf128f40c2dc2213c02d2c))
+
 ## [0.3.0](https://github.com/LeoPenaguin/volt/compare/v0.2.0...v0.3.0) (2026-12-21)
 
 
