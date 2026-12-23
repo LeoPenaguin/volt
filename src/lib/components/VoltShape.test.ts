@@ -67,6 +67,16 @@ test('rises from level halves to its step once on screen', async () => {
   })
 })
 
+test('stops rising when it is removed on the way', async () => {
+  const { container, unmount } = await render(VoltShape, { fill: 'fill-foreground', class: 'size-24', rise: true })
+  await vi.waitFor(() => {
+    expect(pathOf(container).getAttribute('d')).not.toBe(offsetPath(0))
+  })
+  await unmount()
+  // A frame left waiting would throw on the path gone.
+  await new Promise((resolve) => setTimeout(resolve, 100))
+})
+
 test('waits off screen before it rises', async () => {
   const { container, unmount } = await render(VoltShape, {
     fill: 'fill-foreground',

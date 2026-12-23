@@ -22,6 +22,7 @@
   // The attribute itself, frame by frame: Safari does not animate `d` in CSS. One small path, so an exception to
   // animating transform and opacity only (measured on iPhone).
   function grow(svg: SVGSVGElement) {
+    let pending = 0
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       observer.disconnect()
@@ -29,13 +30,15 @@
       const frame = (now: number) => {
         const progress = Math.min((now - start) / RISE_MS, 1)
         path.setAttribute('d', offsetPath(SHAPE_STEP * cubicInOut(progress)))
-        if (progress < 1) requestAnimationFrame(frame)
+        if (progress < 1) pending = requestAnimationFrame(frame)
       }
-      requestAnimationFrame(frame)
+      pending = requestAnimationFrame(frame)
     })
     observer.observe(svg)
+    // Removed while it rises (a course closed at once): the frame waiting would find no path.
     return () => {
       observer.disconnect()
+      cancelAnimationFrame(pending)
     }
   }
 </script>
